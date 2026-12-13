@@ -97,11 +97,6 @@ pre-installed. We use it to run example notebooks from the
 2. Log in with any username and the **workshop password** shown by the presenter.
 3. Open a terminal and fetch the examples: `git clone --depth 1 https://github.com/PyPSA/PyPSA.git`. The notebooks are in `PyPSA/docs/examples/`.
 
-## Your feedback shapes PyPSA
-
-The [PyPSA User Survey 2026](https://pypsa.org/survey) helps to decide what is
-built next. It takes 10 to 15 minutes and is open until 20 December 2026.
-
 ## Instructor
 
 [Fabian Neumann](https://pypsalabs.org/team), [PyPSA Labs](https://pypsalabs.org/).
