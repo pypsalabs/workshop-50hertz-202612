@@ -36,21 +36,17 @@ mylib.area_chart(by_carrier)    # placeholder for your library
 
 The draft pull request [PyPSA #2155](https://github.com/PyPSA/PyPSA/pull/2155) adds `n.statistics.sankey()`. It returns an interactive Plotly figure of the energy balance over all snapshots. The name and the arguments may still change.
 
-The previews use the sector-coupled example network `pypsa.examples.carbon_management()`. To make them yourself, run [`sankey_preview.py`](https://github.com/pypsalabs/workshop-50hertz-202612/blob/main/configs/visualisation/sankey_preview.py):
+The previews use the sector-coupled example network `pypsa.examples.carbon_management()`. This script makes them:
 
 ```sh
-uv run --with "pypsa @ git+https://github.com/PyPSA/PyPSA@sankey" \
-    python configs/visualisation/sankey_preview.py output/
+uv run --with "pypsa @ git+https://github.com/PyPSA/PyPSA@sankey" python sankey_preview.py output/
 ```
 
-```python
-n = pypsa.examples.carbon_management()
-
-co2 = ["co2", "co2 stored", "co2 sequestered", "process emissions"]
-electricity = ["AC", "low voltage", "battery", "home battery", "Li ion"]
-energy = list(n.carriers.index.intersection(n.buses.carrier).difference(co2))
-merge = dict.fromkeys(electricity, "electricity") | {"water tanks": "heat"}
+:::{dropdown} sankey_preview.py
+```{literalinclude} ../configs/visualisation/sankey_preview.py
+:language: python
 ```
+:::
 
 **Flows between bus carriers.** `merge` joins the electricity buses into one hub. `collapse=True` hides the technologies between the hubs.
 
