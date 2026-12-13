@@ -25,6 +25,10 @@ electricity:
     Generator: []
     Store: []
     Link: []
+  # plant fleet and renewable capacities at the start of 2024
+  powerplants_filter: "(DateOut > 2023 or DateOut != DateOut) and (DateIn < 2024 or DateIn != DateIn)"
+  estimate_renewable_capacities:
+    year: 2023
   estimate_battery_capacities: true
   operational_reserve:
     activate: true

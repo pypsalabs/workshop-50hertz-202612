@@ -48,13 +48,6 @@ A dispatch-only model of Europe for January 2024 with trade limits from the TYND
 - **Unit-level data.** Replace clustered plants by units from a register; see [own data](custom-data.md).
 - **Trade limits by hour.** See [flow-based market coupling](flow-based.md).
 
-## Pitfalls
-
-- **Start on the first day of a month** with `dynamic_fuel_price: true` in v2026.11.1 ([PR 2466](https://github.com/PyPSA/pypsa-eur/pull/2466) fixes other start dates).
-- **A rolling horizon ends cyclic storage.** Storage starts empty and each window may empty it again. Reservoirs need a target level or a water value.
-- **`n_clusters: all` skips clustering.** It suits the TYNDP base network, which is zonal already. With `base_network: osm`, keep a number.
-- **Capacities follow the fleet of a year.** Set `powerplants_filter` and `estimate_renewable_capacities: year` to the year you model.
-
 ## Resources
 
 - PyPSA-Eur configuration: [`electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf), [`conventional`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#conventional_cf), [`clustering`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf), [`solving`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#solving_cf)
