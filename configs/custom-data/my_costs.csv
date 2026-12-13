@@ -1,0 +1,4 @@
+planning_horizon,technology,parameter,value,unit,source,further description
+all,gas,fuel,30,EUR/MWh_th,Own assumption,
+all,CCGT,efficiency,0.6,per unit,Own assumption,
+2030,battery storage,investment,150,EUR/kWh,Own assumption,

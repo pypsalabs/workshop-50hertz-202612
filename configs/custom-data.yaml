@@ -1,13 +1,10 @@
-# Own dataset versions and own power plants. Use on top of a base config.
-
 data:
   version_files:
   - data/versions.csv
   - data/my_versions.csv          # later files win
 
 electricity:
-  # default filter, without the German plants of the matched table
-  powerplants_filter: "Country != 'DE' and (DateOut > 2025 or DateOut != DateOut) and (DateIn < 2026 or DateIn != DateIn)"
-  custom_powerplants: "Country == 'DE'"
+  powerplants_filter: "not (Country == 'DE' and Fueltype in ['Hard Coal', 'Lignite']) and (DateOut > 2025 or DateOut != DateOut) and (DateIn < 2026 or DateIn != DateIn)"
+  custom_powerplants: true
   custom_powerplants_fn:
-  - data/powerplants_mastr.csv
+  - data/powerplants_coal_de.csv

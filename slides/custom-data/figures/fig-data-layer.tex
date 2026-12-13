@@ -15,11 +15,11 @@
 \foreach \x/\h in {0.2/dataset, 1.5/version, 2.95/source, 4.2/tags}{ \node[cell, text=muted] at (\x,5.1) {\h}; }
 \draw[ctx] (0.2,4.9) -- (5.8,4.9);
 \foreach \i/\d/\v/\s/\t/\c in {
-  0/osm/0.8/primary/{latest supported}/ink,
-  1/osm/0.8/archive/{latest supported}/pypsared,
+  0/osm/0.8/primary/latest/ink,
+  1/osm/0.8/archive/latest/pypsared,
   2/osm/0.7/archive/supported/ink,
-  3/osm/unknown/build/{latest supported}/ink,
-  4/cutout/v1.0/archive/{latest supported}/ink}{
+  3/osm/unknown/build/latest/ink,
+  4/cutout/v1.0/archive/latest/ink}{
   \node[cell, text=\c] at (0.2,4.6-\i*0.45) {\d};
   \node[cell, text=\c] at (1.5,4.6-\i*0.45) {\v};
   \node[cell, text=\c] at (2.95,4.6-\i*0.45) {\s};
@@ -27,7 +27,7 @@
 }
 \node[cell, text=muted] at (0.2,2.3) {...};
 \node[body, text width=5.9cm, text=muted] at (0,1.65)
-  {One row per dataset, version and source, each with a download address. Rows are never deleted.};
+  {One row per dataset, version and source, each with a download address.};
 
 % ---------------------------------------------------------------- sources
 \node[heading] at (6.5,6.45) {Three sources};

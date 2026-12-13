@@ -20,8 +20,8 @@ A dispatch-only model of Europe for January 2024 with trade limits from the TYND
 1. Copy `configs/market-modelling.yaml` to `config/market-modelling.yaml` in PyPSA-Eur. Dry run, then run. The weather data file for 2024 has about 6 GB.
 
    ```sh
-   snakemake -call solve_networks --configfile config/market-modelling.yaml -n
-   snakemake -call solve_networks --configfile config/market-modelling.yaml
+   pixi run snakemake -call solve_networks --configfile config/market-modelling.yaml -n
+   pixi run snakemake -call solve_networks --configfile config/market-modelling.yaml
    ```
 
 2. Look at prices and generation:

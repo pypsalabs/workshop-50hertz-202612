@@ -1,0 +1,42 @@
+% Custom cost assumptions: own CSV files overwrite single values of the cost database.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  cell/.style = {anchor=west, font=\fontsize{6.8}{8.3}\selectfont\ttfamily, text=ink},
+  yamlline/.style = {anchor=west, font=\fontsize{6.8}{9}\selectfont\ttfamily, text=brandblue},
+}
+
+% ---------------------------------------------------------------- own file
+\node[heading] at (0,6.45) {Your cost file};
+\fill[card] (0,3.2) rectangle (9.6,5.9);
+\node[tiny, anchor=west, text=brandblue] at (0.2,5.6) {\faIcon{table}\ \ data/my\_costs.csv};
+\foreach \x/\h in {0.2/planning\_horizon, 2.6/technology, 5.0/parameter, 6.9/value, 7.9/unit}{ \node[cell, text=muted] at (\x,5.1) {\h}; }
+\draw[ctx] (0.2,4.9) -- (9.4,4.9);
+\foreach \i/\a/\b/\c/\d/\e in {
+  0/all/gas/fuel/30/{EUR/MWh\_th},
+  1/all/CCGT/efficiency/0.6/{per unit},
+  2/2030/{battery storage}/investment/150/{EUR/kWh}}{
+  \node[cell] at (0.2,4.6-\i*0.45) {\a};
+  \node[cell] at (2.6,4.6-\i*0.45) {\b};
+  \node[cell] at (5.0,4.6-\i*0.45) {\c};
+  \node[cell, text=pypsared] at (6.9,4.6-\i*0.45) {\d};
+  \node[cell] at (7.9,4.6-\i*0.45) {\e};
+}
+\node[body, text width=9.4cm] at (0,2.9)
+  {One row per value that you change. All other values stay as in the cost database.};
+\node[body, text width=9.4cm, text=muted] at (0,2.05)
+  {\texttt{all} applies to every planning horizon, a year to that horizon only.};
+
+% ---------------------------------------------------------------- config
+\begin{scope}[shift={(10.3,0)}]
+  \node[heading] at (0,6.45) {Config};
+  \fill[paper, rounded corners=0.1cm] (0,3.75) rectangle (4.7,5.9);
+  \foreach \i/\l/\c in {0/{costs:}/brandblue, 1/{\ \ custom\_cost\_fn:}/brandblue, 2/{\ \ - data/custom\_costs.csv}/brandblue, 3/{\ \ - data/my\_costs.csv}/pypsared}{
+    \node[yamlline, text=\c] at (0.2,5.5-\i*0.45) {\l};
+  }
+  \node[body, text width=4.7cm, text=muted] at (0,3.45) {Files apply in order. The later file wins.};
+\end{scope}
+\end{canvas}
+\end{document}

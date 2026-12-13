@@ -10,10 +10,10 @@
 % ---------------------------------------------------------------- two tables
 \node[heading] at (0,6.45) {Two tables};
 \node[tablecard, fill=brandblue] (pm) at (1.75,5.35) {\faIcon{table}\ \ powerplantmatching};
-\node[codeline] at (0.1,4.55) {powerplants\_filter:\\ \ \ "Country != 'DE' and ..."};
+\node[codeline] at (0.1,4.55) {powerplants\_filter:\\ \ \ "not (Country == 'DE' and\\ \ \ Fueltype in [...]) and ..."};
 \node[tablecard, fill=pypsared] (own) at (1.75,3.15) {\faIcon{table}\ \ your CSV files};
-\node[codeline] at (0.1,2.35) {custom\_powerplants:\\ \ \ "Country == 'DE'"};
-\node[codeline] at (0.1,1.45) {custom\_powerplants\_fn:\\ \ \ - data/powerplants\_mastr.csv};
+\node[codeline] at (0.1,2.35) {custom\_powerplants: true};
+\node[codeline] at (0.1,1.45) {custom\_powerplants\_fn:\\ \ \ - data/powerplants\_coal\_de.csv};
 
 % ---------------------------------------------------------------- merge
 \node[stage, minimum width=2.3cm] (build) at (6.6,4.25) {\faIcon{cogs}\ \ build\_powerplants};

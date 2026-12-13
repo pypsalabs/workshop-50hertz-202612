@@ -38,7 +38,8 @@ Variants:
 More options of the `clustering` section:
 
 - `countries: {DE: 1, DEA: 3}` resolves one region (here North Rhine-Westphalia) more finely than the rest.
-- `mode: custom_busshapes` clusters to your own regions, for example the four German control areas. `mode: custom_busmap` reads your own table that maps each substation to a node.
+- `mode: custom_busshapes` clusters to your own regions, for example the four German control areas. It reads `data/busshapes/simplified_<n_clusters>_<base_network>.geojson`.
+- `mode: custom_busmap` reads your own table that maps each substation to a node: `data/busmaps/simplified_<n_clusters>_<base_network>.csv`, with the bus names of the simplified network in the first column and the node name in the second.
 - `copperplate_regions: [[DE00, LUG1]]` removes the limits between the listed nodes.
 - `lines: s_max_pu` (default 0.7) is the usable share of each line rating, a proxy for N-1 security.
 
@@ -49,7 +50,7 @@ The steps stop at the clustered network. They need no weather data and no solver
 1. Save the first configuration as `config/clustering-ntc.yaml` and build the clustered network:
 
    ```sh
-   snakemake -call resources/de-nuts1-bz/networks/clustered.nc --configfile config/clustering-ntc.yaml
+   pixi run snakemake -call resources/de-nuts1-bz/networks/clustered.nc --configfile config/clustering-ntc.yaml
    ```
 
 2. Look at the result:

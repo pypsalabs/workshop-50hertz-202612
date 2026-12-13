@@ -15,52 +15,48 @@ The principle for all own data: **provide the same format as the PyPSA-Eur input
 :language: yaml
 ```
 
-### Own mirror or own dataset version
-
-Your own rows go into a second version file.
-
-```{literalinclude} ../configs/custom-data/my_versions.csv
-:language: text
-```
-
 ### Own power plants
 
-The custom table has the columns of [powerplantmatching](https://github.com/PyPSA/powerplantmatching). This script builds one for Germany from the Marktstammdatenregister, for which powerplantmatching has a parser.
+The custom table is a local CSV file with the columns of [powerplantmatching](https://github.com/PyPSA/powerplantmatching). This script builds one for the German coal and lignite units from a small public database. `powerplants_filter` in the config removes the same plants from the matched table, so that their capacity does not count twice.
 
 ```{literalinclude} ../configs/custom-data/build_custom_powerplants.py
 :language: python
 ```
 
-### Own regions or grid
+powerplantmatching also has a parser for the Marktstammdatenregister, `pm.data.MASTR()`. It covers all technologies, but downloads about 2 GB.
+
+### Own mirror or own dataset version
+
+Your own rows go into a second version file. In v2026.11.1 the address must be a web address (`http://` or `https://` without a port); a local path is not accepted. It can be any server that serves the files, for example an internal data server.
+
+```{literalinclude} ../configs/custom-data/my_versions.csv
+:language: text
+```
+
+### Own grid and cost data
+
+Two more inputs follow the same principle.
 
 | What | Setting | File that you provide |
 |---|---|---|
-| Buses assigned to own regions | `clustering: mode: custom_busmap` | `data/busmaps/simplified_<n_clusters>_<base_network>.csv` |
-| Own region shapes, for example control areas | `clustering: mode: custom_busshapes` | `data/busshapes/simplified_<n_clusters>_<base_network>.geojson` |
 | Own grid data | `data: osm: version: <own version>` | tables in the format of the [prebuilt grid](osm-grid.md) |
-| Own cost assumptions | `costs: custom_cost_fn` | CSV files in the format of `data/custom_costs.csv` |
+| Own cost assumptions | `costs: custom_cost_fn` | local CSV files in the format of [`my_costs.csv`](https://github.com/pypsalabs/workshop-50hertz-202612/blob/main/configs/custom-data/my_costs.csv) |
 
-A custom busmap is a CSV file with the bus names of the simplified network in the first column and the region name in the second. PyPSA-Eur reads it with `pd.read_csv(..., index_col=0)`.
+Own regions are a clustering setting; see [clustering](clustering-ntc.md).
 
 ## Try it
 
 These steps need the base config from the [workflow page](workflow.md).
 
-1. Build the custom power plant table. The first call downloads about 2 GB.
+1. Build the custom power plant table.
 
    ```sh
-   pixi run python build_custom_powerplants.py data/powerplants_mastr.csv
+   pixi run python build_custom_powerplants.py data/powerplants_coal_de.csv
    ```
 
-2. Copy `my_versions.csv` to `data/my_versions.csv`. Replace `data.example.org` with your own server, or delete the rows that you do not need.
+2. Copy `custom-data.yaml` to `config/custom-data.yaml`, and create `data/my_versions.csv` with the header line of `my_versions.csv` only. Add rows once you have a server for them.
 
-3. Do a dry run with both config files.
-
-   ```sh
-   pixi run snakemake -n --configfile config/config.workshop.yaml config/custom-data.yaml
-   ```
-
-4. Build the power plant table of one scenario and look at it.
+3. Build the power plant table of one scenario and look at it.
 
    ```sh
    pixi run snakemake -c1 resources/workshop/reference/powerplants.csv \
@@ -71,14 +67,8 @@ These steps need the base config from the [workflow page](workflow.md).
    import pandas as pd
 
    ppl = pd.read_csv("resources/workshop/reference/powerplants.csv", index_col=0)
-   ppl.query("Country == 'DE'").groupby("Fueltype").Capacity.sum().div(1e3)  # GW
+   ppl.query("Country == 'DE' and Fueltype in ['Hard Coal', 'Lignite']")
    ```
-
-## Pitfalls
-
-- **Duplicates.** Custom rows are added to the matched table. Remove the same plants there with `powerplants_filter`, or the capacity counts twice.
-- **Wind and solar capacities do not come from this table.** They are set by `electricity: estimate_renewable_capacities`.
-- **Custom busmaps belong to one grid version.** Bus names change with the base network and its version.
 
 ## Resources
 
