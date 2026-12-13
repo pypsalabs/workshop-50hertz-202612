@@ -1,7 +1,8 @@
 # PyPSA-Eur Workshop 50Hertz
 
 **14 December 2026**<br>
-*In-house workshop for [50Hertz](https://www.50hertz.com/), delivered by [PyPSA Labs](https://pypsalabs.org/).*
+*In-house workshop for [50Hertz](https://www.50hertz.com/), delivered by [PyPSA Labs](https://pypsalabs.org/).*<br>
+**Instructor:** [Fabian Neumann](https://pypsalabs.org/team)
 
 :::{figure} figures/pypsa-eur-base.png
 :alt: Map of Europe with the high-voltage grid coloured by voltage level and the power plants as circles sized by capacity and coloured by technology.
@@ -96,7 +97,3 @@ pre-installed. We use it to run example notebooks from the
 1. Open [workshop.pypsalabs.org](https://workshop.pypsalabs.org).
 2. Log in with any username and the **workshop password** shown by the presenter.
 3. Open a terminal and fetch the examples: `git clone --depth 1 https://github.com/PyPSA/PyPSA.git`. The notebooks are in `PyPSA/docs/examples/`.
-
-## Instructor
-
-[Fabian Neumann](https://pypsalabs.org/team), [PyPSA Labs](https://pypsalabs.org/).
