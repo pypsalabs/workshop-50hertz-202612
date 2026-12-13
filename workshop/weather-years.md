@@ -1,6 +1,6 @@
 # Several weather years
 
-This page shows how to run PyPSA-Eur for several weather years, as one model per year or as one model across years. The examples are for PyPSA-Eur v2026.11.1.
+This page shows how to run PyPSA-Eur for several weather years, as one model per year or as one model across years. The examples are for PyPSA-Eur v2026.11.1. An example study with 60 weather years is {cite:t}`gotske2024`.
 
 :::{iframe} ../weather-years.pdf
 :width: 100%
@@ -54,4 +54,3 @@ In a model across several years, annual costs and loads are multiplied by the nu
 - PyPSA-Eur: [Weather data](https://pypsa-eur.readthedocs.io/en/latest/data-cutouts/) and the pull request [Multiple weather years in one model](https://github.com/PyPSA/pypsa-eur/pull/1613)
 - PyPSA: [Network collection](https://docs.pypsa.org/latest/user-guide/collection/) to compare solved networks
 - [Stochastic optimisation](stochastic.md) treats weather years as scenarios with probabilities.
-- Gøtske, E. K., Andresen, G. B., Neumann, F., & Victoria, M. (2024). [Designing a sector-coupled European energy system robust to 60 years of historical weather data](https://doi.org/10.1038/s41467-024-54853-3). Nature Communications, 15, 10680.

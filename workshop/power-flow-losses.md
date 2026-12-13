@@ -1,6 +1,6 @@
 # Power flow and network losses
 
-This page shows how to set the loss approximation for AC lines in PyPSA-Eur v2026.11.1 and how to read losses from a solved network. We recommend the secant model, which is the default.
+This page shows how to set the loss approximation for AC lines in PyPSA-Eur v2026.11.1 and how to read losses from a solved network. We recommend the secant model, which is the default. The power flow and loss formulations are compared by {cite:t}`neumann2022`.
 
 :::{iframe} ../power-flow-losses.pdf
 :width: 100%
@@ -62,4 +62,3 @@ Report losses as sums over lines and hours, and tighten the tolerances only as f
 - [PyPSA user guide: linear loss approximation](https://docs.pypsa.org/latest/user-guide/optimization/power-flow/)
 - [PyPSA #1495](https://github.com/PyPSA/PyPSA/pull/1495): design of the secant approximation
 - [PyPSA-Eur #2301](https://github.com/PyPSA/pypsa-eur/pull/2301): secants become the default in PyPSA-Eur
-- Neumann, F., Hagenmeyer, V., & Brown, T. (2022). [Assessments of linear power flow and transmission loss approximations in coordinated capacity expansion problems](https://doi.org/10.1016/j.apenergy.2022.118859). Applied Energy, 314, 118859.

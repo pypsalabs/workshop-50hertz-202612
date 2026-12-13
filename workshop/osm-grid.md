@@ -1,6 +1,6 @@
 # The grid model from OpenStreetMap
 
-This page shows how PyPSA-Eur v2026.11.1 selects its grid dataset, which settings change voltage levels and planned lines, and how to bring your own grid data.
+This page shows how PyPSA-Eur v2026.11.1 selects its grid dataset, which settings change voltage levels and planned lines, and how to bring your own grid data. The dataset and its validation are described by {cite:t}`xiong2025`.
 
 :::{iframe} ../osm-grid.pdf
 :width: 100%
@@ -55,7 +55,6 @@ PyPSA-Eur has no setting for custom line tables. One route is to provide your gr
 
 ## Resources
 
-- Xiong, B., Fioriti, D., Neumann, F., Riepin, I., & Brown, T. (2025). [Modelling the high-voltage grid using open data for Europe and beyond](https://doi.org/10.1038/s41597-025-04550-7). Scientific Data, 12, 277.
 - [PyPSA-Eur documentation: base network](https://pypsa-eur.readthedocs.io/en/latest/data-base-network/) with an interactive map of the prebuilt grid
 - [PyPSA-Eur configuration: `electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf), [`data`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#data_cf) and [`transmission_projects`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#transmission_projects_cf)
 - [PyPSA-Eur #1740](https://github.com/PyPSA/pypsa-eur/pull/1740): voltage levels from 63 kV

@@ -1,6 +1,6 @@
 # Workflow: Snakemake, scenarios, pixi and SLURM
 
-This page shows how to run many model variants of PyPSA-Eur in a reproducible way, on one machine or on a cluster, and how to build your own workflow on top. The examples are for PyPSA-Eur v2026.11.1.
+This page shows how to run many model variants of PyPSA-Eur in a reproducible way, on one machine or on a cluster, and how to build your own workflow on top. The examples are for PyPSA-Eur v2026.11.1. Snakemake is described by {cite:t}`moelder2021`.
 
 :::{iframe} ../workflow.pdf
 :width: 100%
@@ -118,4 +118,3 @@ Practices that are good enough for most studies:
 - PyPSA-Eur: [`run` configuration](https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf), [tutorial](https://pypsa-eur.readthedocs.io/en/latest/tutorial/), [installation with pixi](https://pypsa-eur.readthedocs.io/en/latest/installation/)
 - Snakemake: [command line options](https://snakemake.readthedocs.io/en/stable/executing/cli.html), [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), [executor plugins](https://snakemake.github.io/snakemake-plugin-catalog/)
 - [pixi documentation](https://pixi.sh)
-- Mölder, F., et al. (2021). [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.2). F1000Research, 10, 33.

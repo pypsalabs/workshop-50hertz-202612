@@ -1,6 +1,6 @@
 # Redispatch
 
-This page shows how to model redispatch in two stages with PyPSA: a market run per bidding zone, then a second run on the full grid. PyPSA-Eur builds the networks; the redispatch stage is a short script of your own.
+This page shows how to model redispatch in two stages with PyPSA: a market run per bidding zone, then a second run on the full grid. PyPSA-Eur builds the networks; the redispatch stage is a short script of your own. The method follows two studies of the Joint Research Centre: {cite:t}`thomassen2024` model redispatch with PyPSA, and {cite:t}`thomassen2025` introduce the volume penalty used here.
 
 :::{iframe} ../redispatch.pdf
 :width: 100%
@@ -63,6 +63,4 @@ To study forecast errors, run the market stage with wind and solar availability 
 
 - PyPSA example: [Redispatch with SciGRID](https://docs.pypsa.org/latest/examples/scigrid-redispatch/)
 - PyPSA user guide: [custom constraints](https://docs.pypsa.org/latest/user-guide/optimization/custom-constraints/) and [security-constrained optimisation](https://docs.pypsa.org/latest/examples/scigrid-sclopf/), which replaces the flat line limit by N-1 constraints
-- Thomassen et al. (2024). [Redispatch and congestion management](https://data.europa.eu/doi/10.2760/853898). Joint Research Centre. Redispatch with PyPSA at 1024 nodes.
-- Thomassen and Fuhrmanek (2025). [Locational price signals in Europe](https://data.europa.eu/doi/10.2760/7466842). Joint Research Centre. Section 3.4 introduces the volume penalty.
 - Bundesnetzagentur: observed redispatch volumes and costs on [SMARD](https://www.smard.de/)

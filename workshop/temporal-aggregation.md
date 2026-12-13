@@ -1,6 +1,6 @@
 # Temporal aggregation and small test models
 
-This page shows the PyPSA-Eur settings that reduce the number of time steps and speed up test runs. The examples are for PyPSA-Eur v2026.11.1.
+This page shows the PyPSA-Eur settings that reduce the number of time steps and speed up test runs. The examples are for PyPSA-Eur v2026.11.1. For background on the methods, see {cite:t}`kotzur2018` and {cite:t}`hoffmann2020`.
 
 :::{iframe} ../temporal-aggregation.pdf
 :width: 100%
@@ -43,5 +43,3 @@ Set at most one of the three keys under [`clustering: temporal`](https://pypsa-e
 
 - PyPSA-Eur: [Temporal aggregation](https://pypsa-eur.readthedocs.io/en/latest/insights/temporal-aggregation/) compares accuracy and effort; [Model resolution](https://pypsa-eur.readthedocs.io/en/latest/design/resolution/#temporal-resolution)
 - PyPSA: [Time series aggregation example](https://docs.pypsa.org/latest/examples/time-series-aggregation/) with `n.cluster.temporal.resample("3h")`, `.downsample(3)` and `.segment(2920)` for any network
-- Kotzur, L., et al. (2018). [Impact of different time series aggregation methods on optimal energy system design](https://doi.org/10.1016/j.renene.2017.10.017). Renewable Energy, 117, 474-487.
-- Hoffmann, M., et al. (2020). [A review on time series aggregation methods for energy system models](https://www.mdpi.com/1996-1073/13/3/641). Energies, 13, 641.

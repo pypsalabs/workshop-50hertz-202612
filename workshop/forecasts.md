@@ -1,6 +1,6 @@
 # Weather forecasts with atlite
 
-This page shows how atlite can build wind and solar time series from weather forecasts. The module `open_meteo` is an open pull request ([atlite #561](https://github.com/PyPSA/atlite/pull/561)) and not yet part of a release.
+This page shows how atlite can build wind and solar time series from weather forecasts. The module `open_meteo` is an open pull request ([atlite #561](https://github.com/PyPSA/atlite/pull/561)) and not yet part of a release. An earlier implementation is described by {cite:t}`fuermann2025`.
 
 :::{iframe} ../forecasts.pdf
 :width: 100%
@@ -38,4 +38,3 @@ When you compare a forecast with a reference, take both from consistent sources 
 - [Open-Meteo documentation](https://open-meteo.com/en/docs) with the list of weather models; the data are CC BY 4.0 and the free API is for non-commercial use
 - [Redispatch](redispatch.md): forecast in the market run, actual weather in the redispatch run
 - PyPSA example [Forecast errors and the value of foresight](https://docs.pypsa.org/latest/examples/forecast-errors/)
-- Paper on the earlier pull request #436: [Enhancing energy system modeling with global weather forecast integration: a German case study with European outlook](https://doi.org/10.1109/EEM64765.2025.11050223). 21st International Conference on the European Energy Market (EEM), 2025.

@@ -1,6 +1,6 @@
 # Clustering and the NTC problem
 
-This page shows how to set the spatial resolution of PyPSA-Eur, for example several nodes in Germany and one node per bidding zone elsewhere, and how to limit trade between zones.
+This page shows how to set the spatial resolution of PyPSA-Eur, for example several nodes in Germany and one node per bidding zone elsewhere, and how to limit trade between zones. The effect of spatial resolution and of the clustering method on model results is studied by {cite:t}`frysztacki2021` and {cite:t}`frysztacki2022`.
 
 :::{iframe} ../clustering-ntc.pdf
 :width: 100%
@@ -73,7 +73,7 @@ The steps stop at the clustered network. They need no weather data and no solver
 
 ## Limiting trade between zones
 
-After clustering, the capacity between two nodes is the sum of the line ratings. Real transfer capacities are lower, and regulators document this gap ([ACER and CEER, 2017](https://www.acer.europa.eu/monitoring/MMR/ACER-CEER_MMR_2016)). Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
+After clustering, the capacity between two nodes is the sum of the line ratings. Real transfer capacities are lower, and regulators document this gap {cite:p}`acer2017`. Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
 
 For a model with several German nodes, a practical mix is to keep the German grid nodal and to replace the capacities of the cross-border lines by NTC values in an own script.
 
@@ -89,5 +89,3 @@ For a model with several German nodes, a practical mix is to keep the German gri
 - PyPSA-Eur configuration: [`clustering`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf), [`electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf)
 - Pull requests with the design decisions: [administrative clustering](https://github.com/PyPSA/pypsa-eur/pull/1502), [bidding zones and custom busmap](https://github.com/PyPSA/pypsa-eur/pull/1578), [TYNDP reference grid with NTCs](https://github.com/PyPSA/pypsa-eur/pull/1646)
 - ACER: [yearly monitoring of capacities for cross-zonal trade](https://www.acer.europa.eu/monitoring/cross-zonal-electricity-trade-2025)
-- Frysztacki, M. M., Hörsch, J., Hagenmeyer, V., & Brown, T. (2021). [The strong effect of network resolution on electricity system models with high shares of wind and solar](https://doi.org/10.1016/j.apenergy.2021.116726). Applied Energy, 291, 116726.
-- Frysztacki, M. M., Recht, G., & Brown, T. (2022). [A comparison of clustering methods for the spatial reduction of renewable electricity optimisation models of Europe](https://doi.org/10.1186/s42162-022-00187-7). Energy Informatics, 5, 4.

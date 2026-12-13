@@ -1,6 +1,6 @@
 # Stochastic optimisation and risk aversion
 
-This page shows how PyPSA finds one investment plan for several scenarios, with optional risk aversion. Both features are in PyPSA v1.4.0; PyPSA-Eur has no setting for them.
+This page shows how PyPSA finds one investment plan for several scenarios, with optional risk aversion. Both features are in PyPSA v1.4.0; PyPSA-Eur has no setting for them. The risk measure, the conditional value at risk, follows {cite:t}`rockafellar2002`.
 
 :::{iframe} ../stochastic.pdf
 :width: 100%
@@ -27,4 +27,3 @@ Set the scenarios after all components are added; they cannot be changed afterwa
 - PyPSA examples: [Stochastic optimisation](https://docs.pypsa.org/latest/examples/stochastic-optimization/) and [Forecast errors and the value of foresight](https://docs.pypsa.org/latest/examples/forecast-errors/)
 - PyPSA guide on [modelling to generate alternatives](https://docs.pypsa.org/latest/user-guide/optimization/modelling-to-generate-alternatives/), for designs that cost only slightly more than the optimum
 - [RESILIENT project](https://resilient-project.github.io/): open methods for planning energy infrastructure under uncertainty, including robust optimisation
-- Rockafellar, R. T., & Uryasev, S. (2002). [Conditional value-at-risk for general loss distributions](https://doi.org/10.1016/S0378-4266(02)00271-6). Journal of Banking & Finance, 26, 1443-1471.

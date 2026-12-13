@@ -8,6 +8,8 @@ project:
   open_access: true
   copyright: "2026"
   github: pypsalabs/workshop-50hertz-202612
+  bibliography:
+  - workshop/references.bib
   # Slide-deck PDFs, copied verbatim into the built site (dev server and HTML
   # export). Each entry lands at the site root under its basename, so a single
   # source file is published at both /<file>.pdf and /workshop/<file>.pdf — the two
