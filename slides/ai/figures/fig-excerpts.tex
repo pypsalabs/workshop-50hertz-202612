@@ -1,33 +1,35 @@
-% Short verbatim excerpts from the instructor's instruction and skill files.
+% Verbatim excerpts from the instructor's instruction and skill files.
 \documentclass[tikz, border=0pt]{standalone}
 \usepackage{../deckstyle}
 \begin{document}
 \begin{canvas}
-% excerpt card: x, y (lower left), height, file name, section, text
+% excerpt card: x, y (lower left), height, file name, section, verbatim lines
 \newcommand{\excerpt}[6]{%
   \fill[card] (#1,#2) rectangle ++(7.35,#3);
   \node[codeline, fill=white, anchor=north west] at (#1+0.3,#2+#3-0.25) {#4};
   \node[tiny, anchor=north east] at (#1+7.05,#2+#3-0.32) {#5};
-  \node[body, text width=6.75cm, anchor=north west] at (#1+0.3,#2+#3-0.75) {#6};}
+  \node[anchor=north west, align=left, text width=6.75cm, font=\fontsize{6.3}{8.1}\selectfont\ttfamily, text=ink]
+    at (#1+0.3,#2+#3-0.78) {\raggedright #6};}
 
 \excerpt{0}{3.4}{3.05}{CLAUDE.md}{communication}{%
-  -- use easy-readable language; prefer ASD STE 100\\[2pt]
-  -- stop and identify confusion rather than proceeding with unclear requirements\\[2pt]
-  -- when presenting three or more items, assign every short codes: \code{F1} findings, \code{Q1} questions, \code{R1} risks}
+  - don't be sycophantic\\[2pt]
+  - use easy-readable language; prefer ASD STE 100\\[2pt]
+  - stop and identify confusion rather than proceeding with unclear requirements\\[2pt]
+  - when instructions conflict significantly, ask and don't pick silently}
 
 \excerpt{7.65}{3.4}{3.05}{CLAUDE.md}{scientific integrity}{%
-  -- State uncertainty explicitly: distinguish what's established, inferred, and guessed.\\[2pt]
-  -- Don't fabricate citations, numbers, results, data, or API signatures.\\[2pt]
-  -- Push back on flawed premises or approaches, don't just comply.}
+  - State uncertainty explicitly: distinguish what's established, inferred, and guessed.\\[2pt]
+  - Push back on flawed premises or approaches, don't just comply.\\[2pt]
+  - Seek the truth, not the desired result.}
 
 \excerpt{0}{0.1}{3.0}{CLAUDE.md}{code}{%
-  -- Prefer errors over silently recovering failures\\[2pt]
-  -- Keep DIFF minimal and avoid unprompted refactoring (Chesterton's Fence)\\[2pt]
-  -- Before changing code, inspect the relevant implementation, tests, and docs}
+  - Keep the code changes LEAN, LOCAL and EFFICIENT\\[2pt]
+  - Before changing code, inspect the relevant implementation, tests, and docs\\[2pt]
+  - Use existing functionality before implementing new solutions}
 
-\excerpt{7.65}{0.1}{3.0}{skills/\textrm{...}/SKILL.md}{research and cluster}{%
-  \textbf{Step by step, MWE first.} Build the smallest example that answers the question.\\[2pt]
-  \textbf{Config is the experiment.} No hard-coded parameters in scripts.\\[2pt]
-  \textbf{Never compute on the login node.} Snakemake always with \code{-{}-profile slurm}.}
+\excerpt{7.65}{0.1}{3.0}{skills/cluster/SKILL.md}{golden rules}{%
+  - **Never compute on the login node.** Anything heavier than `git`, editing, environment installation or a dry run goes to Slurm.\\[2pt]
+  - **Snakemake always with `-{}-profile slurm`**, never with `-{}-cores N` alone.\\[2pt]
+  - **All Snakemake runs go in `screen`**, so they survive SSH disconnects.}
 \end{canvas}
 \end{document}
