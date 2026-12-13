@@ -37,11 +37,41 @@ Variants:
 
 More options of the `clustering` section:
 
-- `countries: {DE: 1, DEA: 3}` resolves one region (here North Rhine-Westphalia) more finely than the rest.
-- `mode: custom_busshapes` clusters to your own regions, for example the four German control areas. It reads `data/busshapes/simplified_<n_clusters>_<base_network>.geojson`.
-- `mode: custom_busmap` reads your own table that maps each substation to a node: `data/busmaps/simplified_<n_clusters>_<base_network>.csv`, with the bus names of the simplified network in the first column and the node name in the second.
-- `copperplate_regions: [[DE00, LUG1]]` removes the limits between the listed nodes.
-- `lines: s_max_pu` (default 0.7) is the usable share of each line rating, a proxy for N-1 security.
+::::{tab-set}
+:::{tab-item} Finer in one region
+```yaml
+clustering:
+  mode: administrative
+  administrative:
+    level: 1
+    countries:
+      DEA: 3     # North Rhine-Westphalia at NUTS3, the rest at NUTS1
+```
+:::
+:::{tab-item} Own regions
+```yaml
+clustering:
+  mode: custom_busshapes
+# reads data/busshapes/simplified_<n_clusters>_<base_network>.geojson,
+# for example the four German control areas
+```
+:::
+:::{tab-item} Own bus map
+```yaml
+clustering:
+  mode: custom_busmap
+# reads data/busmaps/simplified_<n_clusters>_<base_network>.csv:
+# bus name of the simplified network, then node name
+```
+:::
+:::{tab-item} No limit between nodes
+```yaml
+clustering:
+  copperplate_regions:
+  - [DE00, LUG1]
+```
+:::
+::::
 
 ## Try it
 
@@ -74,19 +104,9 @@ The steps stop at the clustered network. They need no weather data and no solver
 
 ## Limiting trade between zones
 
-After clustering, the capacity between two nodes is the sum of the line ratings. Real transfer capacities are lower, and regulators document this gap {cite:p}`acer2017`. Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
-
-For a model with several German nodes, a practical mix is to keep the German grid nodal and to replace the capacities of the cross-border lines by NTC values in an own script.
-
-## Pitfalls
-
-- **`level: bz` with the OSM grid keeps the physical capacities.** The zones are right, but the limits between them are too generous.
-- **`base_network: tyndp` is a transport model with one node per zone.** It cannot be combined with several nodes in Germany. It also needs the three extra settings shown in the variant.
-- **Set a new `run: name` for each variant.** Otherwise Snakemake overwrites the earlier network.
-- **`s_max_pu` acts on every line,** inside Germany as well as on borders.
+Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
 
 ## Resources
 
 - PyPSA-Eur configuration: [`clustering`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf), [`electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf)
 - Pull requests with the design decisions: [administrative clustering](https://github.com/PyPSA/pypsa-eur/pull/1502), [bidding zones and custom busmap](https://github.com/PyPSA/pypsa-eur/pull/1578), [TYNDP reference grid with NTCs](https://github.com/PyPSA/pypsa-eur/pull/1646)
-- ACER: [yearly monitoring of capacities for cross-zonal trade](https://www.acer.europa.eu/monitoring/cross-zonal-electricity-trade-2025)

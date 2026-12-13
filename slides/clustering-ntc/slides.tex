@@ -4,6 +4,29 @@
 \input{preamble}
 \begin{document}
 \figframe{Clustering options}{fig-maps}
+
+% Made with figures/plot_algorithms.py from a PyPSA-Eur v2026.11.1 run for Germany with 30 nodes.
+\begin{frame}{Clustering algorithms}
+  \centering\includegraphics[height=0.7\textheight]{figures/algorithms.pdf}
+
+  \vspace{0.4em}
+  {\scriptsize\color{ink!72} Germany with 30 nodes. Settings: \texttt{algorithm: kmeans}, an own bus map with \texttt{mode: custom\_busmap}, and \texttt{algorithm: hac}.}
+\end{frame}
+
+% Figures from Frysztacki et al. (2021), doi:10.1016/j.apenergy.2021.116726, CC BY 4.0.
+\begin{frame}{Resolution of the grid and of renewable sites}
+  \centering\includegraphics[height=0.74\textheight]{figures/frysztacki2021-cases.png}
+
+  {\scriptsize\color{ink!72} Frysztacki, H\"orsch, Hagenmeyer and Brown (2021), Applied Energy 291, 116726, CC BY 4.0}
+\end{frame}
+
+\begin{frame}{Number of nodes and system cost}
+  \centering\includegraphics[width=0.95\textwidth]{figures/frysztacki2021-costs.png}
+
+  \vspace{0.6em}
+  {\scriptsize\color{ink!72} Frysztacki, H\"orsch, Hagenmeyer and Brown (2021), Applied Energy 291, 116726, CC BY 4.0}
+\end{frame}
+
 \figframe{Aggregated line capacities}{fig-aggregation}
 \figframe{Line ratings and NTCs at German borders}{fig-borders}
 \figframe{Limiting trade between zones}{fig-remedies}

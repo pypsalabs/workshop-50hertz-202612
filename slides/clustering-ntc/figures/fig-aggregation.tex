@@ -35,7 +35,6 @@
 \node[zonebus] (A) at (7.75,4.1) {A};
 \node[zonebus] (B) at (9.45,4.1) {B};
 \draw[line width=3.2pt, draw=brandblue, line cap=round] (A) -- (B) node[midway, above=7pt, note, text=brandblue] {\textbf{4 GW}};
-\node[note, anchor=north west, text width=2.7cm] at (7.3,2.2) {One line, summed capacity. The inner line is gone.};
 
 % ---------------------------------------------------------------- right: three reasons
 \def\rx{10.5}
@@ -47,7 +46,5 @@
   \node[tiny, anchor=west] at (\rx+0.95,\y-0.2) {\s};}
 
 % ---------------------------------------------------------------- the rule
-\fill[card] (7.3,0) rectangle (15,0.95);
-\node[note, anchor=west, text width=7.2cm] at (7.55,0.48) {The capacity the market can use (\textbf{NTC}) is far below the sum of the line ratings.};
 \end{canvas}
 \end{document}

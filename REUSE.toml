@@ -63,3 +63,9 @@ SPDX-License-Identifier = "CC-BY-4.0"
 path = "workshop/figures/pypsa-eur-base.png"
 SPDX-FileCopyrightText = "Contributors to PyPSA-Eur <https://github.com/pypsa/pypsa-eur>"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# Figures from https://doi.org/10.1016/j.apenergy.2021.116726
+path = "slides/clustering-ntc/figures/frysztacki2021-*.png"
+SPDX-FileCopyrightText = "2021 Martha Maria Frysztacki, Jonas Hörsch, Veit Hagenmeyer, Tom Brown"
+SPDX-License-Identifier = "CC-BY-4.0"
