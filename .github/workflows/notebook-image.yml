@@ -6,13 +6,8 @@
 # Change visibility) so the VM pulls it without credentials.
 name: Notebook image
 
+# Started by hand only: this workshop uses the existing hub image.
 on:
-  push:
-    branches: [main]
-    paths:
-    - docker/**
-    - pixi.toml
-    - pixi.lock
   workflow_dispatch:
 
 permissions:
