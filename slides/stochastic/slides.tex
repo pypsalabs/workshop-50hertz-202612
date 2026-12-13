@@ -4,6 +4,29 @@
 \begin{document}
 \figframe{Stochastic optimisation}{fig-stochastic}
 
+\begin{frame}{One plan per scenario}
+  \begin{columns}
+    \begin{column}{0.74\textwidth}
+      \includegraphics[width=\textwidth]{figures/plot_1.pdf}
+    \end{column}
+    \begin{column}{0.23\textwidth}
+      \small
+      Each scenario alone gives a different plan.
+
+      \vspace{1.2em}
+      Which one to build, and what if another scenario arrives?
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The stochastic plan}
+  \includegraphics[width=0.85\textwidth, trim=0cm 1.8cm 0cm 0cm, clip]{figures/plot_3.pdf}
+  \includegraphics[width=0.13\textwidth, trim=5.3cm 1cm 0.3cm 1.8cm, clip]{figures/plot_0.pdf}
+
+  \small
+  It is not the best plan for any single scenario, but it hedges across all of them.
+\end{frame}
+
 \begin{frame}{Regret matrix}
   \begin{columns}
     \begin{column}{0.56\textwidth}
