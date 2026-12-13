@@ -28,7 +28,4 @@ slides/*/slides.*
 !slides/*/slides.tex
 slides/*/figures/*.aux
 slides/*/figures/*.log
-
-# example network of the redispatch block
-!configs/redispatch/british_isles_grid.nc
 !public/workshop/sankey-*.html
