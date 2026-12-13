@@ -22,7 +22,7 @@
 % ---------------------------------------------------------------- three runs
 \begin{scope}[shift={(5.9,0)}]
   \fill[card] (0,2.3) rectangle (9.1,\top);
-  \node[heading] at (0.3,\top-0.28) {Two chains, one difference};
+  \node[heading] at (0.3,\top-0.28) {Market run on forecast or actual weather};
   \foreach \y/\a/\b/\c in {4.95/forecast/actual/pypsared, 3.5/actual/actual/brandblue}{
     \node[stage, fill=ink!60, minimum width=2.3cm] (m) at (1.75,\y) {market run};
     \node[stage, minimum width=2.3cm] (r) at (5.15,\y) {redispatch};
@@ -38,6 +38,5 @@
 % ---------------------------------------------------------------- result and caveat
 \node[anchor=west, font=\fontsize{11}{13}\selectfont] at (0.3,1.55) {effect of the forecast error $=$ \textcolor{pypsared}{A} $-$ \textcolor{brandblue}{B}};
 \node[codeline] at (0.3,0.75) {n.generators\_t.p\_max\_pu = forecast \ \# run 1 \qquad = actual \ \# run 2};
-\node[small, anchor=west, text=muted] at (0.3,0.2) {An upper bound: intraday trade corrects part of the error before redispatch starts.};
 \end{canvas}
 \end{document}

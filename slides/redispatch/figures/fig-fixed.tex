@@ -21,7 +21,7 @@
 \draw[flow, draw=brandblue] (1.6,3.85) -- (1.6,4.35);
 \node[tiny] at (1.33,3.68) {up $=$ down};
 \node[note, anchor=north west, text width=4.2cm] at (0.3,3.1) {Up equals down in each country, so trade stays as sold.};
-\node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {A cost per MWh lets it change as a last resort.};
+\node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {\textbf{Countertrading} changes the exchange, at a cost per MWh.};
 \node[codeline, fill=white] at (0.3,0.5) {cross\_border\_penalty: 10};
 
 % ---------------------------------------------------------------- storage
@@ -52,7 +52,7 @@
   \node[tiny, anchor=east, text=brandblue] at (4.4,4.35) {bid};
   \node[tiny, anchor=east] at (4.4,3.75) {no bid};
   \node[note, anchor=north west, text width=4.2cm] at (0.3,3.1) {A unit without a bid keeps its market schedule.};
-  \node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {This is how you choose who takes part.};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {Here, flexible demand does not take part in redispatch.};
   \node[codeline, fill=white] at (0.3,0.5) {p == market};
 \end{scope}
 \end{canvas}

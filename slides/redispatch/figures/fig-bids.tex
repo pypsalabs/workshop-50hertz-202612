@@ -12,7 +12,6 @@
 \node[heading] at (0.3,\top-0.28) {Objective of the redispatch run};
 \node[anchor=west, font=\fontsize{10}{12}\selectfont] at (0.3,5.38)
   {min\; operating cost $+ \sum$ (\textcolor{brandblue}{bid} $+$ \textcolor{pypsared}{penalty}) $\cdot$ (up $+$ down)};
-\node[tiny, anchor=west] at (0.3,4.85) {Bids and the penalty steer the solution. They are not payments.};
 \node[codeline, fill=white] at (10.5,5.4) {m.objective += (up\_bid * up\\ \quad + down\_bid * down).sum()};
 
 % ---------------------------------------------------------------- bids per carrier
@@ -44,7 +43,7 @@
   \foreach \x/\l in {0.5/0, 4.73/highest}{ \draw[ink, line width=0.5pt] (\x,2.55) -- (\x,2.47); \node[tiny, anchor=north] at (\x,2.45) {\l}; }
   \node[small, anchor=south, text=brandblue] at (2.4,2.98) {marginal costs of all units};
   \node[small, anchor=south, text=pypsared] at (5.0,3.22) {\textbf{penalty 300}};
-  \node[note, anchor=north west, text width=5.5cm] at (0.3,1.75) {Above the cost spread, no swap of two units pays for itself. Only moves that relieve a line remain.};
+  \node[note, anchor=north west, text width=5.5cm] at (0.3,1.75) {Each MWh moved costs 300 EUR. Replacing a plant by a cheaper one saves less. So plants move only where a line limit requires it.};
 \end{scope}
 \end{canvas}
 \end{document}
