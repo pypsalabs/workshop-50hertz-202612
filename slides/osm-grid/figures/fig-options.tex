@@ -8,17 +8,17 @@
   note/.style = {font=\fontsize{8}{10}\selectfont},
   yaml/.style = {codeline, fill=white, anchor=south west},
 }
-\foreach \i/\t in {0/{Voltage levels}, 1/{Transformers}, 2/{Planned lines}, 3/{Official data}}{
+\foreach \i/\t in {0/{Voltage levels}, 1/{Transformers}, 2/{Planned lines}, 3/{Dynamic line rating}}{
   \fill[card] (\i*\cw+\i*0.3,0) rectangle ++(\cw,\top);
   \node[heading] at (\i*\cw+\i*0.3+0.25,\top-0.28) {\t};
 }
 % ---------------------------------------------------------------- voltage levels
 \begin{scope}[shift={(0.25,0)}]
-  \foreach \y/\v/\c in {5.3/{380 kV}/brandblue, 4.85/{220 kV}/brandblue, 4.4/{110 kV}/pypsared, 3.95/{63 kV}/pypsared}{
+  \foreach \y/\v/\c in {5.55/{750 kV}/brandblue, 5.17/{380 kV}/brandblue, 4.79/{300 kV}/brandblue, 4.41/{220 kV}/brandblue, 4.03/{110 kV}/pypsared, 3.65/{63 kV}/pypsared}{
     \draw[\c, line width=1.6pt, line cap=round] (0,\y) -- (1.5,\y);
     \node[note, anchor=west, text=\c] at (1.7,\y) {\v};
   }
-  \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Default: 220 kV and above. Lower levels are \textbf{experimental} and need a fresh build.};
+  \node[note, anchor=north west, text width=3.0cm] at (0,3.3) {Default: 220 kV and above. Lower levels are \textbf{experimental}.};
   \node[yaml] at (0,0.3) {electricity:\\ \ voltages: [110.,\\ \ \ \ 220., 380., ...]};
 \end{scope}
 % ---------------------------------------------------------------- transformers
@@ -40,11 +40,14 @@
   \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Projects from the TYNDP and the German grid plan, selected by status.};
   \node[yaml] at (0,0.3) {transmission\_projects:\\ \ enable: true\\ \ status: [confirmed]};
 \end{scope}
-% ---------------------------------------------------------------- upcoming
+% ---------------------------------------------------------------- dynamic line rating
 \begin{scope}[shift={(3*\cw+1.15,0)}]
-  \node[tagred, anchor=west] at (0,5.4) {OPEN PR};
-  \node[note, anchor=north west, text width=3.0cm] at (0,5.05) {\textbf{JAO static grid model}: published line impedances and ratings, matched to the OSM lines.};
-  \node[note, anchor=north west, text width=3.0cm] at (0,2.8) {\textbf{TYNDP 2026} projects replace the 2020 list.};
+  \draw[ink!30, line width=1.6pt, line cap=round] (0,4.3) -- (3.0,4.3);
+  \draw[brandblue, line width=1.2pt] plot[smooth] coordinates {(0,4.75) (0.5,5.15) (1.0,4.6) (1.5,5.3) (2.0,4.9) (2.5,5.4) (3.0,4.8)};
+  \node[tiny, anchor=north] at (1.5,4.2) {fixed rating};
+  \node[tiny, text=brandblue, anchor=south east] at (3.0,5.45) {with wind and cold};
+  \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Line ratings that follow wind speed and temperature, hour by hour.};
+  \node[yaml] at (0,0.3) {lines:\\ \ dynamic\_line\_rating:\\ \ \ \ activate: true};
 \end{scope}
 \end{canvas}
 \end{document}

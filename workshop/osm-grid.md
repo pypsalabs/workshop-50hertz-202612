@@ -15,19 +15,6 @@ This page shows how PyPSA-Eur v2026.11.1 selects its grid dataset, which setting
 
 The prebuilt dataset has five tables: `buses.csv`, `lines.csv`, `links.csv`, `converters.csv` and `transformers.csv`. All versions are listed in `data/versions.csv`.
 
-| `data: osm: source` | What happens |
-|---|---|
-| `archive` | Download the prebuilt tables from data.pypsa.org (default) |
-| `primary` | Download the same tables from Zenodo |
-| `build` | Query OpenStreetMap and build the tables now, with `version: unknown` |
-
-Further settings:
-
-- **`electricity: voltages`** lists the voltage levels to keep. Levels down to 63 kV are experimental and need `source: build`; start from `config/examples/config.distribution-grid-experimental.yaml` in the PyPSA-Eur repository.
-- **`clustering: simplify_network: to_380: false`** is meant for unclustered networks (`n_clusters: all`).
-- **`transmission_projects: enable: false`** suits a model of a past year.
-- Open pull requests: [JAO static grid model](https://github.com/PyPSA/pypsa-eur/pull/2471) and [TYNDP 2026 projects](https://github.com/PyPSA/pypsa-eur/pull/2469).
-
 ## Try it
 
 1. Build the base network of Germany. No solver is needed.
@@ -46,8 +33,7 @@ Further settings:
    n.explore()
    ```
 
-3. Pick one line that you know well. Compare `length`, `num_parallel`, `r`, `x` and `s_nom` in `n.lines` with your own data. OpenStreetMap has routes, voltages and circuits; the electrical parameters come from standard line types.
-4. Open the prebuilt tables in `data/osm/archive/0.8/`. This is the format a custom grid dataset must have.
+3. Open the prebuilt tables in `data/osm/archive/0.8/`. This is the format a custom grid dataset must have.
 
 ## Own grid data
 
@@ -57,4 +43,4 @@ PyPSA-Eur has no setting for custom line tables. One route is to provide your gr
 
 - [PyPSA-Eur documentation: base network](https://pypsa-eur.readthedocs.io/en/latest/data-base-network/) with an interactive map of the prebuilt grid
 - [PyPSA-Eur configuration: `electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf), [`data`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#data_cf) and [`transmission_projects`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#transmission_projects_cf)
-- [PyPSA-Eur #1740](https://github.com/PyPSA/pypsa-eur/pull/1740): voltage levels from 63 kV
+- Pull requests: [voltage levels from 63 kV #1740](https://github.com/PyPSA/pypsa-eur/pull/1740), [JAO static grid model #2471](https://github.com/PyPSA/pypsa-eur/pull/2471) (open), [TYNDP 2026 projects #2469](https://github.com/PyPSA/pypsa-eur/pull/2469) (open)

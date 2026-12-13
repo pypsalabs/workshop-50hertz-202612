@@ -10,5 +10,8 @@ sector:
 
 data:
   osm:
-    source: archive
-    version: "0.8"   # default: latest
+    source: archive    # or primary (Zenodo), or build (query OpenStreetMap now)
+    version: "0.8"     # default: latest
+
+transmission_projects:
+  enable: false        # today's grid without planned lines
