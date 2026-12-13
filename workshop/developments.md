@@ -1,10 +1,6 @@
 # Past and future developments of PyPSA and PyPSA-Eur
 
-:::{div}
-:class: block-meta
-**Question:** What changed in the past year, what must we change in our configs, and what comes next?<br>
-**Status:** Slides 1, 2, 4 and 5 show released features (PyPSA v1.4.0, PyPSA-Eur v2026.11.1). Topology optimisation is an open pull request ([PyPSA #2268](https://github.com/PyPSA/PyPSA/pull/2268)). The first modelblock in PyPSA-Eur is an open pull request ([PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327)). Slides 3 and 6 show plans.
-:::
+This page collects recent changes in PyPSA and PyPSA-Eur, the configuration keys that changed with them, and what is planned next.
 
 :::{iframe} ../developments.pdf
 :width: 100%
@@ -12,12 +8,12 @@
 :::
 
 :::{important} PyPSA User Survey 2026
-The survey decides what is built next. It takes 10 to 15 minutes and is open until 20 December 2026: [pypsa.org/survey](https://pypsa.org/survey).
+The survey helps to decide what is built next. It takes 10 to 15 minutes and is open until 20 December 2026: [pypsa.org/survey](https://pypsa.org/survey).
 :::
 
-## What changed for your configs
+## Recent changes to configuration keys
 
-An outdated key raises no error in most cases. PyPSA-Eur ignores it and uses the default. Check a config from an older version line by line against this list and the [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/).
+A config written for an older version may contain keys that are no longer read. PyPSA-Eur ignores them and uses the default. The [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) has the full list; these are the five most relevant changes.
 
 **1. Wildcards are gone (v2026.09.0).** The `scenario` block is no longer read. File names are fixed: `base`, `simplified`, `clustered`, `composed_{horizon}`, `solved_{horizon}`.
 
@@ -83,24 +79,9 @@ solving:
     transmission_losses: {mode: tangents, segments: 2}
 ```
 
-See the block on [power flow and network losses](power-flow-losses.md).
+See the page on [power flow and network losses](power-flow-losses.md).
 
-**5. Several custom power plant files (v2026.11.0).**
-
-```yaml
-# before: one fixed file data/custom_powerplants.csv
-electricity:
-  custom_powerplants: true
-
-# now
-electricity:
-  custom_powerplants: "Country == 'DE'"
-  custom_powerplants_fn:
-  - data/custom_powerplants.csv
-  - data/powerplants_mastr.csv
-```
-
-**6. Input data have versions (v2026.02.0, own version files since v2026.08.0).** See the block on [own data](custom-data.md).
+**5. Input data have versions (v2026.02.0, own version files since v2026.08.0).** See the page on [own data](custom-data.md).
 
 ```yaml
 # before: no control over the data version
@@ -114,36 +95,21 @@ data:
     version: "0.8"      # or latest
 ```
 
-**7. Voltage levels can be kept (v2026.11.0).**
-
-```yaml
-clustering:
-  simplify_network:
-    to_380: false       # default true: map all lines to 380 kV
-  cluster_network:
-    n_clusters: all     # recommended together with to_380: false
-```
-
-See the block on the [OSM grid](osm-grid.md).
-
-**8. The objective has no constant (v2026.11.0).** PyPSA-Eur no longer subtracts the capital cost of existing capacity as a constant. `solving: check_objective: expected_value` is compared with the total system cost and must be updated. See the block on [solving](solving.md).
-
 ## Roadmap
 
-- [PyPSA Roadmap](https://pypsa.org/roadmap) lists the planned features and a timeline of shipped features back to the first commit in 2015.
-- [PyPSA - Roadmap](https://github.com/orgs/PyPSA/projects/15) is the project board on GitHub. It tracks the issues and pull requests behind the roadmap with their status and priority.
-- [PyPSA User Survey 2026](https://pypsa.org/survey) helps to decide what is built next.
+- [PyPSA Roadmap](https://pypsa.org/roadmap): planned features and a timeline of shipped features.
+- [Project board on GitHub](https://github.com/orgs/PyPSA/projects/15): the issues and pull requests behind the roadmap.
 
 Close to release in PyPSA, after v1.4.0:
 
 | Feature | State | Link |
 |---|---|---|
-| Flow-based market coupling | merged, not released | [PyPSA #2069](https://github.com/PyPSA/PyPSA/pull/2069), [block](flow-based.md) |
-| Numerical scaling | merged, not released | [PyPSA #2052](https://github.com/PyPSA/PyPSA/pull/2052), [block](solving.md) |
+| Flow-based market coupling | merged, not released | [PyPSA #2069](https://github.com/PyPSA/PyPSA/pull/2069), [page](flow-based.md) |
+| Numerical scaling | merged, not released | [PyPSA #2052](https://github.com/PyPSA/PyPSA/pull/2052), [page](solving.md) |
 | Zonal PTDF with generation shift keys | open | [PyPSA #1932](https://github.com/PyPSA/PyPSA/pull/1932) |
 | Topology optimisation: lines and transformers that the optimiser may switch | open | [PyPSA #2268](https://github.com/PyPSA/PyPSA/pull/2268) |
 
-Topology optimisation follows phase-shifting transformers (PyPSA v1.3.0) as the next tool for grid operation. The pull request proposes this use:
+The topology optimisation pull request proposes this use:
 
 ```python
 n.lines.loc[candidates, "committable"] = True
@@ -153,15 +119,10 @@ n.lines_t.status  # 1 closed, 0 open
 
 ## Modelblocks
 
-Modelblocks are small workflows that prepare one dataset: download, process to your regions, validate against a schema. Each block has its own version. A model plugs the block in instead of keeping its own copy of the code.
-
-- Blocks that PyPSA-Eur plans to use: regions, gas grid, power plants, hydro.
-- Steps that PyPSA-Eur plans to offer as blocks: OSM power grid, industry, energy balances.
-- The first integration is the gas grid block in [PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327) (open).
+Modelblocks are small workflows that prepare one dataset: download, process to your regions, validate against a schema. Each block has its own version, and a model plugs it in instead of keeping its own copy of the code. The first integration is the gas grid block in [PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327) (open).
 
 ## Resources
 
-- [PyPSA release notes](https://docs.pypsa.org/latest/release-notes/) and [What's new in PyPSA v1.0](https://docs.pypsa.org/latest/user-guide/v1-guide/)
+- [PyPSA release notes](https://docs.pypsa.org/latest/release-notes/)
 - [PyPSA-Eur release notes](https://pypsa-eur.readthedocs.io/en/latest/release_notes/) and [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/)
-- Streamlined workflow: [PyPSA-Eur #1838](https://github.com/PyPSA/pypsa-eur/pull/1838)
-- Check a config for removed keys: `pixi run validate-config config/config.yaml`
+- Check a config against the schema: `pixi run validate-config config/config.yaml`

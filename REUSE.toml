@@ -36,7 +36,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
 # Figure from https://doi.org/10.1038/s41467-024-54853-3
-path = "workshop/weather-years-system-cost.png"
+path = "slides/weather-years/figures/weather-years-system-cost.png"
 SPDX-FileCopyrightText = "2024 Ebbe Kyhl Gøtske, Gorm Bruun Andresen, Fabian Neumann, Marta Victoria"
 SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
 

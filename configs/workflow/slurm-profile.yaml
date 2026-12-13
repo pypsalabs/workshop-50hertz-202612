@@ -1,6 +1,5 @@
 # Snakemake profile for a SLURM cluster: every rule becomes one batch job.
-# Save as profiles/slurm/config.yaml and run: snakemake --profile profiles/slurm
-# Adapt the partition name to your cluster (see `sinfo`).
+# Save as profiles/slurm/config.yaml and adapt the partition name (see `sinfo`).
 
 executor: cluster-generic
 cluster-generic-submit-cmd:
@@ -14,17 +13,15 @@ cluster-generic-submit-cmd:
     --partition={resources.partition}
 cluster-generic-cancel-cmd: scancel
 
-# What a rule gets if it does not ask for more.
 default-resources:
   mem_mb: 6000
   runtime: 2h
   partition: standard
 
-jobs: 999                         # upper limit of jobs in the queue at the same time
-local-cores: 1                    # cores for small rules that run on the login node
-latency-wait: 60                  # seconds to wait for output files on a slow file system
+jobs: 999
+local-cores: 1                    # for small rules that run on the login node
+latency-wait: 60
 max-jobs-per-second: 10
 max-status-checks-per-second: 1
-restart-times: 0
-keep-going: true                  # continue with independent jobs if one fails
+keep-going: true
 rerun-incomplete: true

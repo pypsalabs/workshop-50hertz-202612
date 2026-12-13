@@ -1,22 +1,13 @@
-# Own data in PyPSA-Eur v2026.11.1: versioned inputs and custom power plants.
-# Use together with a base config, e.g. configs/workflow.yaml.
+# Own dataset versions and own power plants. Use on top of a base config.
 
 data:
   version_files:
-  - data/versions.csv             # upstream registry of all datasets
-  - data/my_versions.csv          # own rows; a later file overrides earlier ones
-  osm:
-    source: archive
-    version: "0.8"                # pinned; my_versions.csv points this row to an own mirror
-  powerplants:
-    source: primary               # original URL instead of the data.pypsa.org mirror
-    version: 0.9.1
+  - data/versions.csv
+  - data/my_versions.csv          # later files win
 
 electricity:
-  # Remove German plants from the powerplantmatching table (ISO2 country codes),
-  # and keep the default filter on commissioning and retirement dates.
+  # default filter, without the German plants of the matched table
   powerplants_filter: "Country != 'DE' and (DateOut > 2025 or DateOut != DateOut) and (DateIn < 2026 or DateIn != DateIn)"
-  # Add the German plants from the own table instead.
   custom_powerplants: "Country == 'DE'"
   custom_powerplants_fn:
   - data/powerplants_mastr.csv

@@ -10,7 +10,6 @@
 \node[tagred, anchor=north east] at (8.0,6.25) {open pull request};
 \node[codeline, anchor=north west] at (0.3,5.5) {cutout = atlite.Cutout(\\ \ \ "forecast.nc",\\ \ \ module="open\_meteo",\\ \ \ open\_meteo\_api="forecast",\\ \ \ open\_meteo\_model="icon\_d2",\\ \ \ time=slice(today, today + 3 days),\\ \ \ x=slice(7, 11.5), y=slice(53, 55),\\ )\\ cutout.prepare(features=["wind"])};
 \node[codeline, anchor=north west] at (0.3,1.75) {cutout.wind("Vestas\_V112\_3MW",\\ \ \ interpolation\_method="power")};
-\node[small, anchor=west, text=muted] at (0.3,0.35) {From here on, a forecast cutout works like any other cutout.};
 
 % ---------------------------------------------------------------- endpoints
 \begin{scope}[shift={(8.6,3.45)}]

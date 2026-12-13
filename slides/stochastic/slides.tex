@@ -2,9 +2,9 @@
 % Plots from the PyPSA workshop deck of 14 October 2026 (toy model with three scenarios).
 \input{preamble}
 \begin{document}
-\figframe{Stochastic optimisation: one investment plan that holds across scenarios}{fig-stochastic}
+\figframe{Stochastic optimisation}{fig-stochastic}
 
-\begin{frame}{The stochastic plan has the lowest expected cost, but keeps a costly tail}
+\begin{frame}{Regret matrix}
   \begin{columns}
     \begin{column}{0.56\textwidth}
       \includegraphics[height=0.74\textheight]{figures/regret_5.pdf}
@@ -22,7 +22,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{More risk aversion levels out the cost across scenarios}
+\begin{frame}{Risk aversion}
   \begin{columns}
     \begin{column}{0.72\textwidth}
       \includegraphics[width=\textwidth]{figures/stoch_plot_2.pdf}
@@ -37,7 +37,7 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}{Hedging trades a higher expected cost for a lower tail cost}
+\begin{frame}{Risk hedging}
   \begin{columns}
     \begin{column}{0.58\textwidth}
       \includegraphics[width=\textwidth]{figures/cvar_tradeoff.pdf}

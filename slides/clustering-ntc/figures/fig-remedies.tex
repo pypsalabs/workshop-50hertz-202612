@@ -10,7 +10,7 @@
   code/.style = {codeline, fill=white, font=\fontsize{6.6}{9.2}\selectfont\ttfamily},
   pro/.style = {note, anchor=west},
 }
-\foreach \i/\t in {0/{1\quad Use published NTCs}, 1/{2\quad Use a flow-based domain}, 2/{3\quad Compute your own limits}}{
+\foreach \i/\t in {0/{Published NTCs}, 1/{Flow-based domain}, 2/{Own limits}}{
   \fill[card] (\i*\cw+\i*0.3,\bot) rectangle ++(\cw,\top-\bot);
   \node[heading] at (\i*\cw+\i*0.3+0.3,\top-0.28) {\t};}
 \newcommand{\good}[3]{\node[iconsmall, text=brandblue, font=\fontsize{7}{7}\selectfont] at (#1+0.12,#2) {\faCheck}; \node[pro] at (#1+0.4,#2) {#3};}

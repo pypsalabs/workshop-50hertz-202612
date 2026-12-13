@@ -13,8 +13,6 @@ workshop/tmp/
 !workshop/logo*.png
 !workshop/figures/*.png
 !slides/**/*.png
-!workshop/weather-years-system-cost.png
-!workshop/time-series-aggregation.png
 *cleared.ipynb
 
 # local asset-generation utilities
@@ -33,3 +31,4 @@ slides/*/figures/*.log
 
 # example network of the redispatch block
 !configs/redispatch/british_isles_grid.nc
+!public/workshop/sankey-*.html

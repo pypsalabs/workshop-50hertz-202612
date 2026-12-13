@@ -1,12 +1,10 @@
-# Several weather years: overrides for PyPSA-Eur v2026.11.1.
-# Each scenario in the scenario file sets its own snapshots and cutouts.
+# Several weather years with PyPSA-Eur v2026.11.1.
 run:
   prefix: weather-years
-  name: all             # or a list, e.g. [wy-2012, wy-2013]
+  name: all
   scenarios:
     enable: true
     file: config/scenarios.weather-years.yaml
 
 load:
-  # Synthetic demand for all years, so that the method is the same in each year.
-  prefer_synthetic: true
+  prefer_synthetic: true  # same demand method in every year

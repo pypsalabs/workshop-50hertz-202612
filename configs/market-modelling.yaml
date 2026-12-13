@@ -1,15 +1,10 @@
-# Dispatch-only market model of Europe with one node per bidding zone.
-# Overrides for PyPSA-Eur v2026.11.1; all other settings keep their defaults.
-#
-#   snakemake -call solve_networks --configfile <path>/market-modelling.yaml
+# Dispatch-only market model of Europe, one node per bidding zone (PyPSA-Eur v2026.11.1).
 
 run:
   name: market-bz
 
-planning_horizons: 2025  # a label for file names; the year comes from the snapshots
+planning_horizons: 2025
 
-# One month keeps the model small. Start on the first day of a month:
-# dynamic fuel prices need this in v2026.11.1 (fixed by PR 2466).
 snapshots:
   start: "2024-01-01 00:00"
   end: "2024-01-31 23:00"
@@ -20,37 +15,25 @@ atlite:
 sector:
   enabled: false
 
-# Emissions are priced below, so no cap is needed.
 co2_budget:
   upper:
 
 electricity:
-  # TYNDP reference grid: bidding zones linked by net transfer capacities
-  base_network: tyndp
-  transmission_limit: v1.0  # no grid expansion
-  # no capacity expansion: existing plants only
+  base_network: tyndp  # bidding zones linked by net transfer capacities
+  transmission_limit: v1.0
   extendable_carriers:
     Generator: []
-    StorageUnit: []
     Store: []
     Link: []
-  renewable_carriers: [solar, onwind, offwind-ac, hydro]
-  estimate_renewable_capacities:
-    year: 2024
   estimate_battery_capacities: true
-  # spinning reserve held back by plants that are online
   operational_reserve:
     activate: true
-    epsilon_load: 0.02
-    epsilon_vres: 0.02
-    contingency: 4000
 
-# Only today's grid: no planned projects.
 transmission_projects:
   enable: false
 
 links:
-  p_min_pu: 0
+  p_min_pu: 0  # the TYNDP grid has one link per direction
 
 clustering:
   mode: administrative
@@ -61,51 +44,32 @@ clustering:
   build_bidding_zones:
     remove_islands: true
     aggregate_to_tyndp: true
-  # Thermal plants stay individual units; others merge per zone.
-  exclude_carriers: [nuclear, lignite, coal, CCGT]
-  # Merged plants are split into efficiency classes, which gives a merit order.
+  exclude_carriers: [nuclear, lignite, coal, CCGT]  # these stay single units
   consider_efficiency_classes: [0.1, 0.3, 0.5, 0.7, 0.9]
 
 conventional:
-  unit_commitment: true     # minimum load, start-up cost, minimum up and down time
-  dynamic_fuel_price: true  # monthly fuel prices
-  estimate_efficiencies:
-    enable: true
+  unit_commitment: true
+  dynamic_fuel_price: true
 
 costs:
-  year: 2025
   emission_prices:
     enable: true
-    dynamic: true  # daily CO2 price, rolling mean
+    dynamic: true
 
 renewable:
   onwind:
-    resource_classes: 3  # good and poor sites of a zone get separate profiles
-    excluder_resolution: 500  # coarse land raster: faster to build
-  offwind-ac:
-    excluder_resolution: 500
-  solar:
-    excluder_resolution: 500
+    resource_classes: 3
   hydro:
-    # Reservoirs follow the seasonal inflow pattern and do not empty early.
     flatten_dispatch: true
-    flatten_dispatch_buffer: 0.2
-
-load:
-  supplement_synthetic: false
 
 solving:
   options:
-    # A high price instead of an infeasible model when supply is short.
     load_shedding:
       enable: true
       default_cost: 3000
-    linearized_unit_commitment: true  # no binaries: an LP that HiGHS solves
-    # Limited foresight: solve 9 days, keep 7, move on.
     rolling_horizon: true
-    horizon: 216
-    overlap: 48
-    transmission_losses: false
+    horizon: 216  # snapshots solved per window
+    overlap: 48   # of which discarded
   solver:
     name: highs
     options: highs-default

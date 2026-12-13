@@ -1,5 +1,4 @@
-# One node per bidding zone, grid from OpenStreetMap.
-# The lines between zones keep their summed physical capacity.
+# One node per bidding zone; lines keep their summed physical capacity.
 run:
   name: bidding-zones
 

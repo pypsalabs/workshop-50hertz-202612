@@ -1,19 +1,17 @@
-# Scenario management: three model runs from one command.
-# Copy to config/config.workshop.yaml in a PyPSA-Eur v2026.11.1 checkout.
+# Scenario management on a small test model: Germany, two weeks, ten nodes.
 
 run:
-  prefix: workshop                # results/workshop/<scenario>/...
-  name: all                       # all scenarios, or a list: [reference, no-losses]
+  prefix: workshop
+  name: all                       # or a list of scenario names
   scenarios:
     enable: true
     file: config/scenarios.workshop.yaml
 
-# Small model for a first try: Germany, two weeks, ten nodes, electricity only.
 countries: [DE]
 
 snapshots:
   start: "2013-03-01 00:00"
-  end: "2013-03-14 23:00"         # last snapshot, inclusive
+  end: "2013-03-14 23:00"
 
 clustering:
   cluster_network:
@@ -24,7 +22,7 @@ sector:
 
 renewable:
   onwind:
-    excluder_resolution: 1000     # coarse land eligibility raster (m), faster
+    excluder_resolution: 1000     # coarse land raster (m), faster
   solar:
     excluder_resolution: 1000
 

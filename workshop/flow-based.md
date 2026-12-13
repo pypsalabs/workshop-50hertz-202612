@@ -1,36 +1,23 @@
 # Flow-based market coupling
 
-:::{div}
-:class: block-meta
-**Question:** How can a zonal market model respect the limits of the grid inside and between zones, without modelling every line?<br>
-**Status:** Flow-based domains as a global constraint are merged in PyPSA ([#2069](https://github.com/PyPSA/PyPSA/pull/2069)) but not yet released; PyPSA v1.4.0 does not have them. The helper for zonal PTDFs is an open pull request ([#1932](https://github.com/PyPSA/PyPSA/pull/1932)). Importers for published domains are planned. PyPSA-Eur v2026.11.1 has no flow-based option.
-:::
+This page shows how to add a flow-based domain to a zonal PyPSA network and where such domains come from. The feature is merged in PyPSA ([#2069](https://github.com/PyPSA/PyPSA/pull/2069)) but not yet released, and PyPSA-Eur has no setting for it.
 
 :::{iframe} ../flow-based.pdf
 :width: 100%
 :title: Flow-based market coupling slides
 :::
 
-## The idea in three terms
-
-- **Net position** `NP`: what a zone exports (generation minus load).
-- **Zonal PTDF**: the flow on a critical line per MW of net position of a zone.
-- **RAM** (remaining available margin): the capacity left on that line for trade.
-
-Each critical line under each outage (a *CNEC*) gives one constraint, `sum(PTDF * NP) <= RAM`. All constraints together form the flow-based domain.
-
 ## Code
 
-There is no PyPSA-Eur configuration for this block. The domain is added to a zonal PyPSA network with one bus per zone and **no lines or links between the zones of the domain**.
+The network has one bus per zone and no lines or links between the zones of the domain.
 
 ```python
 import pandas as pd
 import pypsa
 
-n = pypsa.Network("zonal.nc")  # one bus per bidding zone
+n = pypsa.Network("zonal.nc")
 
-# zonal_ptdf: one row per CNEC, one column per zone bus
-# ram: one value per CNEC (or a snapshot x CNEC table)
+# one row per critical line and outage (CNEC), one column per zone bus
 zonal_ptdf = pd.DataFrame(
     {"DE": [0.33, 0.33], "FR": [-0.33, 0.67], "NL": [0.0, 0.0]},
     index=["AB (+)", "BC (+)"],
@@ -45,41 +32,34 @@ n.buses_t.marginal_price        # price of each zone
 n.global_constraints_t.mu_ram   # value of 1 MW more margin on each CNEC
 ```
 
-Useful details:
-
-- A time-varying domain uses a `(snapshot, CNEC)` MultiIndex for `zonal_ptdf` and a snapshot x CNEC table for `ram`.
-- A CNEC with `ram = NaN` is dropped in that snapshot.
-- Several domains sit side by side with `add_flow_based(..., domain="Nordic")`. Each domain has its own zero-sum balance.
+- A time-varying domain uses a `(snapshot, CNEC)` index for `zonal_ptdf` and a snapshot by CNEC table for `ram`. A `ram` of `NaN` drops the CNEC in that snapshot.
+- Several domains sit side by side with `add_flow_based(..., domain="Nordic")`.
 - An HVDC link is one more column, named after the `Link`.
 
 ## Where domains come from
 
-| Source | What it is | Format | Watch out for |
-|---|---|---|---|
-| [JAO publication tool](https://publicationtool.jao.eu/core/) | Day-ahead domain of the Core region, one per hour | CSV, `;` separated. Columns `Ptdf_<hub>`, `Ram`, `Presolved`, and many descriptive columns | Keep only rows with `Presolved` true. `CneName` is not unique, use `Id`. HVDC ends appear as virtual hubs. |
-| [ERAA](https://www.entsoe.eu/eraa/) | Domains for future target years, Core and Nordic | Excel. One PTDF and one RAM sheet per year, one RAM column per season | An empty RAM means the CNEC is not part of that season. Zone names differ from PyPSA-Eur bus names. |
-| Own capacity calculation | The domain a TSO computes itself | Any table with CNEC rows, zone columns and a RAM | Net position convention, link direction, zone names. |
+| Source | Scope | File layout |
+|---|---|---|
+| [JAO publication tool](https://publicationtool.jao.eu/core/) | Core region, day-ahead, one domain per hour | CSV with `;`. Columns `Ptdf_<hub>`, `Ram`, `Presolved`, `Id` |
+| [ERAA](https://www.entsoe.eu/eraa/) | Core and Nordic, future target years | Excel. One PTDF and one RAM sheet per year, one RAM column per season |
+| Own capacity calculation | Any | A table with CNEC rows, zone columns and a RAM |
 
-A minimal reader for a JAO file (sketch, check the column names of your download):
+Importers for these formats are planned. Until then, read the file with pandas. A sketch for a JAO file (check the column names of your download):
 
 ```python
 df = pd.read_csv("finalComputation.csv", sep=";")
 df = df[df["Presolved"]].set_index("Id")
 
 zonal_ptdf = df.filter(regex="^Ptdf_").rename(columns=lambda c: c.removeprefix("Ptdf_"))
-ram = df["Ram"]
-
 zones = n.buses.index.intersection(zonal_ptdf.columns)
-n.c.global_constraints.add_flow_based(zonal_ptdf[zones], ram)
+n.c.global_constraints.add_flow_based(zonal_ptdf[zones], df["Ram"])
 ```
 
-This sketch drops the virtual hubs of HVDC links. To keep them, see the pitfall on conventions below.
+To derive an own domain from a nodal network, `sub.calculate_PTDF()` and `sub.calculate_BODF()` give the nodal factors. A helper for zonal PTDFs with generation shift keys is an open pull request ([#1932](https://github.com/PyPSA/PyPSA/pull/1932)). The margins remain your input.
 
 ## Try it
 
-The built-in constraint needs the development version of PyPSA.
-
-1. Clone PyPSA and start Jupyter from the clone. [`uv`](https://docs.astral.sh/uv/) installs the development version into a temporary environment:
+1. Clone PyPSA and start Jupyter with the development version. [`uv`](https://docs.astral.sh/uv/) installs it into a temporary environment:
 
    ```sh
    git clone --depth 1 https://github.com/PyPSA/PyPSA.git
@@ -87,39 +67,20 @@ The built-in constraint needs the development version of PyPSA.
    uv run --with jupyterlab jupyter lab docs/examples
    ```
 
-2. Open `fbmc-simple-example.ipynb`. Parts 1 to 3 build the domain constraint by hand with `linopy`. They also run with PyPSA v1.4.0, for example on the workshop hub.
-3. Go to the appendix of the same notebook. It repeats the example with `add_flow_based`.
-4. Change one RAM value and solve again. Compare `n.buses_t.net_position` and `n.global_constraints_t.mu_ram`.
-5. Open `fbmc-building-domain.ipynb` to compute a domain from a nodal grid: nodal PTDF, generation shift keys, zonal PTDF, CNEC selection, RAM, N-1.
+2. Open `fbmc-simple-example.ipynb`. Parts 1 to 3 build the constraint by hand with `linopy` and also run with PyPSA v1.4.0, for example on the workshop hub. The appendix repeats the example with `add_flow_based`.
+3. Change one RAM value and solve again. Compare `n.buses_t.net_position` and `n.global_constraints_t.mu_ram`.
+4. Open `fbmc-building-domain.ipynb` to compute a domain from a nodal grid.
 
 ## Pitfalls
 
-- **Two net position conventions.** In PyPSA, the net position of a zone includes the flow on its HVDC links. JAO files and the Core methodology use *virtual hubs*: the net position is generation minus load, and each link end has its own hub column. Both describe the same domain, but the link columns differ. The [user guide](https://docs.pypsa.org/latest/user-guide/optimization/global-constraints/#flow-based-market-coupling) gives the conversion.
-- **No free lines inside the domain.** A line or an unlimited link between two flow-based zones lets power bypass the domain. Remove them or model them as link columns.
-- **Zone names must match bus names.** The method fails if a PTDF column is not a bus or link of the network.
-- **Prices are still zonal.** A binding CNEC splits zone prices. `mu_ram` tells which line is the cause.
-- **The domain is an input.** PyPSA does not compute base flows, safety margins or the 70% minimum margin rule. These are part of the RAM you provide.
-- **A domain fits one grid state.** A domain from 2026 does not describe a 2035 grid. For future years, use ERAA domains or build your own.
-
-## Beyond PyPSA-Eur
-
-To derive an own domain from a nodal PyPSA-Eur network:
-
-```python
-sub = n.sub_networks.obj.iloc[0]
-sub.calculate_PTDF()            # nodal PTDF, released
-sub.calculate_BODF()            # outage factors for N-1, released
-
-# open pull request #1932, the name may still change
-zonal_ptdf = sub.calculate_zonal_PTDF(node_to_zone, gsk="capacity")
-```
-
-The generation shift key (GSK) states how a zone's export spreads over its nodes. It is a modelling choice, and the domain depends on it. PyPSA has no helper for the RAM. A simple start is the line rating times a fixed share, for example `0.7 * s_nom`, for both directions.
+- **Two net position conventions.** In PyPSA, the net position of a zone includes the flow on its HVDC links. JAO files use virtual hubs: each link end has its own column. The [user guide](https://docs.pypsa.org/latest/user-guide/optimization/global-constraints/#flow-based-market-coupling) gives the conversion. The sketch above drops the virtual hubs.
+- **No free lines inside the domain.** A line or an unlimited link between two flow-based zones lets power bypass the domain.
+- **JAO and ERAA files need filtering.** Keep only JAO rows with `Presolved` true and index by `Id`, because line names repeat. In ERAA files, an empty RAM means the CNEC is not part of that season.
+- **A domain fits one grid state.** For future years, use ERAA domains or build your own.
 
 ## Resources
 
-- PyPSA example: [Flow-Based Market Coupling](https://docs.pypsa.org/latest/examples/fbmc-simple-example/)
-- PyPSA example: [Determining Flow-Based Domains](https://docs.pypsa.org/latest/examples/fbmc-building-domain/)
+- PyPSA examples: [Flow-Based Market Coupling](https://docs.pypsa.org/latest/examples/fbmc-simple-example/) and [Determining Flow-Based Domains](https://docs.pypsa.org/latest/examples/fbmc-building-domain/)
 - PyPSA user guide: [formulation](https://docs.pypsa.org/latest/user-guide/optimization/global-constraints/#flow-based-market-coupling) and [data layout](https://docs.pypsa.org/latest/user-guide/components/global-constraints/#flow-based-domain)
-- PyPSA example: [Redispatch after a zonal market](https://docs.pypsa.org/latest/examples/scigrid-redispatch/), see also the [redispatch block](redispatch.md)
-- [Clustering and the NTC problem](clustering-ntc.md) for the simpler alternatives to a flow-based domain
+- [Clustering and the NTC problem](clustering-ntc.md) for the simpler alternatives
+- [Redispatch](redispatch.md) for the step after the market run

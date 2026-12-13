@@ -3,9 +3,7 @@ run:
   name: focus-weights
 
 clustering:
-  mode: busmap
   focus_weights:
-    DE: 0.5            # share of all nodes; the rest is split by load
+    DE: 0.5
   cluster_network:
     n_clusters: 80
-    algorithm: kmeans

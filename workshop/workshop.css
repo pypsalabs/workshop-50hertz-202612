@@ -22,15 +22,14 @@
   color: #8fb8dc;
 }
 
-/* Block header: the question a block answers and the release status of its features. */
-.block-meta {
-  margin: 0 0 1.5rem;
-  padding-left: 1rem;
-  border-left: 3px solid #d10a49;
-  color: #475569;
-  font-size: 0.95rem;
+/* Sidebar: group labels are plain text, and their pages are indented below them. */
+.myst-toc > div.myst-toc-item {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  background: transparent;
+  cursor: default;
 }
 
-.dark .block-meta {
-  color: #cbd5e1;
+.myst-toc > div.myst-toc-item ~ a.myst-toc-item {
+  padding-left: 1.25rem;
 }

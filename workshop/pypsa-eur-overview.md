@@ -1,10 +1,6 @@
 # PyPSA-Eur overview (backup)
 
-:::{div}
-:class: block-meta
-**Question:** How does PyPSA-Eur build a European energy system model from raw data?<br>
-**Status:** General introduction to the workflow. Parts of it describe versions before v2026.09.0, which still used wildcards such as `{clusters}` and `{opts}`.
-:::
+This page holds the general introduction to PyPSA-Eur: how the workflow builds a European energy system model from raw data. Parts of the deck show versions before v2026.09.0, which still used wildcards such as `{clusters}` and `{opts}`.
 
 :::{iframe} ../pypsa-eur-overview.pdf
 :width: 100%

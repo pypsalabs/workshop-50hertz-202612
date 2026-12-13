@@ -1,10 +1,6 @@
 # Workflow: Snakemake, scenarios, pixi and SLURM
 
-:::{div}
-:class: block-meta
-**Question:** How do we run many model variants in a reproducible way, on a VM today and on a cluster later?<br>
-**Status:** All features are in PyPSA-Eur v2026.11.1. The stage names `base`, `simplified`, `clustered`, `composed` and `solved` exist since v2026.09.0. The SLURM profile is our own example; PyPSA-Eur ships none.
-:::
+This page shows how to run many model variants of PyPSA-Eur in a reproducible way, on one machine or on a cluster, and how to build your own workflow on top. The examples are for PyPSA-Eur v2026.11.1.
 
 :::{iframe} ../workflow.pdf
 :width: 100%
@@ -13,30 +9,21 @@
 
 ## Configuration
 
-A main config file holds what all scenarios share. The `run` section switches scenario management on.
+The main config file holds what all scenarios share. The `run` section switches scenario management on.
 
 ```{literalinclude} ../configs/workflow.yaml
 :language: yaml
 ```
 
-The scenario file holds one entry per scenario. Each entry lists only the settings that differ.
+The scenario file has one entry per scenario.
 
 ```{literalinclude} ../configs/workflow/scenarios.yaml
 :language: yaml
 ```
 
-Where the files land:
-
-| Setting | Effect |
-|---|---|
-| `run: prefix: workshop` | top folder: `results/workshop/...` |
-| `run: name: all` | all scenarios of the file; a list selects some |
-| `run: scenarios: enable: true` | one folder per scenario: `results/workshop/no-losses/networks/solved_2050.nc` |
-| `run: shared_resources: policy: false` | the default: every scenario builds its own `resources/workshop/<scenario>/`. Keep it. |
+Results land in `results/<prefix>/<scenario>/`, for example `results/workshop/no-losses/networks/solved_2050.nc`.
 
 ## Try it
-
-Run these steps in a PyPSA-Eur v2026.11.1 checkout.
 
 1. Install the pinned environment and open a shell in it.
 
@@ -47,13 +34,13 @@ Run these steps in a PyPSA-Eur v2026.11.1 checkout.
 
 2. Copy `workflow.yaml` to `config/config.workshop.yaml` and `scenarios.yaml` to `config/scenarios.workshop.yaml`.
 
-3. Do a dry run. Snakemake checks the config against the schema and lists the jobs. Expect one `base_network` job and four `solve_network` jobs.
+3. Do a dry run. Snakemake checks the config and lists the jobs.
 
    ```sh
    snakemake -n --configfile config/config.workshop.yaml
    ```
 
-4. Solve all scenarios, without the plots, on four cores.
+4. Solve all scenarios on four cores.
 
    ```sh
    snakemake -c4 solve_networks --configfile config/config.workshop.yaml
@@ -73,21 +60,20 @@ Run these steps in a PyPSA-Eur v2026.11.1 checkout.
        print(name, n.statistics.opex().sum() / 1e6)  # million EUR
    ```
 
-Useful Snakemake options (version 9.27 in the v2026.11.1 environment):
+Useful Snakemake options:
 
 | Command | Purpose |
 |---|---|
-| `snakemake -n` | dry run: shows what would run and why |
-| `snakemake -c4 <target>` | run with four cores; the target is a rule (`solve_networks`) or a file |
-| `--configfile a.yaml b.yaml` | settings on top of `config/config.default.yaml`; later files win |
-| `--rerun-triggers mtime` | rerun only if input files are newer, ignore changed code and parameters |
-| `--touch` | mark existing outputs as up to date without running anything |
+| `snakemake -n` | dry run: what would run, and why |
+| `snakemake -c4 <target>` | run on four cores; the target is a rule or a file |
+| `--configfile a.yaml b.yaml` | settings on top of the defaults; later files win |
+| `--rerun-triggers mtime` | rerun only if input files are newer |
 | `-R <rule>` | force one rule and everything after it |
 | `--unlock` | remove the lock after an interrupted run |
 
-### On a SLURM cluster
+## On a SLURM cluster
 
-On a cluster you log in to a login node. Snakemake runs there and submits every rule as a batch job to the compute nodes. A profile tells Snakemake how to submit.
+Snakemake runs on the login node and submits every rule as a batch job. A profile tells it how to submit. PyPSA-Eur ships no profile; this is an example.
 
 ```{literalinclude} ../configs/workflow/slurm-profile.yaml
 :language: yaml
@@ -97,40 +83,52 @@ On a cluster you log in to a login node. Snakemake runs there and submits every 
 mkdir -p profiles/slurm
 cp slurm-profile.yaml profiles/slurm/config.yaml
 
-tmux new -s run        # keeps running when the ssh connection closes
+screen -S run          # keeps running when the ssh connection closes
 pixi shell
 snakemake --profile profiles/slurm --configfile config/config.workshop.yaml
-# Ctrl+b d detaches; "tmux attach -t run" returns
+# Ctrl-a d detaches; "screen -r run" returns
 squeue --me            # your jobs in the queue
 ```
 
-PyPSA-Eur rules state their own `threads`, `mem_mb` and `runtime`. For the solve rule they come from `solving: mem_mb` and `solving: runtime` in the config.
+Rules state their own `threads`, `mem_mb` and `runtime`. For the solve rule they come from `solving: mem_mb` and `solving: runtime`.
+
+## Building your own workflow on PyPSA-Eur
+
+There are three routes. Start with the first and move on only when you need to.
+
+- **Config and scenario files only.** No code changes. Updates of PyPSA-Eur are a `git pull`.
+- **Soft fork.** A git fork with own rules, scripts and config keys, updated from upstream. Keep your additions in separate files, so that the diff to upstream files stays small and updates merge cleanly. PyPSA-Eur documents how to [add own config keys without editing its schema files](https://pypsa-eur.readthedocs.io/en/latest/validation_dev/).
+- **Downstream repository.** An own repository that reads `results/<run>/networks/solved_<horizon>.nc` with `pypsa.Network(...)`, or imports PyPSA-Eur as a Snakemake [`module`](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules). PyPSA-Eur stays untouched. We have not tested the module route with v2026.11.1.
+
+A soft fork with a small diff:
+
+```text
+config/config.<project>.yaml      # your settings
+config/scenarios.<project>.yaml   # your scenarios
+rules/<project>.smk               # your rules, one include line in the Snakefile
+scripts/<project>/                # your scripts
+data/<project>/                   # your input data, with versions
+```
+
+Practices that are good enough for most studies:
+
+- Pin the PyPSA-Eur version to a release tag, and commit `pixi.lock`.
+- One config file and one scenario file per study. Never edit `config.default.yaml`.
+- All results of a study come from one command.
+- Keep a test config that runs in minutes, and run it after every change.
+- Update from upstream often and in small steps. Read the [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) each time.
 
 ## Pitfalls
 
-- **Do not share resources between scenarios.** `run: shared_resources: policy: base` builds the base network and the renewable profiles once for all scenarios. A scenario that changes an early setting (for example `lines: s_max_pu`, the weather year or `countries`) then uses inputs built with other settings, without an error. Keep the default `false` unless you know which rules each of your settings affects.
-- **Outdated keys raise no error.** Unknown keys are ignored and the default applies. Read the [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) when you move a config from an older version.
-- **`foresight` cannot differ between scenarios.**
-- **`snapshots: end` is the last snapshot.** Since v2026.11.0 it is included and needs the hour.
-- **Changed code triggers reruns.** After a `git pull`, Snakemake may want to rebuild everything. Check with `-n` first. Use `--rerun-triggers mtime` if you know the results are still valid.
-- **Never start a second Snakemake in the same folder.** The folder is locked while a run is active.
-- **Login nodes are shared.** Do not solve there. Keep `local-cores` small.
-- **The lockfile only helps if you use it.** `pixi install --locked` stops if `pixi.toml` and `pixi.lock` differ. A plain `pixi install` updates the lockfile instead.
-
-## Beyond PyPSA-Eur
-
-Two ways to build your own analysis on PyPSA-Eur results:
-
-- **Read the results.** A separate repository reads `results/<run>/networks/solved_<horizon>.nc` with `pypsa.Network(...)`. This is the simplest option and keeps PyPSA-Eur untouched.
-- **Keep a soft-fork.** A git fork of PyPSA-Eur with own rules, scripts and config keys, which you update from upstream. PyPSA-Eur documents how to [extend the config schema for soft-forks](https://pypsa-eur.readthedocs.io/en/latest/validation_dev/). Keep own rules in a separate `.smk` file and own data versions in a separate file to avoid merge conflicts.
-
-Snakemake can also import a whole workflow into another one with the [`module`](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules) statement. The PyPSA-Eur documentation does not describe this route, so treat it as an experiment.
+- **Do not share resources between scenarios.** `run: shared_resources` builds early stages once for all scenarios. A scenario that changes an early setting then uses the wrong inputs, without an error. Keep the default `false`.
+- **Unknown config keys raise no error.** A typo or an outdated key is ignored and the default applies.
+- **Changed code triggers reruns.** After a `git pull`, Snakemake may want to rebuild everything. Check with `-n` first.
+- **`pixi install` without `--locked` updates the lockfile** instead of using it.
+- **Do not solve on the login node**, and never start a second Snakemake in the same folder.
 
 ## Resources
 
-- PyPSA-Eur: [`run` configuration](https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf), [tutorial](https://pypsa-eur.readthedocs.io/en/latest/tutorial/), [installation with pixi](https://pypsa-eur.readthedocs.io/en/latest/installation/), [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/)
-- Streamlined workflow with five stages: [PyPSA-Eur #1838](https://github.com/PyPSA/pypsa-eur/pull/1838)
-- Snakemake: [command line options](https://snakemake.readthedocs.io/en/stable/executing/cli.html), [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), [executor plugins](https://snakemake.github.io/snakemake-plugin-catalog/) (the `slurm` plugin is an alternative to `cluster-generic`)
-- pixi: [documentation](https://pixi.sh)
-- The profile follows [smk-simple-slurm](https://github.com/jdblischak/smk-simple-slurm)
+- PyPSA-Eur: [`run` configuration](https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf), [tutorial](https://pypsa-eur.readthedocs.io/en/latest/tutorial/), [installation with pixi](https://pypsa-eur.readthedocs.io/en/latest/installation/)
+- Snakemake: [command line options](https://snakemake.readthedocs.io/en/stable/executing/cli.html), [profiles](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles), [executor plugins](https://snakemake.github.io/snakemake-plugin-catalog/)
+- [pixi documentation](https://pixi.sh)
 - Mölder, F., et al. (2021). [Sustainable data analysis with Snakemake](https://doi.org/10.12688/f1000research.29032.2). F1000Research, 10, 33.

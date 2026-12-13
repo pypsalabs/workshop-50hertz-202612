@@ -3,21 +3,7 @@
 **14 December 2026**<br>
 *In-house workshop for [50Hertz](https://www.50hertz.com/), delivered by [PyPSA Labs](https://pypsalabs.org/).*
 
-This one-day workshop is for a team that already runs
-[PyPSA-Eur](https://pypsa-eur.readthedocs.io/). It has no fixed schedule. The
-topics below are independent blocks, and the group chooses which ones to cover
-and in what order.
-
-## How a block works
-
-Each block has its own page with the same four parts:
-
-1. **Slides:** a mini deck that explains the idea with a few diagrams.
-2. **Configuration:** a working example for PyPSA-Eur v2026.11.1 that you can copy.
-3. **Try it:** short steps to run on your own machine, sized for HiGHS.
-4. **Pitfalls and resources:** what goes wrong in practice, and where to read more.
-
-The example configurations are in the
+Each topic has its own page with a short slide deck, an example configuration, and steps to try. The example configurations are in the
 [`configs/`](https://github.com/pypsalabs/workshop-50hertz-202612/tree/main/configs)
 folder of the workshop repository.
 
@@ -84,19 +70,16 @@ folder of the workshop repository.
 
 ## Technical setup
 
-**PyPSA-Eur on your own machines.** The examples use PyPSA-Eur
-[v2026.11.1](https://github.com/PyPSA/pypsa-eur/releases/tag/v2026.11.1). To
-try a configuration, check out this version and install the locked environment:
+**PyPSA-Eur.** The example configurations are written for PyPSA-Eur
+[v2026.11.1](https://github.com/PyPSA/pypsa-eur/releases/tag/v2026.11.1). The option `-n` is a dry run: Snakemake lists the steps and runs nothing.
 
 ```sh
-git fetch --tags
 git switch --detach v2026.11.1
 pixi install --locked
 pixi run snakemake -n --configfile path/to/config.yaml
 ```
 
-The option `-n` is a dry run: Snakemake lists the steps and runs nothing. If
-your own work is on an older version, the
+For configurations written for other versions, the
 [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) lists
 the settings that changed.
 

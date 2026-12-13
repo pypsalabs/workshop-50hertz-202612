@@ -34,39 +34,42 @@ project:
   - public/workshop/ai-context-engineering.pdf
   - public/workshop/visualisation.pdf
   - public/workshop/pypsa-eur-overview.pdf
-  # One page per topic block; the groups are plain labels. Blocks are
-  # independent, so they can be covered in any order.
+  - public/workshop/sankey-energy-hubs.html
+  - public/workshop/sankey-electricity.html
+  - public/workshop/sankey-co2.html
+  # One page per topic block. Group entries are plain labels without children,
+  # so the sidebar always shows every page.
   toc:
   - file: workshop/intro.md
   - title: Workflow and data
-    children:
-    - file: workshop/developments.md
-    - file: workshop/workflow.md
-    - file: workshop/custom-data.md
+    children: []
+  - file: workshop/developments.md
+  - file: workshop/workflow.md
+  - file: workshop/custom-data.md
   - title: Grid
-    children:
-    - file: workshop/osm-grid.md
-    - file: workshop/clustering-ntc.md
-    - file: workshop/power-flow-losses.md
+    children: []
+  - file: workshop/osm-grid.md
+  - file: workshop/clustering-ntc.md
+  - file: workshop/power-flow-losses.md
   - title: Market and operation
-    children:
-    - file: workshop/market-modelling.md
-    - file: workshop/flow-based.md
-    - file: workshop/redispatch.md
+    children: []
+  - file: workshop/market-modelling.md
+  - file: workshop/flow-based.md
+  - file: workshop/redispatch.md
   - title: Solving
-    children:
-    - file: workshop/solving.md
-    - file: workshop/temporal-aggregation.md
+    children: []
+  - file: workshop/solving.md
+  - file: workshop/temporal-aggregation.md
   - title: Weather and uncertainty
-    children:
-    - file: workshop/weather-years.md
-    - file: workshop/forecasts.md
-    - file: workshop/stochastic.md
+    children: []
+  - file: workshop/weather-years.md
+  - file: workshop/forecasts.md
+  - file: workshop/stochastic.md
   - title: Tools
-    children:
-    - file: workshop/ai.md
-    - file: workshop/visualisation.md
-    - file: workshop/pypsa-eur-overview.md
+    children: []
+  - file: workshop/ai.md
+  - file: workshop/visualisation.md
+  - file: workshop/pypsa-eur-overview.md
 site:
   options:
     logo: workshop/logo-primary-light.svg
