@@ -9,7 +9,7 @@ This page shows the PyPSA-Eur settings that turn the planning model into a dispa
 
 ## Configuration
 
-A dispatch-only model of Europe for January 2024 with trade limits from the TYNDP reference grid, for PyPSA-Eur v2026.11.1.
+A dispatch-only model of Europe for January 2024 with trade limits from the TYNDP reference grid, for PyPSA-Eur v2026.11.1. The example leaves out unit commitment (`conventional: unit_commitment`) and the reserve constraint (`electricity: operational_reserve`): with them, HiGHS did not solve this model in our tests.
 
 ```{literalinclude} ../configs/market-modelling.yaml
 :language: yaml
@@ -36,7 +36,7 @@ A dispatch-only model of Europe for January 2024 with trade limits from the TYND
    ```
 
 3. Compare with day-ahead prices and generation by fuel of the [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/) for the same month.
-4. Switch one lever off and run again, e.g. `unit_commitment: false`. Give each variant its own `run: name`, or use [scenarios](workflow.md).
+4. Change one lever and run again, e.g. `conventional: dynamic_fuel_price: false`. Give each variant its own `run: name`, or use [scenarios](workflow.md).
 
 ## What needs own code or data
 

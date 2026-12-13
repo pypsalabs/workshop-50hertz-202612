@@ -85,6 +85,8 @@ git checkout v2026.11.1
 pixi run snakemake -n --configfile path/to/config.yaml
 ```
 
+The dispatch-only examples (market modelling, redispatch, power flow and losses) need a fix that was made after this release ([#2478](https://github.com/PyPSA/pypsa-eur/pull/2478)). Until the next release, run them on the `master` branch.
+
 For configurations written for other versions, the
 [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) lists
 the settings that changed.

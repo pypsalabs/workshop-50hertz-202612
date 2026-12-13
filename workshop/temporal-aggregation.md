@@ -21,8 +21,8 @@ Set at most one of the three keys under [`clustering: temporal`](https://pypsa-e
 2. Look at the planned steps, then run the hourly model of one week. The first run also downloads the input data.
 
    ```sh
-   pixi run snakemake -n --configfile config/temporal-aggregation.yaml
-   pixi run snakemake -call --configfile config/temporal-aggregation.yaml
+   pixi run snakemake -n solve_networks --configfile config/temporal-aggregation.yaml
+   pixi run snakemake -call solve_networks --configfile config/temporal-aggregation.yaml
    ```
 
 3. Set `run: name: segmentation`, enable `segmentation: 56` and run again.

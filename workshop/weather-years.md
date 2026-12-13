@@ -29,13 +29,13 @@ In a model across several years, annual costs and loads are multiplied by the nu
 2. Check the plan. It lists two cutout downloads and three `solve_network` jobs:
 
    ```sh
-   pixi run snakemake -n --configfile config/weather-years.yaml | grep -E "retrieve_cutout|solve_network"
+   pixi run snakemake -n solve_networks --configfile config/weather-years.yaml | grep -E "retrieve_cutout|solve_network"
    ```
 
 3. Add your settings for countries, clustering and solver. Then run one scenario first, for example with `run: name: [wy-2013]`:
 
    ```sh
-   pixi run snakemake -call --configfile config/weather-years.yaml
+   pixi run snakemake -call solve_networks --configfile config/weather-years.yaml
    ```
 
 4. Compare the solved networks:

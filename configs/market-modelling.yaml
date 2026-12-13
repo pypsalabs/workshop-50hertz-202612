@@ -30,8 +30,6 @@ electricity:
   estimate_renewable_capacities:
     year: 2023
   estimate_battery_capacities: true
-  operational_reserve:
-    activate: true
 
 transmission_projects:
   enable: false
@@ -61,7 +59,6 @@ clustering:
   - 0.9
 
 conventional:
-  unit_commitment: true
   dynamic_fuel_price: true
 
 costs:

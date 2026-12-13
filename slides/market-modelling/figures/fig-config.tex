@@ -5,7 +5,7 @@
 \begin{canvas}
 \def\cw{4.8}\def\ch{3.1}
 \tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}}
-\foreach \i/\j/\t in {0/1/{No new capacity}, 1/1/{One node per zone}, 2/1/{Plants as units}, 0/0/{Prices of the year}, 1/0/{Limited foresight}, 2/0/{An LP for HiGHS}}{
+\foreach \i/\j/\t in {0/1/{No new capacity}, 1/1/{One node per zone}, 2/1/{Plants as units}, 0/0/{Prices of the year}, 1/0/{Limited foresight}, 2/0/{Optional: unit commitment}}{
   \fill[card] (\i*\cw+\i*0.3,\j*\ch+\j*0.3) rectangle ++(\cw,\ch);
   \node[heading] at (\i*\cw+\i*0.3+0.3,\j*\ch+\j*0.3+\ch-0.28) {\t};
 }
