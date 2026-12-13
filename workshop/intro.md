@@ -21,9 +21,9 @@ folder of the workshop repository.
 
 ### Workflow and data
 
-- [Past and future developments](developments.md): what changed in PyPSA and PyPSA-Eur, and what comes next.
-- [Snakemake, scenarios, pixi and SLURM](workflow.md): run many scenarios reproducibly, on a laptop or a cluster.
-- [Data layer and own data](custom-data.md): versioned inputs, own mirrors, own power plants and regions.
+- [Past and future developments](developments.md)
+- [Snakemake, scenarios, pixi and high-performance computing](workflow.md)
+- [Data layer and own data](custom-data.md)
 :::
 
 :::{div}
@@ -31,9 +31,9 @@ folder of the workshop repository.
 
 ### Grid
 
-- [OSM grid data](osm-grid.md): quality of the grid model, voltage levels, coming data sources.
-- [Clustering and transfer capacities](clustering-ntc.md): many nodes in Germany, one per zone abroad, and why aggregated capacities exceed NTCs.
-- [Power flow and network losses](power-flow-losses.md): loss approximations and suitable settings.
+- [OSM grid data](osm-grid.md)
+- [Clustering and transfer capacities](clustering-ntc.md)
+- [Power flow and network losses](power-flow-losses.md)
 :::
 
 :::{div}
@@ -41,9 +41,9 @@ folder of the workshop repository.
 
 ### Market and operation
 
-- [Market modelling](market-modelling.md): the settings that make dispatch at bidding-zone level realistic.
-- [Flow-based market coupling](flow-based.md): flow-based domains in PyPSA, and where to get them.
-- [Redispatch](redispatch.md): a market run followed by congestion management on the grid.
+- [Market modelling](market-modelling.md)
+- [Flow-based market coupling](flow-based.md)
+- [Redispatch](redispatch.md)
 :::
 
 :::{div}
@@ -51,8 +51,8 @@ folder of the workshop repository.
 
 ### Solving
 
-- [Solver settings and numerical conditioning](solving.md): HiGHS options, scaling, and an outlook on GPU solvers.
-- [Temporal aggregation](temporal-aggregation.md): fewer time steps for faster models.
+- [Solver settings and numerical conditioning](solving.md)
+- [Temporal aggregation](temporal-aggregation.md)
 :::
 
 :::{div}
@@ -60,9 +60,9 @@ folder of the workshop repository.
 
 ### Weather and uncertainty
 
-- [Several weather years](weather-years.md): one model per year, one model across years, or scenarios.
-- [Weather forecasts with atlite](forecasts.md): forecast data for wind and solar time series.
-- [Stochastic optimisation and risk](stochastic.md): one plan across scenarios, with risk aversion.
+- [Several weather years](weather-years.md)
+- [Weather forecasts with atlite](forecasts.md)
+- [Stochastic optimisation and risk](stochastic.md)
 :::
 
 :::{div}
@@ -70,15 +70,15 @@ folder of the workshop repository.
 
 ### Tools
 
-- [AI for energy system modelling](ai.md): how an AI coding agent supports modelling work.
-- [Visualisation](visualisation.md): built-in plots, and how to connect your own plotting library.
-- [PyPSA-Eur overview (backup)](pypsa-eur-overview.md): the general introduction to the workflow.
+- [AI for energy system modelling](ai.md)
+- [Visualisation](visualisation.md)
+- [PyPSA-Eur overview (backup)](pypsa-eur-overview.md)
 :::
 
 ## Technical setup
 
 **PyPSA-Eur.** The example configurations are written for PyPSA-Eur
-[v2026.11.1](https://github.com/PyPSA/pypsa-eur/releases/tag/v2026.11.1). The option `-n` is a dry run: Snakemake lists the steps and runs nothing.
+[v2026.11.1](https://github.com/PyPSA/pypsa-eur/releases/tag/v2026.11.1).
 
 ```sh
 git checkout v2026.11.1
@@ -96,9 +96,10 @@ pre-installed. We use it to run example notebooks from the
 
 1. Open [workshop.pypsalabs.org](https://workshop.pypsalabs.org).
 2. Log in with any username and the **workshop password** shown by the presenter.
-3. Open a terminal and fetch the examples. The notebooks are in `PyPSA/docs/examples/`. Their first cell turns deprecation warnings into errors, which stops most of them with recent pandas versions; the second command switches this off.
+3. Open a terminal and fetch the examples. The notebooks are in `PyPSA/docs/examples/`.
 
    ```sh
    git clone --depth 1 https://github.com/PyPSA/PyPSA.git
+   # let the notebooks run with recent pandas versions
    sed -i 's/warnings.filterwarnings(\\"error\\", category=DeprecationWarning)/pass/' PyPSA/docs/examples/*.ipynb
    ```

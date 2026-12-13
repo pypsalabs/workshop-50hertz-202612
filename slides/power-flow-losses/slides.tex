@@ -6,6 +6,38 @@
 \begin{document}
 \figframe{Loss approximation}{fig-parabola}
 \figframe{Secant tolerances}{fig-tolerances}
+
+\begin{frame}{Power flow formulations}
+  \centering
+  \includegraphics[height=0.72\textheight]{flow-context.pdf}
+
+  \vspace{0.3em}
+  {\scriptsize\color{ink!72} Neumann, Hagenmeyer and Brown (2022), Applied Energy 314, 118859, CC BY 4.0}
+\end{frame}
 \figframe{Comparison with AC power flow}{fig-comparison}
+
+\begin{frame}{Losses along the parabola}
+  \centering
+  \begin{columns}[T]
+    \column{0.47\textwidth}\centering {\small\bfseries\color{brandblue} Transport model with losses}\\[2pt]
+    \includegraphics[height=0.6\textheight]{flow-vs-loss-cbar300-lossytransport.pdf}
+    \column{0.47\textwidth}\centering {\small\bfseries\color{brandblue} Linearised flow with losses}\\[2pt]
+    \includegraphics[height=0.6\textheight]{flow-vs-loss-cbar300-lossy-3-3.pdf}
+  \end{columns}
+  \vspace{0.4em}
+  {\scriptsize\color{ink!72} Neumann, Hagenmeyer and Brown (2022), Applied Energy 314, 118859, CC BY 4.0}
+\end{frame}
+
+\begin{frame}{Losses against AC power flow}
+  \centering
+  \begin{columns}[T]
+    \column{0.47\textwidth}\centering {\small\bfseries\color{brandblue} Fixed impedances}\\[2pt]
+    \includegraphics[height=0.6\textheight]{loss-comparison-cbar300-lossy-3-0.pdf}
+    \column{0.47\textwidth}\centering {\small\bfseries\color{brandblue} Updated impedances}\\[2pt]
+    \includegraphics[height=0.6\textheight]{loss-comparison-cbar300-lossy-3-3.pdf}
+  \end{columns}
+  \vspace{0.4em}
+  {\scriptsize\color{ink!72} Neumann, Hagenmeyer and Brown (2022), Applied Energy 314, 118859, CC BY 4.0}
+\end{frame}
 \figframe{Checks for loss studies}{fig-checks}
 \end{document}

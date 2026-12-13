@@ -1,4 +1,4 @@
-# Workflow: Snakemake, scenarios, pixi and SLURM
+# Workflow: Snakemake, scenarios, pixi and high-performance computing
 
 This page shows how to run many model variants of PyPSA-Eur in a reproducible way, on one machine or on a cluster, and how to build your own workflow on top. The examples are for PyPSA-Eur v2026.11.1. Snakemake is described by {cite:t}`moelder2021`.
 

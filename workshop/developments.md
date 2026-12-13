@@ -1,6 +1,6 @@
 # Past and future developments of PyPSA and PyPSA-Eur
 
-This page collects recent changes in PyPSA and PyPSA-Eur, the configuration keys that changed with them, and what is planned next.
+This page collects recent changes in PyPSA and PyPSA-Eur, the configuration keys that changed with them, and links to the roadmap.
 
 :::{iframe} ../developments.pdf
 :width: 100%
@@ -13,7 +13,7 @@ The survey helps to decide what is built next. It takes 10 to 15 minutes and is 
 
 ## Recent changes to configuration keys
 
-A config written for an older version may contain keys that are no longer read. PyPSA-Eur ignores most of them without an error and uses the default, for example the `scenario` block. A few raise an error, for example `snapshots: inclusive`. The [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) has the full list; these are the five most relevant changes.
+A config written for an older version may contain keys that are no longer read. PyPSA-Eur ignores most of them without an error and uses the default, for example the `scenario` block. The [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) has the full list; these are the five most relevant changes.
 
 **1. Wildcards are gone (v2026.09.0).** The `scenario` block is no longer read. File names are fixed: `base`, `simplified`, `clustered`, `composed_{horizon}`, `solved_{horizon}`.
 
@@ -96,19 +96,6 @@ data:
 
 - [PyPSA Roadmap](https://pypsa.org/roadmap): planned features and a timeline of shipped features.
 - [Project board on GitHub](https://github.com/orgs/PyPSA/projects/15): the issues and pull requests behind the roadmap.
-
-Close to release in PyPSA, after v1.4.0:
-
-| Feature | State | Link |
-|---|---|---|
-| Flow-based market coupling | merged, not released | [PyPSA #2069](https://github.com/PyPSA/PyPSA/pull/2069), [page](flow-based.md) |
-| Numerical scaling | merged, not released | [PyPSA #2052](https://github.com/PyPSA/PyPSA/pull/2052), [page](solving.md) |
-| Zonal PTDF with generation shift keys | open | [PyPSA #1932](https://github.com/PyPSA/PyPSA/pull/1932) |
-| Topology optimisation: lines and transformers that the optimiser may switch | open | [PyPSA #2268](https://github.com/PyPSA/PyPSA/pull/2268) |
-
-## Modelblocks
-
-Modelblocks move data preparation into shared workflows with their own versions. The first integration is the gas grid block in [PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327) (open).
 
 ## Resources
 

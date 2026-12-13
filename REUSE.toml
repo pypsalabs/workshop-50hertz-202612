@@ -48,7 +48,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
 # Figures from https://doi.org/10.1016/j.apenergy.2022.118859
-path = "slides/power-flow-losses/figures/flow-comparison-*.pdf"
+path = ["slides/power-flow-losses/figures/flow-*.pdf", "slides/power-flow-losses/figures/loss-comparison-*.pdf"]
 SPDX-FileCopyrightText = "2022 Fabian Neumann, Veit Hagenmeyer, Tom Brown"
 SPDX-License-Identifier = "CC-BY-4.0"
 
