@@ -44,7 +44,7 @@ For your own model, PyPSA-Eur provides the networks. This example for v2026.11.1
 Copy both files into `config/` of PyPSA-Eur, the scenarios as `config/scenarios.redispatch.yaml`, and build the networks:
 
 ```sh
-snakemake -call solve_networks --configfile config/redispatch.yaml
+pixi run snakemake -call solve_networks --configfile config/redispatch.yaml
 ```
 
 Then pass `results/nodal/networks/solved_2025.nc` to the functions of the script, with your zones and trade limits. Derive the market network from the nodal one, as the script does: both then hold the same units under the same names. For one node per bidding zone abroad together with many German nodes, use a [custom bus map](custom-data.md). For the trade limits, see [clustering and the NTC problem](clustering-ntc.md) and [flow-based market coupling](flow-based.md).

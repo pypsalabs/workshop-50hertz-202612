@@ -49,7 +49,7 @@ Three habits for the first weeks with a coding agent:
 
 Tasks from this workshop that suit a first try with an agent:
 
-- Write a `scenarios.yaml` with three variants of one setting ([workflow](workflow.md)). Check: `snakemake -n` lists the expected jobs.
+- Write a `scenarios.yaml` with three variants of one setting ([workflow](workflow.md)). Check: `pixi run snakemake -n` lists the expected jobs.
 - Build `custom_powerplants.csv` for Germany from the Marktstammdatenregister ([own data](custom-data.md)). Check: capacity per fuel type against official totals.
 - Shorten a configuration to a two-week test case ([temporal aggregation](temporal-aggregation.md)).
 - Compare losses for two settings on a small network ([power flow and losses](power-flow-losses.md)).

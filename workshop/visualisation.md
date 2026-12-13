@@ -12,8 +12,8 @@ This page lists the plots that PyPSA-Eur and PyPSA make out of the box, shows ho
 PyPSA-Eur writes its plots to `results/<run>/`. Their style is set in the `plotting:` section of the configuration; the defaults are in `config/plotting.default.yaml`.
 
 ```sh
-snakemake -call plot_balance_maps_interactive   # maps/interactive/balance_map_<carrier>_<horizon>.html
-snakemake -call plot_power_networks             # maps/static/power_network_<horizon>.pdf
+pixi run snakemake -call plot_balance_maps_interactive   # maps/interactive/balance_map_<carrier>_<horizon>.html
+pixi run snakemake -call plot_power_networks             # maps/static/power_network_<horizon>.pdf
 ```
 
 PyPSA plots a solved network in one line each, as on the first slide; see the [charts](https://docs.pypsa.org/latest/user-guide/plotting/charts/) and [maps](https://docs.pypsa.org/latest/user-guide/plotting/explore/) guides.

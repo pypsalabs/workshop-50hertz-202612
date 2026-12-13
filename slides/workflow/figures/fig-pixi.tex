@@ -48,9 +48,9 @@
 
 % ---------------------------------------------------------------- commands and reasons
 \foreach \x/\c/\d in {
-  0/{pixi install -{}-locked}/{stops if lockfile and pixi.toml differ},
-  5.2/{pixi run snakemake -n}/{one command inside the environment},
-  10.2/{pixi shell}/{a shell inside the environment}}{
+  0/{pixi run snakemake -n}/{installs the environment on first use},
+  5.2/{pixi run python script.py}/{any command inside the environment},
+  10.2/{pixi update}/{new versions only on request}}{
   \node[codeline] at (\x,1.6) {\c};
   \node[tiny, anchor=west, text width=4.6cm] at (\x+0.08,1.15) {\d};
 }

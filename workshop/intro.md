@@ -82,7 +82,6 @@ folder of the workshop repository.
 
 ```sh
 git checkout v2026.11.1
-pixi install --locked
 pixi run snakemake -n --configfile path/to/config.yaml
 ```
 

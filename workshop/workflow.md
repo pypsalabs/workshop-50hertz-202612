@@ -23,42 +23,34 @@ The scenario file has one entry per scenario.
 
 ## Try it
 
-1. Install the pinned environment and open a shell in it.
+1. Copy `workflow.yaml` to `config/config.workshop.yaml` and `scenarios.yaml` to `config/scenarios.workshop.yaml`.
+
+2. Do a dry run. Snakemake checks the config and lists the jobs. The first `pixi run` installs the pinned environment.
 
    ```sh
-   pixi install --locked
-   pixi shell
+   pixi run snakemake -n --configfile config/config.workshop.yaml
    ```
 
-2. Copy `workflow.yaml` to `config/config.workshop.yaml` and `scenarios.yaml` to `config/scenarios.workshop.yaml`.
-
-3. Do a dry run. Snakemake checks the config and lists the jobs.
+3. Solve all scenarios on four cores.
 
    ```sh
-   snakemake -n --configfile config/config.workshop.yaml
+   pixi run snakemake -c4 solve_networks --configfile config/config.workshop.yaml
    ```
 
-4. Solve all scenarios on four cores.
+4. Add a fifth scenario to the scenario file and repeat step 2. Only the new scenario is listed.
 
-   ```sh
-   snakemake -c4 solve_networks --configfile config/config.workshop.yaml
-   ```
-
-5. Add a fifth scenario to the scenario file and repeat step 3. Only the new scenario is listed.
-
-6. Compare the scenarios.
+5. Compare the scenarios.
 
    ```python
    import pypsa
 
    names = ["reference", "no-losses", "fine-losses", "co2-price-100"]
    path = "results/workshop/{}/networks/solved_2050.nc"
-   for name in names:
-       n = pypsa.Network(path.format(name))
-       print(name, n.statistics.opex().sum() / 1e6)  # million EUR
+   nc = pypsa.NetworkCollection([path.format(name) for name in names], index=names)
+   nc.statistics.opex().groupby("network").sum() / 1e6  # million EUR
    ```
 
-## On a SLURM cluster
+## On a SLURM high-performance compute cluster
 
 Snakemake runs on the login node and submits every rule as a batch job. A profile tells it how to submit. PyPSA-Eur ships no profile; this is an example.
 
@@ -66,16 +58,25 @@ Snakemake runs on the login node and submits every rule as a batch job. A profil
 :language: yaml
 ```
 
-```sh
-mkdir -p profiles/slurm
-cp slurm-profile.yaml profiles/slurm/config.yaml
+Save the profile once in your home folder on the cluster. Then start Snakemake inside `screen`, so that it keeps running when the ssh connection closes.
 
-screen -S run          # keeps running when the ssh connection closes
-pixi shell
-snakemake --profile profiles/slurm --configfile config/config.workshop.yaml
+```sh
+mkdir -p ~/.config/snakemake/slurm
+cp slurm-profile.yaml ~/.config/snakemake/slurm/config.yaml
+
+screen -S run
+pixi run snakemake --profile slurm --configfile config/config.workshop.yaml
 # Ctrl-a d detaches; "screen -r run" returns
 squeue --me            # your jobs in the queue
 ```
+
+To fetch results to your laptop, use `rsync` on the laptop. Add `-n` for a dry run.
+
+```sh
+rsync -uvarh cluster:pypsa-eur/results/workshop/ results/workshop/
+```
+
+PyPSA-Eur also has a rule for this: with `remote: {ssh: cluster, path: pypsa-eur}` in the config, `pixi run snakemake -c1 sync` sends the files listed in `.sync-send` to the cluster and fetches `resources/`, `results/` and `logs/`.
 
 Rules state their own `threads`, `mem_mb` and `runtime`. For the solve rule they come from `solving: mem_mb` and `solving: runtime`.
 

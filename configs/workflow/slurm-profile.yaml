@@ -1,5 +1,5 @@
 # Snakemake profile for a SLURM cluster: every rule becomes one batch job.
-# Save as profiles/slurm/config.yaml and adapt the partition name (see `sinfo`).
+# Save as ~/.config/snakemake/slurm/config.yaml and adapt the partition name (see `sinfo`).
 
 executor: cluster-generic
 cluster-generic-submit-cmd:

@@ -39,7 +39,7 @@ co2_budget:
 
 ```yaml
 # before: snakemake solve_elec_networks
-# now:    snakemake solve_networks
+# now:    pixi run snakemake solve_networks
 sector:
   enabled: false        # the default is true
 ```
