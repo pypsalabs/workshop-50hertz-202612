@@ -19,7 +19,7 @@ This page shows how to run PyPSA-Eur for several weather years, as one model per
 :language: yaml
 ```
 
-The [weather data page](https://pypsa-eur.readthedocs.io/en/latest/data-cutouts/) lists the ready-made cutouts. Demand also depends on the year: `load: prefer_synthetic: true` uses synthetic demand that follows the weather of each year, and `load: fixed_year` always uses the measured demand of one year.
+The [weather data page](https://pypsa-eur.readthedocs.io/en/latest/data-cutouts/) lists the ready-made cutouts. Demand also depends on the year; `load: fixed_year` always uses the measured demand of one year.
 
 In a model across several years, annual costs and loads are multiplied by the number of years. Divide the total cost by the number of years before you compare it with a single-year model.
 

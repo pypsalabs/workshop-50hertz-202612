@@ -5,6 +5,3 @@ run:
   scenarios:
     enable: true
     file: config/scenarios.weather-years.yaml
-
-load:
-  prefer_synthetic: true  # same demand method in every year
