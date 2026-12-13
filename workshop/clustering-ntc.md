@@ -9,12 +9,6 @@ This page shows how to set the spatial resolution of PyPSA-Eur, for example seve
 
 ## Configuration
 
-:::{figure} figures/clustering-ntc-maps.svg
-:alt: Three maps of central Europe with the clustered grid: one node per bidding zone, Germany by federal state with bidding zones elsewhere, and 80 nodes by k-means with half of them in Germany.
-
-From left to right: the variant "Bidding zones", the main configuration, and the variant "k-means with focus".
-:::
-
 Several nodes in Germany and one node per bidding zone elsewhere:
 
 ```{literalinclude} ../configs/clustering-ntc.yaml
@@ -77,20 +71,9 @@ The steps stop at the clustered network. They need no weather data and no solver
 
 4. Build the `tyndp-ntc` variant and compare with its NTCs (`n.links.p_nom`).
 
-:::{figure} figures/clustering-ntc-border-capacities.svg
-:alt: Horizontal bar chart of the export capacity from Germany to each neighbouring country. Grey bars show summed line ratings times 0.7 from the clustered OpenStreetMap grid, red bars show the net transfer capacities of the TYNDP reference grid.
-:width: 60%
-
-Export capacity from Germany by border: summed line ratings with one node per bidding zone, against the NTCs of the TYNDP 2024 reference grid, which includes planned lines.
-:::
-
 ## Limiting trade between zones
 
-After clustering, the capacity between two nodes is the sum of the line ratings. Real transfer capacities are lower, and regulators document this gap ([ACER and CEER, 2017](https://www.acer.europa.eu/monitoring/MMR/ACER-CEER_MMR_2016)). There are three ways to limit trade:
-
-- **Published NTCs:** `electricity: base_network: tyndp`. One setting, but the borders are independent of each other and each zone is one node.
-- **Flow-based domain:** not in PyPSA-Eur. In PyPSA with `add_flow_based`, see [flow-based market coupling](flow-based.md).
-- **Own zonal PTDFs from the nodal grid:** works for any future grid, but needs the most own work. Also on the [flow-based page](flow-based.md).
+After clustering, the capacity between two nodes is the sum of the line ratings. Real transfer capacities are lower, and regulators document this gap ([ACER and CEER, 2017](https://www.acer.europa.eu/monitoring/MMR/ACER-CEER_MMR_2016)). Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
 
 For a model with several German nodes, a practical mix is to keep the German grid nodal and to replace the capacities of the cross-border lines by NTC values in an own script.
 

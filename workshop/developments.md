@@ -109,17 +109,9 @@ Close to release in PyPSA, after v1.4.0:
 | Zonal PTDF with generation shift keys | open | [PyPSA #1932](https://github.com/PyPSA/PyPSA/pull/1932) |
 | Topology optimisation: lines and transformers that the optimiser may switch | open | [PyPSA #2268](https://github.com/PyPSA/PyPSA/pull/2268) |
 
-The topology optimisation pull request proposes this use:
-
-```python
-n.lines.loc[candidates, "committable"] = True
-n.optimize()
-n.lines_t.status  # 1 closed, 0 open
-```
-
 ## Modelblocks
 
-Modelblocks are small workflows that prepare one dataset: download, process to your regions, validate against a schema. Each block has its own version, and a model plugs it in instead of keeping its own copy of the code. The first integration is the gas grid block in [PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327) (open).
+Modelblocks move data preparation into shared workflows with their own versions. The first integration is the gas grid block in [PyPSA-Eur #2327](https://github.com/PyPSA/pypsa-eur/pull/2327) (open).
 
 ## Resources
 

@@ -15,18 +15,6 @@ A dispatch-only model of Europe for January 2024 with trade limits from the TYND
 :language: yaml
 ```
 
-| Lever | Setting |
-|---|---|
-| No investment | `extendable_carriers` empty, `transmission_limit: v1.0` |
-| Zones and trade limits | `base_network: tyndp`, `administrative: level: bz` |
-| Prices of the year | `dynamic_fuel_price`, `emission_prices: dynamic` |
-| Plants as units, stepped supply curve | `exclude_carriers`, `consider_efficiency_classes` |
-| Minimum load, start-up cost, without binaries | `unit_commitment` (linearised by default) |
-| Reservoirs follow the seasonal inflow | `flatten_dispatch` |
-| Limited foresight | `rolling_horizon`, `horizon`, `overlap` |
-| Reserve held back by online plants | `operational_reserve` |
-| Good and poor wind sites per zone | `resource_classes` |
-
 ## Try it
 
 1. Copy `configs/market-modelling.yaml` to `config/market-modelling.yaml` in PyPSA-Eur. Dry run, then run. The weather data file for 2024 has about 6 GB.

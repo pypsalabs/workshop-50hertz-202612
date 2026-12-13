@@ -16,24 +16,16 @@ snakemake -call plot_balance_maps_interactive   # maps/interactive/balance_map_<
 snakemake -call plot_power_networks             # maps/static/power_network_<horizon>.pdf
 ```
 
-PyPSA plots a solved network in one line:
-
-```python
-import pypsa
-
-n = pypsa.Network("results/<run>/networks/solved_<horizon>.nc")
-
-n.statistics.energy_balance.plot.area()    # static
-n.statistics.energy_balance.iplot.area()   # interactive
-n.plot.map()
-n.explore()
-```
+PyPSA plots a solved network in one line each, as on the first slide; see the [charts](https://docs.pypsa.org/latest/user-guide/plotting/charts/) and [maps](https://docs.pypsa.org/latest/user-guide/plotting/explore/) guides.
 
 ## Your own plotting library
 
 All results are available as tables: `n.statistics` returns pandas objects, and the workflow writes summary tables to `results/<run>/csvs/`. Any plotting library can start from there.
 
 ```python
+import pypsa
+
+n = pypsa.Network("results/<run>/networks/solved_<horizon>.nc")
 balance = n.statistics.energy_balance(bus_carrier="AC", groupby_time=False)
 by_carrier = balance.groupby("carrier").sum().T    # snapshots x carriers
 
@@ -96,6 +88,6 @@ n.statistics.sankey(bus_carrier=co2, split=["co2"], losses="carbon in fuels", sc
 ## Resources
 
 - PyPSA-Eur: [Plotting and summaries](https://pypsa-eur.readthedocs.io/en/latest/rules/plotting/)
-- PyPSA: [Statistics](https://docs.pypsa.org/latest/user-guide/statistics/), [Charts](https://docs.pypsa.org/latest/user-guide/plotting/charts/), [Interactive maps](https://docs.pypsa.org/latest/user-guide/plotting/explore/), [Static maps](https://docs.pypsa.org/latest/user-guide/plotting/static-map/)
+- PyPSA: [Statistics](https://docs.pypsa.org/latest/user-guide/statistics/) and [static maps](https://docs.pypsa.org/latest/user-guide/plotting/static-map/)
 - PyPSA: [Network collection](https://docs.pypsa.org/latest/user-guide/collection/) to compare several solved networks in one plot
 - Example network of the Sankey preview: [Biomass, synthetic fuels and carbon management](https://docs.pypsa.org/latest/examples/biomass-synthetic-fuels-carbon-management/)

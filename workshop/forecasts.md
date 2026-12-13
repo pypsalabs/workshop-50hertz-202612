@@ -15,51 +15,22 @@ Pull request #561 is the streamlined version of the earlier pull request [#436](
 :language: python
 ```
 
-| Argument | Values | Meaning |
-|---|---|---|
-| `open_meteo_api` | `"forecast"` (default) | the latest forecast, up to 16 days ahead |
-| | `"historical-forecast"` | an archive of past forecasts |
-| | `"archive"` | reanalysis data, mainly ERA5 |
-| `open_meteo_model` | e.g. `"icon_d2"`, `"ecmwf_ifs025"` | one weather model; without it, Open-Meteo picks the best models for each location |
+`open_meteo_model` selects one weather model, for example `"icon_d2"` or `"ecmwf_ifs025"`; without it, Open-Meteo picks the best models for each location. For past dates, ERA5 adds the missing variables with `module=["open_meteo", "era5-edh"]`.
 
-Open-Meteo has no albedo, top-of-atmosphere radiation, surface roughness or runoff. For past dates, ERA5 adds them with `module=["open_meteo", "era5-edh"]`. Without ERA5, wind needs `interpolation_method="power"`.
-
-The archive of past forecasts joins the first hours of each model run, so its lead time is a few hours and not a day. For day-ahead forecast errors you need the full model runs, for example your own files.
-
-## Own forecast files
-
-A cutout is an `xarray.Dataset` with fixed variable names. One route is to take an ERA5 cutout of the same region and time and to replace its weather variables with your forecast, interpolated to the cutout grid and in the same units. This is an untested sketch:
-
-```python
-import atlite
-
-era5 = atlite.Cutout("era5.nc")
-ds = era5.data.load()
-
-# own forecast as xarray.DataArray with dimensions time, y, x
-wind = my_forecast_wnd100m.interp(x=ds.x, y=ds.y, time=ds.time)
-ds["wnd100m"] = ds["wnd100m"].copy(data=wind.transpose(*ds["wnd100m"].dims).values)
-
-forecast = atlite.Cutout("own-forecast.nc", data=ds)
-forecast.to_file()
-```
-
-Variables to replace: `wnd100m` for wind, `influx_direct` and `influx_diffuse` for solar, `temperature`.
+For day-ahead forecast errors you need full model runs. Own forecast files can replace the weather variables of an existing cutout, which is an `xarray.Dataset` with fixed variable names such as `wnd100m`, `influx_direct` and `temperature`.
 
 When you compare a forecast with a reference, take both from consistent sources and use the same conversion from weather to power. For solar, the SARAH-3 satellite data represent clouds better than the ERA5 reanalysis.
 
 ## Try it
 
-1. Open [workshop.pypsalabs.org](https://workshop.pypsalabs.org) and a terminal. Install the branch and get its example notebook:
+1. Run the script above in an environment with the branch of the pull request. It needs no account and writes `wind-forecast.csv`.
 
    ```sh
-   pip install "git+https://github.com/PyPSA/atlite@open-meteo"
-   git clone --depth 1 --branch open-meteo https://github.com/PyPSA/atlite.git
+   uv run --with "atlite @ git+https://github.com/PyPSA/atlite@open-meteo" python forecast_cutout.py
    ```
 
-2. Open `atlite/docs/examples/forecasts_with_open_meteo.ipynb` and run the first part: a wind forecast for the next three days. It needs no account.
-3. Change `region` and `open_meteo_model`. Keep the region small: the free API allows 10 000 calls per day, and each grid cell counts as at least one call per feature.
-4. The second part compares past forecasts with ERA5. It needs an API key for ERA5 from the Earth Data Hub or the Climate Data Store.
+2. Change `region` and `open_meteo_model`. Keep the region small: the free API limits the number of calls per day, and each grid cell counts as at least one call.
+3. The example notebook of the pull request, [`forecasts_with_open_meteo.ipynb`](https://github.com/PyPSA/atlite/blob/open-meteo/docs/examples/forecasts_with_open_meteo.ipynb), also compares past forecasts with ERA5. That part needs an API key for ERA5.
 
 ## Resources
 

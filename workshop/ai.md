@@ -7,7 +7,7 @@ This page shows how a coding agent can support a modelling study, using the inst
 :title: AI for energy system modelling slides
 :::
 
-Slides 1 to 3 are condensed and redrawn from the deck by Lukas Trippe and Lukas Franken [further down](#context-engineering-deck).
+Slides 1 to 4 are condensed and redrawn from the deck "Model, harness, context" by Lukas Trippe and Lukas Franken (PyPSA x AI Workshop, PyPSA Labs, Stuttgart, 27 November 2026), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Instruction files
 
@@ -41,13 +41,11 @@ A logbook carries knowledge from one session to the next. One short entry per se
 
 ## Try it
 
-Tips for the first weeks with a coding agent:
+Three habits for the first weeks with a coding agent:
 
 1. **Give it the sources.** Clone the PyPSA and PyPSA-Eur repositories next to your project and point the agent to the documentation, the release notes and the pull request of a feature. Models do not know recent releases.
-2. **Ask for a plan first.** Let the agent read, then list its plan and its questions. Approve before it changes files.
-3. **Work in small steps that can be checked.** One country, a few nodes, two weeks. Name the check: a dry run passes, or a number matches a reference.
-4. **Take numbers only from result files.** An agent can write a result or a function call that looks right and does not exist. Use version control and read the diff.
-5. **Never paste secrets.** Keep licence keys, passwords and tokens out of prompts. Follow the data protection and IT rules of your organisation before you use an external service with internal data.
+2. **Work in small steps that can be checked.** One country, a few nodes, two weeks. Use version control and read the diff.
+3. **Never paste secrets.** Keep licence keys, passwords and tokens out of prompts. Follow the data protection and IT rules of your organisation before you use an external service with internal data.
 
 Tasks from this workshop that suit a first try with an agent:
 
@@ -64,19 +62,6 @@ A preview of an application that brings PyPSA networks and an assistant together
 :width: 100%
 :title: PyPSA-App video
 :::
-
-(context-engineering-deck)=
-## Model, harness, context: the full deck
-
-:::{iframe} ../ai-context-engineering.pdf
-:width: 100%
-:title: Model, harness, context slides
-:::
-
-Slides by [Lukas Trippe](https://pypsalabs.org/team) and
-[Lukas Franken](https://pypsalabs.org/team), from the PyPSA x AI Workshop
-(PyPSA Labs, Stuttgart, 27 November 2026), licensed under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Resources
 

@@ -9,7 +9,7 @@ This page shows how to run PyPSA-Eur for several weather years, as one model per
 
 ## Configuration
 
-The weather year is set in two places that must match: [`snapshots`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#snapshots_cf) defines the modelled hours, and [`atlite: default_cutout`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#atlite_cf) names the weather data that covers them. Both accept lists. With [`run: scenarios`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf), each scenario sets its own pair.
+[`snapshots`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#snapshots_cf) and [`atlite: default_cutout`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#atlite_cf) must name the same years. With [`run: scenarios`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#run_cf), each scenario sets its own pair.
 
 ```{literalinclude} ../configs/weather-years.yaml
 :language: yaml
@@ -45,7 +45,7 @@ In a model across several years, annual costs and loads are multiplied by the nu
 
    runs = ["wy-2012", "wy-2013", "wy-2012-2013"]
    path = "results/weather-years/{}/networks/solved_2050.nc"
-   networks = pypsa.NetworkCollection([pypsa.Network(path.format(r)) for r in runs])
+   networks = pypsa.NetworkCollection([pypsa.Network(path.format(r)) for r in runs], index=runs)
    networks.statistics.optimal_capacity()
    ```
 

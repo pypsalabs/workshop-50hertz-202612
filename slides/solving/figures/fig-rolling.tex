@@ -30,10 +30,9 @@
 \node[note, anchor=north west, text width=9.6cm] at (0.3,1.8) {Each window is a small problem, so memory stays low. The overlap lets a window see the next day before it fixes its last hours. Storage cannot plan beyond the window: it starts empty and is not cyclic.};
 
 % config
-\fill[card] (10.6,0) rectangle (15,6.5);
-\node[heading] at (10.9,6.22) {Configuration};
-\node[yaml] at (10.9,5.6) {solving:\\ \ \ options:\\ \ \ \ \ rolling\_horizon: true\\ \ \ \ \ horizon: 168\\ \ \ \ \ overlap: 24};
-\node[note, anchor=north west, text width=3.8cm] at (10.9,3.3) {Both count \textbf{snapshots}, not hours. With 3-hourly data, 168 snapshots are three weeks.};
-\node[note, anchor=north west, text width=3.8cm, text=muted] at (10.9,1.55) {Dispatch only: capacities cannot be expanded in this mode.};
+\fill[card] (10.6,2.3) rectangle (15,6.5);
+\node[heading] at (10.9,6.22) {Good to know};
+\node[note, anchor=north west, text width=3.8cm] at (10.9,5.6) {\texttt{horizon} and \texttt{overlap} count \textbf{snapshots}, not hours. With 3-hourly data, 168 snapshots are three weeks.};
+\node[note, anchor=north west, text width=3.8cm, text=muted] at (10.9,3.4) {Dispatch only: capacities cannot be expanded in this mode.};
 \end{canvas}
 \end{document}

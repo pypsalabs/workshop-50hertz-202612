@@ -30,11 +30,6 @@ SPDX-License-Identifier = "MIT"
 # Third-party materials keep their original licence
 
 [[annotations]]
-path = "public/workshop/ai-context-engineering.pdf"
-SPDX-FileCopyrightText = "2026 Lukas Trippe, Lukas Franken"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
 # Figure from https://doi.org/10.1038/s41467-024-54853-3
 path = "slides/weather-years/figures/weather-years-system-cost.png"
 SPDX-FileCopyrightText = "2024 Ebbe Kyhl Gøtske, Gorm Bruun Andresen, Fabian Neumann, Marta Victoria"
@@ -47,7 +42,7 @@ SPDX-License-Identifier = "LicenseRef-all-rights-reserved"
 
 [[annotations]]
 # Figures from https://doi.org/10.1038/s41597-025-04550-7
-path = ["workshop/figures/osm-grid-*.png", "slides/osm-grid/figures/*.png"]
+path = "slides/osm-grid/figures/*.png"
 SPDX-FileCopyrightText = "2025 Bobby Xiong, Davide Fioriti, Fabian Neumann, Iegor Riepin, Tom Brown"
 SPDX-License-Identifier = "CC-BY-4.0"
 

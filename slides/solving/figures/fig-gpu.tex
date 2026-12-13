@@ -44,7 +44,7 @@
   \foreach \y/\ic/\c/\t in {
     4.5/\faBolt/brandblue/{Faster than CPU barrier with close results, \textbf{if} the model is well conditioned.},
     3.2/\faDice/brandblue/{Small random costs on every component were needed to converge.},
-    2.05/\faExclamationTriangle/pypsared/{Some dispatch violates constraints by 1 to 2\%.},
+    2.05/\faExclamationTriangle/pypsared/{Small constraint violations can remain in the dispatch.},
     1.0/\faBullseye/pypsared/{Lower accuracy, and no exact corner solution.}}{
     \node[iconsmall, text=\c, anchor=west] at (0,\y) {\ic};
     \node[note, anchor=west, text width=3.75cm] at (0.45,\y) {\t};

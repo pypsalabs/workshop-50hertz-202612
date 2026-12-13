@@ -31,7 +31,6 @@ project:
   - public/workshop/forecasts.pdf
   - public/workshop/stochastic.pdf
   - public/workshop/ai.pdf
-  - public/workshop/ai-context-engineering.pdf
   - public/workshop/visualisation.pdf
   - public/workshop/pypsa-eur-overview.pdf
   - public/workshop/sankey-energy-hubs.html

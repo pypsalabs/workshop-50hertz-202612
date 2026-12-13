@@ -33,19 +33,17 @@
 }
 
 % ---------------------------------------------------------------- scaling
-\fill[card] (7.3,0) rectangle (15,\top);
+\fill[card] (7.3,0.55) rectangle (15,\top);
 \node[heading] at (7.6,\top-0.28) {Next: declare solver units};
 \node[tagred, anchor=east] at (14.7,\top-0.45) {NOT YET RELEASED};
-\node[yaml] at (7.6,5.55) {n.buses.static["scaling"] = 1e-4\\n.global\_constraints.static["scaling"] = 1e-6\\n.optimize(objective\_scaling=2e-3)};
-\node[note, anchor=north west, text width=7.0cm] at (7.6,4.1) {The solver works in units of 10 GW and 500 EUR. Results, prices and the objective come back in MW and EUR.};
-% benchmark bars
-\node[subheading] at (7.6,2.75) {Solve time, 39-node sector-coupled model};
-\fill[ink!35, rounded corners=0.04cm] (7.6,1.85) rectangle ++(4.0,0.32);
-\node[note, anchor=west] at (11.7,2.01) {264 s, suboptimal};
-\fill[brandblue, rounded corners=0.04cm] (7.6,1.3) rectangle ++(2.18,0.32);
-\node[note, anchor=west, text=brandblue] at (9.88,1.46) {\textbf{144 s, optimal}};
-\node[tiny, anchor=west] at (7.6,2.32) {without scaling};
-\node[tiny, anchor=west] at (7.6,1.08) {with the factors above};
-\node[tiny, anchor=south west, text width=7cm] at (7.6,0.15) {Gurobi barrier, 120 snapshots, mean of three runs.\\ Source: PyPSA pull request 2052.};
+\node[note, anchor=north west, text width=7.0cm] at (7.6,5.5) {Each bus, each global constraint and the objective can get a scaling factor. PyPSA hands the solver the scaled problem and converts the results back.};
+\foreach \y/\a/\b in {3.3/{MW}/{10 GW}, 2.3/{EUR}/{500 EUR}}{
+  \node[rulebox, minimum width=2.0cm] (a) at (8.9,\y) {\a};
+  \node[stage, minimum width=2.0cm] (b) at (12.9,\y) {\b};
+  \draw[flowblue] (a) -- (b);
+}
+\node[tiny, anchor=south] at (8.9,3.75) {your model};
+\node[tiny, anchor=south] at (12.9,3.75) {what the solver sees};
+\node[note, anchor=north west, text width=7.0cm] at (7.6,1.5) {Results, prices and the objective come back in MW and EUR.};
 \end{canvas}
 \end{document}

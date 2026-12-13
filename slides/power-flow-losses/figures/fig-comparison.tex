@@ -6,25 +6,12 @@
 \tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}}
 \node[heading] at (0,6.45) {Transport model};
 \node[tiny, anchor=north west] at (0,6.02) {no losses, no physical flow split};
-\node[anchor=north west] at (0,5.6) {\includegraphics[width=5.6cm]{flow-comparison-cbar1800-transport.pdf}};
-\node[heading] at (6.0,6.45) {Linearised flow with losses};
-\node[tiny, anchor=north west] at (6.0,6.02) {three tangents, impedances updated};
-\node[anchor=north west] at (6.0,5.6) {\includegraphics[width=5.6cm]{flow-comparison-cbar1800-lossy-3-3.pdf}};
-\node[small, text=muted, anchor=north west, text width=11.5cm] at (0,1.95) {Line flows from the optimisation (vertical) against a full AC power flow of the same system (horizontal). Europe with 250 nodes.};
+\node[anchor=north west] at (0,5.6) {\includegraphics[width=6.9cm]{flow-comparison-cbar1800-transport.pdf}};
+\node[heading] at (7.8,6.45) {Linearised flow with losses};
+\node[tiny, anchor=north west] at (7.8,6.02) {three tangents, impedances updated};
+\node[anchor=north west] at (7.8,5.6) {\includegraphics[width=6.9cm]{flow-comparison-cbar1800-lossy-3-3.pdf}};
+\node[small, text=muted, anchor=south west, text width=14.5cm] at (0,0.35) {Line flows from the optimisation (vertical) against a full AC power flow of the same system (horizontal).};
 
-% error ladder: y, label, value, bar width, colour
-\node[subheading] at (12.0,6.45) {Flow error (RMSE)};
-\foreach \y/\t/\v/\w/\c in {
-  5.3/{Transport}/1468/1.75/pypsared,
-  4.5/{Transport + losses}/1059/1.26/ink!45,
-  3.7/{Linearised flow}/790/0.94/ink!45,
-  2.9/{Linearised + losses}/298/0.36/ink!45,
-  2.1/{\ldots + updated impedances}/60/0.07/brandblue}{
-  \node[small, anchor=south west] at (12.0,\y+0.12) {\t};
-  \fill[\c, rounded corners=0.03cm] (12.0,\y-0.1) rectangle ++(\w,0.16);
-  \node[small, anchor=west, text=\c] at (12.08+\w,\y-0.02) {\textbf{\v\,MW}};
-}
-\node[note, anchor=north west, text width=2.9cm] at (12.0,1.5) {Without losses, grid expansion is up to \textbf{20\% too high}.};
 \node[tiny, anchor=south west] at (0,0) {Neumann, Hagenmeyer and Brown (2022), Applied Energy 314, 118859, CC BY 4.0};
 \end{canvas}
 \end{document}

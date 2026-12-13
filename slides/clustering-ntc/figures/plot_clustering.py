@@ -138,7 +138,6 @@ def plot_borders(resources: Path, out: Path) -> None:
     df = df[(df > 0).all(axis=1)]
     df = df.sort_values("physical", ascending=True)
     logger.info("Border capacities (GW):\n%s", df.round(1))
-    logger.info("Totals (GW):\n%s", df.sum().round(1))
 
     fig, ax = plt.subplots(figsize=(8.2 / 2.54, 6.0 / 2.54), layout="constrained")
     y = range(len(df))
@@ -150,12 +149,9 @@ def plot_borders(resources: Path, out: Path) -> None:
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", color="#E3E7EC", linewidth=0.5)
     ax.set_axisbelow(True)
-    total = df.sum()
     x_label = df.physical.max() * 0.62
-    ax.text(x_label, 2.3, "summed line ratings x 0.7", color="#555A61")
-    ax.text(x_label, 1.55, f"{total.physical:.0f} GW in total", color="#555A61", weight="bold")
-    ax.text(x_label, 0.5, "NTC, TYNDP reference grid", color=RED)
-    ax.text(x_label, -0.25, f"{total.ntc:.0f} GW in total", color=RED, weight="bold")
+    ax.text(x_label, 1.9, "summed line ratings x 0.7", color="#555A61")
+    ax.text(x_label, 0.9, "NTC, TYNDP reference grid", color=RED)
     fig.savefig(out / "border-capacities.pdf")
     plt.close(fig)
     df.round(2).to_csv(out / "border-capacities.csv")

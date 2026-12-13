@@ -21,8 +21,6 @@ The scenario file has one entry per scenario.
 :language: yaml
 ```
 
-Results land in `results/<prefix>/<scenario>/`, for example `results/workshop/no-losses/networks/solved_2050.nc`.
-
 ## Try it
 
 1. Install the pinned environment and open a shell in it.
@@ -60,17 +58,6 @@ Results land in `results/<prefix>/<scenario>/`, for example `results/workshop/no
        print(name, n.statistics.opex().sum() / 1e6)  # million EUR
    ```
 
-Useful Snakemake options:
-
-| Command | Purpose |
-|---|---|
-| `snakemake -n` | dry run: what would run, and why |
-| `snakemake -c4 <target>` | run on four cores; the target is a rule or a file |
-| `--configfile a.yaml b.yaml` | settings on top of the defaults; later files win |
-| `--rerun-triggers mtime` | rerun only if input files are newer |
-| `-R <rule>` | force one rule and everything after it |
-| `--unlock` | remove the lock after an interrupted run |
-
 ## On a SLURM cluster
 
 Snakemake runs on the login node and submits every rule as a batch job. A profile tells it how to submit. PyPSA-Eur ships no profile; this is an example.
@@ -94,11 +81,12 @@ Rules state their own `threads`, `mem_mb` and `runtime`. For the solve rule they
 
 ## Building your own workflow on PyPSA-Eur
 
-There are three routes. Start with the first and move on only when you need to.
+There are two routes. Start with the first and move on only when you need to.
 
 - **Config and scenario files only.** No code changes. Updates of PyPSA-Eur are a `git pull`.
 - **Soft fork.** A git fork with own rules, scripts and config keys, updated from upstream. Keep your additions in separate files, so that the diff to upstream files stays small and updates merge cleanly. PyPSA-Eur documents how to [add own config keys without editing its schema files](https://pypsa-eur.readthedocs.io/en/latest/validation_dev/).
-- **Downstream repository.** An own repository that reads `results/<run>/networks/solved_<horizon>.nc` with `pypsa.Network(...)`, or imports PyPSA-Eur as a Snakemake [`module`](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html#modules). PyPSA-Eur stays untouched. We have not tested the module route with v2026.11.1.
+
+Analysis that only needs the results can live in a separate repository that reads `results/<run>/networks/solved_<horizon>.nc`.
 
 A soft fork with a small diff:
 
@@ -123,7 +111,6 @@ Practices that are good enough for most studies:
 - **Do not share resources between scenarios.** `run: shared_resources` builds early stages once for all scenarios. A scenario that changes an early setting then uses the wrong inputs, without an error. Keep the default `false`.
 - **Unknown config keys raise no error.** A typo or an outdated key is ignored and the default applies.
 - **Changed code triggers reruns.** After a `git pull`, Snakemake may want to rebuild everything. Check with `-n` first.
-- **`pixi install` without `--locked` updates the lockfile** instead of using it.
 - **Do not solve on the login node**, and never start a second Snakemake in the same folder.
 
 ## Resources

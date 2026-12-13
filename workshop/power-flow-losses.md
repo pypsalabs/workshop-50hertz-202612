@@ -45,18 +45,17 @@ In your own PyPSA model, the same dictionary is an argument: `n.optimize(transmi
    weights = n.snapshot_weightings.generators
    total = losses.mul(weights, axis=0).sum().sum()  # MWh
    load = n.loads_t.p_set.mul(weights, axis=0).sum().sum()
-   print(f"losses: {total / 1e3:.0f} GWh, {total / load:.2%} of load")
+   share = total / load
    ```
 
 3. Change `run: name` and solve again with the coarse default (`atol: 15`, `rtol: 0.5`), then with `transmission_losses: false`. Compare total losses, the objective and the solve time. The [workflow page](workflow.md) shows how to run such variants as scenarios.
 
-Losses of a few megawatts sit next to flows of a few thousand megawatts. Report losses as sums over lines and hours, and tighten the tolerances only as far as the total still changes. General advice on conditioning is on the [solving page](solving.md).
+Report losses as sums over lines and hours, and tighten the tolerances only as far as the total still changes.
 
 ## Pitfalls
 
-- **Losses counted twice.** The ENTSO-E load already contains grid losses, and the model adds its own. Lower the load with `load: scaling_factor`, or state the double counting.
-- **Losses as a sink.** In hours with surplus energy, the model can raise losses above the parabola to dump energy. Check hours with curtailment.
-- **Only what is modelled.** The result covers AC lines at the modelled voltage levels, and clustered lines are equivalents of many real lines. For a loss study, use many nodes. With secants, check that your PyPSA version includes the fix in [PyPSA #2258](https://github.com/PyPSA/PyPSA/pull/2258).
+- **Only what is modelled.** The result covers AC lines at the modelled voltage levels, and clustered lines are equivalents of many real lines. For a loss study, use many nodes.
+- **Secants need a recent PyPSA.** Check that your version includes the fix in [PyPSA #2258](https://github.com/PyPSA/PyPSA/pull/2258).
 
 ## Resources
 

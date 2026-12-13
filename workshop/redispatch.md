@@ -27,18 +27,7 @@ The example uses the high-voltage grid of Great Britain and Ireland: 467 nodes, 
 
 ## Bids
 
-The script uses one bid for all units and a higher downward bid for renewables. A study needs bids per technology. These are the values of our own study:
-
-| Carrier | Up (EUR/MWh) | Down (EUR/MWh) |
-|---|---|---|
-| Lignite | 4.41 | 2.96 |
-| Hard coal | 10.46 | 3.25 |
-| Gas, combined cycle | 4.79 | 4.18 |
-| Gas, open cycle | 15.31 | 0.1 |
-| Wind, solar, run-of-river | 0.1 | 34.6 |
-| Bioenergy, waste | 0.1 | 17.3 |
-
-The thermal values are mark-ups published by the German TSOs through ENTSO-E in 2019. The renewable values are 10 and 5 times the mean downward mark-up, after the minimum factors of Redispatch 2.0.
+The script uses one bid for all units and a higher downward bid for renewables. A study needs bids per technology, such as those on the slides. Their thermal values are mark-ups published by the German TSOs through ENTSO-E in 2019. The renewable values are 10 and 5 times the mean downward mark-up, after the minimum factors of Redispatch 2.0.
 
 ## Configuration
 

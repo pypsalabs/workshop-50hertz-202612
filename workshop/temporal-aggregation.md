@@ -13,15 +13,7 @@ This page shows the PyPSA-Eur settings that reduce the number of time steps and 
 :language: yaml
 ```
 
-| Setting | Example | Effect |
-|---|---|---|
-| [`snapshots`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#snapshots_cf) | two weeks | short window; both ends are included |
-| [`clustering: temporal: averaging`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf) | `3h` | mean over blocks of equal length |
-| `clustering: temporal: segmentation` | `112` | number of blocks of variable length, chosen with [tsam](https://github.com/FZJ-IEK3-VSA/tsam) |
-| `clustering: temporal: representative` | `3` | keeps every third hour and scales its weight |
-| [`renewable: <technology>: excluder_resolution`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#renewable_cf) | `1000` | raster size of the land eligibility analysis in metres |
-
-Unit commitment and ramp limits count time steps, not hours. Keep hourly steps for dispatch and redispatch studies, and use a short window to make them small.
+Set at most one of the three keys under [`clustering: temporal`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf). `segmentation` takes the number of blocks and uses [tsam](https://github.com/FZJ-IEK3-VSA/tsam); `representative: 3` keeps every third hour. [`excluder_resolution`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#renewable_cf) is the raster size of the land eligibility analysis in metres.
 
 ## Try it
 

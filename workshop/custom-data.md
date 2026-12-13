@@ -17,7 +17,7 @@ The principle for all own data: **provide the same format as the PyPSA-Eur input
 
 ### Own mirror or own dataset version
 
-Your own rows go into a second version file. They select a dataset by `dataset`, `version` and `source`. A row with the same key as upstream replaces its download address; a row with a new version adds your own files, which you select with `data: <dataset>: version:`.
+Your own rows go into a second version file.
 
 ```{literalinclude} ../configs/custom-data/my_versions.csv
 :language: text
@@ -40,7 +40,7 @@ The custom table has the columns of [powerplantmatching](https://github.com/PyPS
 | Own grid data | `data: osm: version: <own version>` | tables in the format of the [prebuilt grid](osm-grid.md) |
 | Own cost assumptions | `costs: custom_cost_fn` | CSV files in the format of `data/custom_costs.csv` |
 
-A custom busmap is a CSV file with the bus names of the simplified network in the first column and the region name in the second.
+A custom busmap is a CSV file with the bus names of the simplified network in the first column and the region name in the second. PyPSA-Eur reads it with `pd.read_csv(..., index_col=0)`.
 
 ## Try it
 
@@ -76,9 +76,8 @@ These steps need the base config from the [workflow page](workflow.md).
 
 ## Pitfalls
 
-- **`powerplants_filter` is not applied to custom rows.** Remove retired and planned plants yourself. Country codes in both settings are ISO2: `'DE'`, not `'Germany'`.
 - **Duplicates.** Custom rows are added to the matched table. Remove the same plants there with `powerplants_filter`, or the capacity counts twice.
-- **Names must match.** Fuel types and technologies need the powerplantmatching names, for example `CCGT` or `OCGT` for gas plants. Wind and solar capacities do not come from this table.
+- **Wind and solar capacities do not come from this table.** They are set by `electricity: estimate_renewable_capacities`.
 - **Custom busmaps belong to one grid version.** Bus names change with the base network and its version.
 
 ## Resources

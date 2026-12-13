@@ -33,3 +33,9 @@
 .myst-toc > div.myst-toc-item ~ a.myst-toc-item {
   padding-left: 1.25rem;
 }
+
+/* Embedded slide decks and interactive figures: space before the next heading or paragraph. */
+article div:has(> div > iframe) {
+  margin-top: 1.5rem;
+  margin-bottom: 3rem;
+}

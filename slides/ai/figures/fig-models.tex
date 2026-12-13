@@ -1,0 +1,55 @@
+% Harnesses and model list prices, redrawn from "Models and harnesses today"
+% by L. Trippe and L. Franken, PyPSA x AI Workshop 2026 (CC BY 4.0).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\colorlet{openw}{green!45!black}
+
+% ---------------------------------------------------------------- harnesses
+\node[heading] at (0,6.45) {Harnesses};
+\foreach \n/\d [count=\i from 0] in {
+  {Claude Code}/{with the Claude models},
+  {Codex CLI}/{OpenAI first, others through config},
+  {opencode}/{any model on the list},
+  {Pi}/{any model on the list}}{
+  \fill[card] (0,4.9-\i*1.15) rectangle ++(3.9,1.0);
+  \node[subheading, anchor=west] at (0.25,5.58-\i*1.15) {\n};
+  \node[tiny, anchor=west] at (0.25,5.2-\i*1.15) {\d};
+}
+\node[body, text=openw, text width=3.9cm] at (0,1.3) {\textbf{open weights}: try one in opencode or Pi.};
+
+% ---------------------------------------------------------------- price table
+\node[heading] at (4.5,6.45) {Models, USD per million tokens};
+\def\xm{4.6}\def\xp{9.2}\def\xi{12.3}\def\xo{13.6}\def\xc{14.9}
+\foreach \x/\t in {\xi/input, \xo/output, \xc/cached}{
+  \node[tiny, anchor=east] at (\x,5.72) {\t};}
+\node[tiny, anchor=west] at (\xm,5.72) {model};
+\node[tiny, anchor=west] at (\xp,5.72) {publisher};
+\draw[brandblue, line width=0.6pt] (4.5,5.5) -- (15,5.5);
+
+% row: index, model, open weights flag, publisher, input, output, cached
+\newcommand{\modelrow}[7]{%
+  \pgfmathsetmacro{\y}{5.2-#1*0.42}
+  \node[body, anchor=base west] at (\xm,\y) {#2\ifnum#3=1\ \ {\fontsize{6.5}{7.5}\selectfont\bfseries\color{openw}open weights}\fi};
+  \node[body, anchor=base west, text=muted] at (\xp,\y) {#4};
+  \node[body, anchor=base east] at (\xi,\y) {\$#5};
+  \node[body, anchor=base east] at (\xo,\y) {\textbf{\$#6}};
+  \node[body, anchor=base east] at (\xc,\y) {#7};
+  \draw[ctx] (4.5,\y-0.14) -- (15,\y-0.14);}
+
+\modelrow{0}{Claude Opus 5.5}{0}{Anthropic}{4.00}{20.00}{\$0.20}
+\modelrow{1}{Claude Sonnet 5.5}{0}{Anthropic}{2.00}{10.00}{\$0.10}
+\modelrow{2}{GPT-6.2 Sol}{0}{OpenAI}{2.00}{10.00}{\$0.10}
+\modelrow{3}{Kimi K3.1 Pro}{1}{Moonshot AI}{0.24}{8.40}{\$0.20}
+\modelrow{4}{Gemini 3.8 Flash}{0}{Google}{0.83}{4.13}{\$0.08}
+\modelrow{5}{Mistral Large 4.0}{1}{Mistral AI}{0.70}{2.10}{\$0.07}
+\modelrow{6}{Qwen3.8-27B}{1}{Alibaba}{0.06}{1.96}{\$0.06}
+\modelrow{7}{GLM-5.3}{1}{Z.ai}{0.07}{1.40}{\$0.07}
+\modelrow{8}{Claude Haiku 5.5}{0}{Anthropic}{0.10}{0.50}{--}
+\modelrow{9}{Qwen3.8 Flash}{1}{Alibaba}{0.15}{0.47}{\$0.02}
+\modelrow{10}{DeepSeek V4.1 Flash}{1}{DeepSeek}{0.05}{0.20}{\$0.001}
+
+\node[tiny, anchor=south west, text width=15cm] at (0,0) {Prices: Anthropic list prices (Haiku up to 100K-token prompts); OpenRouter API, 26 November 2026. After L. Trippe and L. Franken, PyPSA x AI Workshop, Stuttgart 2026 (CC BY 4.0)};
+\end{canvas}
+\end{document}
