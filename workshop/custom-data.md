@@ -85,17 +85,17 @@ Run these steps in a PyPSA-Eur v2026.11.1 checkout. They need the base config fr
    pixi run snakemake -n --configfile config/config.workshop.yaml config/custom-data.yaml
    ```
 
-4. Build the power plant table of the model and look at it. With `shared_resources: policy: base` the file is shared by all scenarios and has no run folder in its path.
+4. Build the power plant table of the model for one scenario and look at it.
 
    ```sh
-   pixi run snakemake -c1 resources/powerplants.csv \
+   pixi run snakemake -c1 resources/workshop/reference/powerplants.csv \
        --configfile config/config.workshop.yaml config/custom-data.yaml
    ```
 
    ```python
    import pandas as pd
 
-   ppl = pd.read_csv("resources/powerplants.csv", index_col=0)
+   ppl = pd.read_csv("resources/workshop/reference/powerplants.csv", index_col=0)
    ppl.query("Country == 'DE'").groupby("Fueltype").Capacity.sum().div(1e3)  # GW
    ```
 

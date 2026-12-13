@@ -25,21 +25,16 @@
 \draw[ctx] (4.9,0.2) -- (4.9,6.45);
 
 % ---------------------------------------------------------------- shared and own stages
-\node[heading] at (5.25,6.45) {Shared stages run once};
-\foreach \i/\n in {0/base, 1/simplified, 2/clustered}{
-  \node[shared] (s\i) at (6.1, 4.6-\i*0.95) {\n};
-}
-\draw[flowblue] (s0) -- (s1); \draw[flowblue] (s1) -- (s2);
+\node[heading] at (5.25,6.45) {Each scenario runs its own chain};
 \foreach \i/\n in {0/reference, 1/no-losses, 2/co2-price-100}{
   \node[own, fill=pypsared!75] (c\i) at (8.4, 4.95-\i*1.3) {composed};
   \node[own] (v\i) at (10.02, 4.95-\i*1.3) {solved};
   \draw[flow, draw=pypsared] (c\i) -- (v\i);
   \node[tiny, anchor=south west, text=pypsared] at ($(c\i.north west)+(0,0.06)$) {\n};
-  \draw[flowblue] (7.25, 4.95-\i*1.3) -- (c\i.west);
+  \node[shared, align=center, font=\fontsize{6.5}{7.6}\selectfont\bfseries] (s\i) at (6.2, 4.95-\i*1.3) {base to\\clustered};
+  \draw[flowblue] (s\i.east) -- (c\i.west);
 }
-\draw[brandblue, line width=0.7pt] (s2.east) -- (7.25,2.7) (7.25,4.95) -- (7.25,2.35);
-\node[codeline] at (5.25,0.95) {shared\_resources: \{policy: base\}};
-\node[tiny, anchor=west] at (5.33,0.5) {networks and profiles are built once};
+\node[body, text width=5.2cm, text=muted] at (5.25,1.5) {Safe: no scenario can pick up inputs that another one built with other settings.};
 
 \draw[ctx] (10.75,0.2) -- (10.75,6.45);
 

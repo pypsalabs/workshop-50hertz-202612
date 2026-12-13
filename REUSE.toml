@@ -22,7 +22,7 @@ path = [
     "ruff.toml",
     "configs/**",
     "slides/Makefile",
-    "50hertz/workshop.css",
+    "workshop/workshop.css",
 ]
 SPDX-FileCopyrightText = "2026 Fabian Neumann, Iegor Riepin, Lukas Trippe"
 SPDX-License-Identifier = "MIT"
@@ -30,24 +30,24 @@ SPDX-License-Identifier = "MIT"
 # Third-party materials keep their original licence
 
 [[annotations]]
-path = "public/50hertz/ai-context-engineering.pdf"
+path = "public/workshop/ai-context-engineering.pdf"
 SPDX-FileCopyrightText = "2026 Lukas Trippe, Lukas Franken"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
 # Figure from https://doi.org/10.1038/s41467-024-54853-3
-path = "50hertz/weather-years-system-cost.png"
+path = "workshop/weather-years-system-cost.png"
 SPDX-FileCopyrightText = "2024 Ebbe Kyhl Gøtske, Gorm Bruun Andresen, Fabian Neumann, Marta Victoria"
 SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
 
 [[annotations]]
-path = "50hertz/logo-primary-*.svg"
+path = "workshop/logo-primary-*.svg"
 SPDX-FileCopyrightText = "PyPSA Labs"
 SPDX-License-Identifier = "LicenseRef-all-rights-reserved"
 
 [[annotations]]
 # Figures from https://doi.org/10.1038/s41597-025-04550-7
-path = ["50hertz/figures/osm-grid-*.png", "slides/osm-grid/figures/*.png"]
+path = ["workshop/figures/osm-grid-*.png", "slides/osm-grid/figures/*.png"]
 SPDX-FileCopyrightText = "2025 Bobby Xiong, Davide Fioriti, Fabian Neumann, Iegor Riepin, Tom Brown"
 SPDX-License-Identifier = "CC-BY-4.0"
 
@@ -55,4 +55,10 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # Figures from https://doi.org/10.1016/j.apenergy.2022.118859
 path = "slides/power-flow-losses/figures/flow-comparison-*.pdf"
 SPDX-FileCopyrightText = "2022 Fabian Neumann, Veit Hagenmeyer, Tom Brown"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# Example network built with PyPSA-Eur, see https://github.com/PyPSA/PyPSA/pull/2260
+path = "configs/redispatch/british_isles_grid.nc"
+SPDX-FileCopyrightText = "2026 Fabian Neumann"
 SPDX-License-Identifier = "CC-BY-4.0"

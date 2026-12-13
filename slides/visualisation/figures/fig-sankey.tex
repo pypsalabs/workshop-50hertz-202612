@@ -1,0 +1,17 @@
+% Sankey preview: real output of the draft pull request PyPSA #2155.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\node[anchor=north west] at (0,6.5) {\includegraphics[width=10.3cm, trim=40 40 40 40, clip]{../../workshop/figures/visualisation-sankey-energy-hubs.png}};
+
+\fill[card] (10.7,0.55) rectangle (15,6.4);
+\node[heading] at (11,6.1) {One call};
+\node[tagred, anchor=east] at (14.7,5.9) {draft PR};
+\node[codeline, fill=white, anchor=north west] at (11,5.35) {n.statistics.sankey(\\ \ \ bus\_carrier=energy,\\ \ \ merge=\{...\},\\ \ \ collapse=True)};
+\node[body, text width=3.7cm] at (11,3.55) {\textbf{Bus carriers} are hubs.\\[3pt] \texttt{merge} joins buses.\\[3pt] \texttt{collapse} hides the technologies.};
+\node[tiny, anchor=north west, text width=3.7cm] at (11,1.55) {Interactive Plotly figure. The name and arguments may still change.};
+
+\node[tiny, anchor=south west] at (0.1,0.05) {Energy flows in TWh, sector-coupled example network \texttt{pypsa.examples.carbon\_management()}};
+\end{canvas}
+\end{document}

@@ -15,9 +15,9 @@ Each block `<block>` consists of:
 
 | Part | Location |
 |---|---|
-| Page with configuration, steps, pitfalls and links | `50hertz/<block>.md` |
+| Page with configuration, steps, pitfalls and links | `workshop/<block>.md` |
 | Mini slide deck (LaTeX beamer, TikZ figures) | `slides/<block>/` |
-| Built slide deck, embedded in the page | `public/50hertz/<block>.pdf` |
+| Built slide deck, embedded in the page | `public/workshop/<block>.pdf` |
 | Example configuration for PyPSA-Eur v2026.11.1 | `configs/<block>.yaml`, `configs/<block>/` |
 
 To add a block, create these files and list the page and the PDF in `myst.yml`.
@@ -33,7 +33,7 @@ pixi install
 pixi run jupyter book start
 ```
 
-This serves a local live preview. Workshop sources are in `50hertz/`. To create the deployable site in
+This serves a local live preview. Workshop sources are in `workshop/`. To create the deployable site in
 `_build/html/`, run:
 
 ```sh
@@ -65,7 +65,7 @@ workflow (`.github/workflows/notebook-image.yml`) builds the single-user
 notebook image for the workshop JupyterHub from the pixi `image` environment and
 pushes it to GHCR. Lockfiles are generated locally and committed when
 dependencies change. Participant-facing setup instructions are in
-`50hertz/intro.md`.
+`workshop/intro.md`.
 
 ## Credits
 

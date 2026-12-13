@@ -25,7 +25,7 @@ The three HiGHS presets:
 |---|---|---|
 | `highs-default` | Interior point, no crossover | Large linear models |
 | `highs-simplex` | Simplex | Small models, exact corner solutions |
-| `highs-hipo` | HiPO, a newer interior point method that uses many cores | Large models, if your HiGHS build includes HiPO |
+| `highs-hipo` | HiPO, a newer interior point method that uses many cores | Large models; needs the package `highspy-extras` |
 
 ## Try it
 
@@ -51,7 +51,7 @@ The three HiGHS presets:
    print(np.abs(A.data).min(), np.abs(A.data).max())
    ```
 
-5. Check whether your HiGHS build has HiPO: set `options: highs-hipo` and read the first lines of the solver log.
+5. Check whether HiPO runs: set `options: highs-hipo` and read the first lines of the solver log. `Running HiPO` means it does. `The HiPO solver was requested ... features are unavailable: amd, blas, metis, rcm` means HiGHS fell back to another algorithm.
 
 ## Does `include_objective_constant=False` help?
 
@@ -108,7 +108,7 @@ No hands-on here. This is where development is heading.
 
 - **Rolling horizon and storage.** In this mode, storage is not cyclic and starts empty. Seasonal storage and reservoirs cannot plan beyond one window. Choose `horizon` longer than the longest storage cycle that matters, or give long-term storage a target level.
 - **`horizon` counts snapshots.** With 3-hourly data, 168 snapshots are three weeks.
-- **`highs-hipo` may not be available.** In the pixi environment of v2026.11.1 on Linux, the HiGHS build rejected `solver: hipo` in our test.
+- **`highs-hipo` needs an extra package.** HiPO depends on libraries under the Apache licence, which ship separately as `highspy-extras` (`pip install "highspy[extras]"`). Without it, HiGHS v1.15.1 logs an error and solves with another algorithm, so the run still ends as optimal. This is the case in the pixi environment of v2026.11.1. We tested HiPO with `highspy[extras]` v1.15.1 and v1.16.1 from PyPI; adding it to the pixi environment is untested.
 - **No crossover means an interior solution.** Dispatch can be spread over equal plants, and values can be slightly off their bounds. For prices and totals this is fine.
 - **Looser tolerances are not free.** They speed up the solve but add noise to small values such as losses and shadow prices.
 - **Random noise changes results slightly.** Keep `seed` fixed when you compare runs.

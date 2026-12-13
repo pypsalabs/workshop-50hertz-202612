@@ -32,8 +32,7 @@ Where the files land:
 | `run: prefix: workshop` | top folder: `results/workshop/...` |
 | `run: name: all` | all scenarios of the file; a list selects some |
 | `run: scenarios: enable: true` | one folder per scenario: `results/workshop/no-losses/networks/solved_2050.nc` |
-| `shared_resources: policy: false` | every scenario builds its own `resources/` (safe, slow) |
-| `shared_resources: policy: base` | networks and renewable profiles are built once and shared |
+| `run: shared_resources: policy: false` | the default: every scenario builds its own `resources/workshop/<scenario>/`. Keep it. |
 
 ## Try it
 
@@ -109,7 +108,7 @@ PyPSA-Eur rules state their own `threads`, `mem_mb` and `runtime`. For the solve
 
 ## Pitfalls
 
-- **Shared resources and early settings.** With `policy: base`, the base network and the renewable profiles are shared. Scenarios that change them (for example `lines: s_max_pu`, the weather year or `countries`) need `policy: false`.
+- **Do not share resources between scenarios.** `run: shared_resources: policy: base` builds the base network and the renewable profiles once for all scenarios. A scenario that changes an early setting (for example `lines: s_max_pu`, the weather year or `countries`) then uses inputs built with other settings, without an error. Keep the default `false` unless you know which rules each of your settings affects.
 - **Outdated keys raise no error.** Unknown keys are ignored and the default applies. Read the [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) when you move a config from an older version.
 - **`foresight` cannot differ between scenarios.**
 - **`snapshots: end` is the last snapshot.** Since v2026.11.0 it is included and needs the hour.

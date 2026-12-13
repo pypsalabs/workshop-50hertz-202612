@@ -7,8 +7,6 @@ run:
   scenarios:
     enable: true
     file: config/scenarios.workshop.yaml
-  shared_resources:
-    policy: base                  # build base network and profiles once for all scenarios
 
 # Small model for a first try: Germany, two weeks, ten nodes, electricity only.
 countries: [DE]

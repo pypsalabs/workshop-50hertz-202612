@@ -3,7 +3,7 @@
 :::{div}
 :class: block-meta
 **Question:** How can a model with several nodes in Germany and one node per bidding zone abroad reproduce redispatch, and later the effect of forecast errors on it?<br>
-**Status:** PyPSA-Eur v2026.11.1 builds and solves the networks, but it has no redispatch rule. The redispatch stage is own code on top of PyPSA v1.4.0 and linopy. The code on this page is a sketch of the method we use in an ongoing study; it is not part of a release.
+**Status:** PyPSA-Eur v2026.11.1 builds and solves the networks, but it has no redispatch rule. The redispatch stage is own code on top of PyPSA v1.4.0 and linopy. The script on this page is a short version of the method we use in an ongoing study. It runs on an example network of Great Britain and Ireland; it is not part of a release.
 :::
 
 :::{iframe} ../redispatch.pdf
@@ -18,9 +18,52 @@
 3. **Objective.** Operating cost of the final dispatch, plus a bid and a volume penalty on every MWh moved. With a penalty above the spread of marginal costs, the run resolves bottlenecks and leaves all else alone.
 4. **What stays fixed.** Trade between countries, storage levels at the ends of each block, and all units without a bid.
 
-## Configuration
+## Try it
 
-PyPSA-Eur provides the network of stage 2. Germany is resolved into its 38 NUTS2 regions and every other country is one node. A second scenario clusters the same system to bidding zones for comparison.
+The example uses the high-voltage grid of Great Britain and Ireland: 467 nodes, the plant fleet of 2024, and 96 hours of two storms in January 2024. It was built with PyPSA-Eur and is planned as a new PyPSA example network ([PyPSA #2260](https://github.com/PyPSA/PyPSA/pull/2260), open). Wind in the north and demand in the south make the grid the bottleneck.
+
+1. Open a terminal on the workshop JupyterHub, or use any environment with PyPSA v1.4.0 and HiGHS.
+2. Get the script and the network from the folder [`configs/redispatch/`](https://github.com/pypsalabs/workshop-50hertz-202612/tree/main/configs/redispatch) of the workshop repository.
+3. Run it. It takes about two minutes.
+
+   ```sh
+   python redispatch_british_isles.py british_isles_grid.nc
+   ```
+
+4. Read the last lines of the output. With the settings of the script, we get:
+
+   | Run | Operating cost (million EUR) |
+   |---|---|
+   | Market, one bus per country | 6.6 |
+   | Nodal benchmark | 24.9 |
+   | Market plus redispatch | 31.4 |
+
+   The redispatch moves 339 GWh up and 277 GWh down, of which 234 GWh are curtailed wind and solar. The difference of 62 GWh is storage and hydro, which produce less than in the market run. No load is shed.
+
+5. Change one setting at a time and run again. Our results:
+
+   | Change | Up (GWh) | Down (GWh) | Cost after redispatch (million EUR) |
+   |---|---|---|---|
+   | None | 339 | 277 | 31.4 |
+   | `PENALTY = 0` | 415 | 344 | 26.8 |
+   | `n.lines.s_max_pu = 1.0` in place of 0.7 | 123 | 58 | 12.2 |
+
+   - Without the penalty, more volume moves and the cost comes closer to the nodal benchmark: the run re-optimises the dispatch instead of only relieving lines.
+   - With full line ratings, the nodal benchmark falls to 9.6 million EUR and the redispatch volume by about two thirds. The line limit is the strongest lever here too.
+   - If storage must keep its market schedule, as units without a bid do, 19 GWh of load are shed in our test. Storage flexibility matters for redispatch.
+   - Try another `NTC`: the trade limit changes the market schedule, and with it the redispatch.
+
+The nodal benchmark is the cheapest dispatch that respects the grid. A redispatch cannot be cheaper. If yours is, a constraint is missing.
+
+```{literalinclude} ../configs/redispatch/redispatch_british_isles.py
+:language: python
+```
+
+The script is short on purpose. Our study implementation adds bids for storage and links, parallel weekly blocks with fixed storage levels at their ends, unit commitment, and a cost for changes of the exchange.
+
+## Configuration: your own network
+
+For your own model, PyPSA-Eur provides the nodal network. This configuration resolves Germany into its 38 NUTS2 regions and keeps every other country as one node. A second scenario clusters the same system to bidding zones for comparison.
 
 ```{literalinclude} ../configs/redispatch.yaml
 :language: yaml
@@ -30,124 +73,18 @@ PyPSA-Eur provides the network of stage 2. Germany is resolved into its 38 NUTS2
 :language: yaml
 ```
 
-Administrative clustering works per country. For one node per *bidding zone* abroad (Denmark, Sweden, Norway and Italy have several) together with many nodes in Germany, write your own bus map and use `clustering: mode: custom_busmap`. The [custom data page](custom-data.md) shows the file format.
+Copy both files into `config/` of a PyPSA-Eur v2026.11.1 checkout (the scenarios as `config/scenarios.redispatch.yaml`) and build the networks:
 
-## Try it
-
-1. Check out PyPSA-Eur v2026.11.1. Copy `configs/redispatch.yaml` to `config/redispatch.yaml` and `configs/redispatch/scenarios.yaml` to `config/scenarios.redispatch.yaml`.
-2. Build and solve both networks for two weeks. Do a dry run first:
-
-   ```sh
-   snakemake -call solve_networks --configfile config/redispatch.yaml -n
-   snakemake -call solve_networks --configfile config/redispatch.yaml
-   ```
-
-3. The solved nodal network `results/nodal/networks/solved_2025.nc` is the **nodal benchmark**: the cheapest dispatch that respects the grid. No redispatch can be cheaper.
-4. Derive the market network from the nodal one and solve it (first sketch below).
-5. Run the redispatch (second sketch) and compare volumes and costs.
-6. Change one lever at a time: `penalty=0`, `lines.s_max_pu` at 1.0 in place of 0.7, a higher cost of load shedding.
-
-### Sketch: market network from the nodal network
-
-Derive the market network from the nodal network. Both then hold the same units under the same names, which the redispatch needs. The scenario `zonal` of the config is useful to compare prices, but PyPSA-Eur aggregates its plants differently, so its units do not match.
-
-```python
-import pandas as pd
-import pypsa
-
-n = pypsa.Network("results/nodal/networks/solved_2025.nc")
-
-# bus -> zone; here one zone per country
-zones = n.buses.country
-
-m = n.copy()
-m.remove("Line", m.lines.index)
-m.remove("Transformer", m.transformers.index)
-m.remove("Link", m.links.index)  # sketch: assumes all links are DC lines
-m.add("Bus", zones.unique(), carrier="AC")
-for c in ["Generator", "Load", "StorageUnit", "Store"]:
-    static = m.components[c].static
-    static["bus"] = static.bus.map(zones)
-m.remove("Bus", n.buses.index)
-
-# trade limits between zones: one link per border, both directions
-# ntc: table with the columns bus0, bus1, p_nom (your data, see the clustering page)
-m.add("Link", ntc.index, bus0=ntc.bus0, bus1=ntc.bus1, p_nom=ntc.p_nom, p_min_pu=-1)
-m.optimize(solver_name="highs")
+```sh
+snakemake -call solve_networks --configfile config/redispatch.yaml -n
+snakemake -call solve_networks --configfile config/redispatch.yaml
 ```
 
-The trade limits decide much of the result. Summed line ratings are far above real transfer capacities; see [clustering and the NTC problem](clustering-ntc.md) and [flow-based market coupling](flow-based.md).
+Then pass `results/nodal/networks/solved_2025.nc` to the functions of the script, with your zones and trade limits.
 
-### Sketch: the redispatch stage
-
-A short version for generators and one block of snapshots. Our implementation adds storage units, stores and links, parallel blocks with fixed storage levels at their ends, and a cost for changes of the exchange.
-
-```python
-import xarray as xr
-
-
-def redispatch(n, m, bids, penalty=300.0, areas=None, **kwargs):
-    """
-    Redispatch the market schedule of ``m`` on the nodal network ``n``.
-
-    bids : table with the columns "up" and "down" in EUR/MWh, one row per
-        generator that takes part. All other generators keep their schedule.
-    penalty : volume penalty in EUR/MWh on top of all bids.
-    areas : area per bus, e.g. the country. Up and down then balance within
-        each area, so the exchange between areas stays as in the market run.
-    """
-    r = n.copy()
-    market = m.generators_t.p
-
-    def add_bids(r, sns):
-        model = r.model
-        units = bids.index.rename("name")
-        frozen = r.generators.index.difference(units).rename("name")
-        schedule = xr.DataArray(market.loc[sns], dims=["snapshot", "name"])
-        p = model["Generator-p"]
-
-        # units without a bid keep their market schedule
-        model.add_constraints(
-            p.sel(name=frozen) == schedule.sel(name=frozen), name="frozen"
-        )
-
-        # final = market + up - down
-        planned = schedule.sel(name=units)
-        up = model.add_variables(0, coords=planned.coords, name="up")
-        down = model.add_variables(0, coords=planned.coords, name="down")
-        model.add_constraints(p.sel(name=units) - up + down == planned, name="bids")
-
-        # bids and penalty steer the solution; they are not payments
-        weights = xr.DataArray(r.snapshot_weightings.objective.loc[sns])
-        up_cost = xr.DataArray(bids.up + penalty)
-        down_cost = xr.DataArray(bids.down + penalty)
-        model.objective += (weights * (up_cost * up + down_cost * down)).sum()
-
-        # redispatch balances within each area
-        if areas is not None:
-            area = r.generators.bus[units].map(areas)
-            for a, members in units.groupby(area).items():
-                moved = (up - down).sel(name=members).sum("name")
-                model.add_constraints(moved == 0, name=f"exchange-{a}")
-
-    r.optimize(extra_functionality=add_bids, **kwargs)
-    return r
-
-
-carrier = n.generators.carrier
-bids = pd.DataFrame({"up": 0.1, "down": 0.1}, index=n.generators.index)
-renewable = carrier.isin(["onwind", "offwind-ac", "solar", "ror"])
-bids.loc[renewable, "down"] = 34.6  # curtail renewables last
-
-r = redispatch(n, m, bids, areas=n.buses.country, solver_name="highs")
-
-moved = r.generators_t.p - m.generators_t.p
-up_volume = moved.clip(lower=0).sum().sum()     # MWh
-down_volume = -moved.clip(upper=0).sum().sum()  # MWh
-cost = r.statistics.opex().sum() - m.statistics.opex().sum()
-```
-
-Both sketches run on the SciGRID example network of PyPSA v1.4.0 with load shedding added. They have not been run against v2026.11.1 networks. Treat them as a starting point.
+- **Derive the market network from the nodal one**, as the script does. Both then hold the same units under the same names. The scenario `zonal` is useful to compare prices, but PyPSA-Eur aggregates its plants differently, so its units do not match.
+- **One node per bidding zone abroad.** Administrative clustering works per country. Denmark, Sweden, Norway and Italy have several zones. Together with many nodes in Germany this needs your own bus map and `clustering: mode: custom_busmap`. The [custom data page](custom-data.md) shows the file format.
+- **Trade limits decide much of the result.** Summed line ratings are far above real transfer capacities; see [clustering and the NTC problem](clustering-ntc.md) and [flow-based market coupling](flow-based.md).
 
 ### Bids used in our study
 

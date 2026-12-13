@@ -3,18 +3,18 @@ _build
 .ipynb_checkpoints
 
 # data and intermediate outputs
-50hertz/tmp/
+workshop/tmp/
 *.geojson
 *.nc
 *.tiff
 *.tif
 *.html
 *.png
-!50hertz/logo*.png
-!50hertz/figures/*.png
+!workshop/logo*.png
+!workshop/figures/*.png
 !slides/**/*.png
-!50hertz/weather-years-system-cost.png
-!50hertz/time-series-aggregation.png
+!workshop/weather-years-system-cost.png
+!workshop/time-series-aggregation.png
 *cleared.ipynb
 
 # local asset-generation utilities
@@ -25,8 +25,11 @@ _build
 __pycache__
 .ruff_cache
 
-# LaTeX build files of the slide decks (built PDFs live in public/50hertz)
+# LaTeX build files of the slide decks (built PDFs live in public/workshop)
 slides/*/slides.*
 !slides/*/slides.tex
 slides/*/figures/*.aux
 slides/*/figures/*.log
+
+# example network of the redispatch block
+!configs/redispatch/british_isles_grid.nc

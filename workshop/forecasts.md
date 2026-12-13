@@ -3,7 +3,7 @@
 :::{div}
 :class: block-meta
 **Question:** How can weather forecasts enter the model, so that the effect of forecast errors on redispatch can be studied?<br>
-**Status:** atlite v0.8.0 has no forecast data. The module `open_meteo` is an open pull request ([atlite #561](https://github.com/PyPSA/atlite/pull/561)). It replaces the closed pull request [#436](https://github.com/PyPSA/atlite/pull/436). PyPSA-Eur v2026.11.1 has no forecast setting.
+**Status:** atlite v0.8.0 has no forecast data. The module `open_meteo` is an open pull request ([atlite #561](https://github.com/PyPSA/atlite/pull/561)). It is the streamlined version of the earlier pull request [#436](https://github.com/PyPSA/atlite/pull/436). PyPSA-Eur v2026.11.1 has no forecast setting.
 :::
 
 :::{iframe} ../forecasts.pdf
@@ -65,7 +65,7 @@ hindcast.prepare()
 
 ## Your questions
 
-**Why was pull request #436 never merged?** It added six dataset modules that were near-copies of each other, changed the `Cutout` class and included its own ERA5 downloads. It came without tests. This was too much code to review and maintain. Pull request #561 is a lean rewrite with one module, no changes to `Cutout`, no new dependencies, tests and an example. The author of #436 is credited as co-author.
+**What happened to pull request #436?** Pull request #561 is its streamlined version: one module for all Open-Meteo data, no changes to the `Cutout` class, no new dependencies, with tests and an example. The author of #436 is credited as co-author.
 
 **Is forecast support still planned?** Yes. Pull request #561 is open and is likely to be merged soon.
 

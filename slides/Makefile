@@ -1,9 +1,9 @@
-# Builds every mini deck slides/<block>/slides.tex into public/50hertz/<block>.pdf.
+# Builds every mini deck slides/<block>/slides.tex into public/workshop/<block>.pdf.
 # Usage: make -C slides            (all decks)
 #        make -C slides redispatch (one deck)
 # Requires latexmk and lualatex with the Inter and fontawesome5 packages.
 DECKS := $(patsubst %/slides.tex,%,$(wildcard */slides.tex))
-OUT := ../public/50hertz
+OUT := ../public/workshop
 
 all: $(DECKS)
 

@@ -38,7 +38,7 @@
       \draw[pypsared, line width=0.9pt, -{Stealth[length=1.4mm, width=1.2mm]}] plot[smooth] coordinates {(0.6,0.5+\dy) (1.3,0.75+\dy) (2.1,0.95+0.5*\dy) (2.85,0.95)};
     }
   \end{scope}
-  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.2) {HiPO: an interior point method that uses many cores. Needs a HiGHS build that includes it.};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.2) {HiPO: an interior point method that uses many cores. Needs the extra package \texttt{highspy-extras}.};
 \end{scope}
 % ---------------------------------------------------------------- how to select
 \node[codeline] at (0.3,0.65) {solving:\\ \ \ solver: \{name: highs, options: highs-default\}};
