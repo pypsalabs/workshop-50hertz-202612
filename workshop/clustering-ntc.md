@@ -1,6 +1,6 @@
 # Clustering and the NTC problem
 
-This page shows how to set the spatial resolution of PyPSA-Eur, for example several nodes in Germany and one node per bidding zone elsewhere, and how to limit trade between zones. The effect of spatial resolution and of the clustering method on model results is studied by {cite:t}`frysztacki2021` and {cite:t}`frysztacki2022`.
+This page shows how to set the spatial resolution of PyPSA-Eur, for example several nodes in Germany and one node per bidding zone elsewhere, and compares the capacities between zones with published transfer capacities. Limits on trade between zones are the topic of the [flow-based market coupling](flow-based.md) page. The effect of spatial resolution and of the clustering method on model results is studied by {cite:t}`frysztacki2021` and {cite:t}`frysztacki2022`.
 
 :::{iframe} ../clustering-ntc.pdf
 :width: 100%
@@ -101,10 +101,6 @@ The steps stop at the clustered network. They need no weather data and no solver
    ```
 
 4. Build the `tyndp-ntc` variant and compare with its NTCs (`n.links.p_nom`).
-
-## Limiting trade between zones
-
-Of the three ways on the slides, only published NTCs are a PyPSA-Eur setting (`electricity: base_network: tyndp`). Flow-based domains and own zonal PTDFs need PyPSA directly; see [flow-based market coupling](flow-based.md).
 
 ## Resources
 

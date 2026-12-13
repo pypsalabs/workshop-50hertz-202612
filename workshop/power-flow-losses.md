@@ -11,20 +11,48 @@ This page shows how to set the loss approximation for AC lines in PyPSA-Eur v202
 
 Losses on AC lines are one setting under `solving: options`. It accepts `false`, `true` or a dictionary that is passed to PyPSA.
 
-| `transmission_losses` | Meaning | Use |
-|---|---|---|
-| `false` | No losses | Fast first runs |
-| `{mode: secants, atol: 15, rtol: 0.5}` | PyPSA-Eur default: coarse secants | Planning studies |
-| `{mode: secants, atol: 1, rtol: 0.1}` | PyPSA default (`true`): fine secants | Loss studies |
-| `3` | Three tangents, the behaviour before v2026.11.0 | Comparison with old results |
+::::{tab-set}
+:::{tab-item} Coarse secants (default)
+```yaml
+solving:
+  options:
+    transmission_losses:
+      mode: secants
+      atol: 15
+      rtol: 0.5
+```
+:::
+:::{tab-item} Fine secants
+```yaml
+solving:
+  options:
+    transmission_losses:
+      mode: secants
+      atol: 1      # the PyPSA default, same as "transmission_losses: true"
+      rtol: 0.1
+```
+:::
+:::{tab-item} No losses
+```yaml
+solving:
+  options:
+    transmission_losses: false
+```
+:::
+:::{tab-item} Tangents
+```yaml
+solving:
+  options:
+    transmission_losses: 3   # three tangents, the behaviour before v2026.11.0
+```
+:::
+::::
 
 A dispatch model of Germany for a loss study:
 
 ```{literalinclude} ../configs/power-flow-losses.yaml
 :language: yaml
 ```
-
-In your own PyPSA model, the same dictionary is an argument: `n.optimize(transmission_losses={"mode": "secants", "atol": 1, "rtol": 0.1})`.
 
 ## Try it
 

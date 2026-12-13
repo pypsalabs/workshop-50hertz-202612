@@ -7,7 +7,8 @@ The folder is that of a PyPSA-Eur v2026.11.1 run for Germany with
 ``clustering: cluster_network: n_clusters: 30`` (k-means), built up to
 ``networks/clustered.nc`` and ``hac_features.nc``. The k-means busmap is the one of
 PyPSA-Eur. The other two use the same PyPSA function as PyPSA-Eur
-(``busmap_by_hac``) on the simplified network: on bus positions (Ward), and on the
+(``busmap_by_hac``) on the simplified network, which only merges buses that are
+connected in the grid: on bus positions (Ward), and on the
 wind and solar features of ``hac_features.nc``.
 """
 
@@ -18,6 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pypsa
 import xarray as xr
+from matplotlib.collections import LineCollection
 from pypsa.clustering.spatial import busmap_by_hac
 
 INK, BLUE, RED = "#20242C", "#26547C", "#D10A49"
@@ -28,6 +30,13 @@ N_CLUSTERS = 30
 
 def main(folder: str, out: str) -> None:
     n = pypsa.Network(f"{folder}/networks/simplified.nc")
+    base = pypsa.Network(f"{folder}/networks/base.nc")
+    ends = gpd.GeoSeries.from_xy(base.buses.x, base.buses.y, crs=4326).to_crs(CRS)
+    ends.index = base.buses.index
+    grid = [
+        [(ends[a].x, ends[a].y), (ends[b].x, ends[b].y)]
+        for a, b in zip(base.lines.bus0, base.lines.bus1, strict=True)
+    ]
     regions = gpd.read_file(f"{folder}/onshore_regions_simplified.geojson")
     regions = regions.set_index("name").to_crs(CRS)
     regions["geometry"] = regions.buffer(0)
@@ -48,8 +57,8 @@ def main(folder: str, out: str) -> None:
     }
     notes = {
         "k-means (default)": "nodes where the load is",
-        "Ward on bus positions": "connected areas of similar size",
-        "HAC on weather features": "areas with similar wind and solar",
+        "Ward on bus positions": "neighbours in the grid, similar size",
+        "HAC on weather features": "neighbours with similar wind and solar",
     }
 
     plt.rcParams.update({"font.family": "Inter", "font.size": 8, "text.color": INK})
@@ -59,6 +68,9 @@ def main(folder: str, out: str) -> None:
         areas = regions.dissolve(busmap.reindex(regions.index))
         colors = [FILLS[i % len(FILLS)] for i in range(len(areas))]
         areas.plot(ax=ax, color=colors, edgecolor="white", linewidth=0.6)
+        ax.add_collection(
+            LineCollection(grid, colors="#8d97a3", linewidths=0.25, alpha=0.7)
+        )
         nodes = xy.groupby(busmap).mean()
         ax.scatter(nodes.x, nodes.y, s=9, color=RED, zorder=3, linewidth=0)
         ax.set_title(name, loc="left", fontsize=10, fontweight="bold", color=BLUE)
