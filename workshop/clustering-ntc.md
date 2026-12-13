@@ -68,7 +68,8 @@ clustering:
 ```yaml
 clustering:
   copperplate_regions:
-  - [DE00, LUG1]
+  - - DE00
+    - LUG1
 ```
 :::
 ::::

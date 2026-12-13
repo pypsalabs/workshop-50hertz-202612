@@ -3,7 +3,8 @@
 run:
   name: osm-grid
 
-countries: [DE]
+countries:
+- DE
 
 sector:
   enabled: false

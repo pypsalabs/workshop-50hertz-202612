@@ -44,8 +44,17 @@ clustering:
   build_bidding_zones:
     remove_islands: true
     aggregate_to_tyndp: true
-  exclude_carriers: [nuclear, lignite, coal, CCGT]  # these stay single units
-  consider_efficiency_classes: [0.1, 0.3, 0.5, 0.7, 0.9]
+  exclude_carriers:  # these stay single units
+  - nuclear
+  - lignite
+  - coal
+  - CCGT
+  consider_efficiency_classes:
+  - 0.1
+  - 0.3
+  - 0.5
+  - 0.7
+  - 0.9
 
 conventional:
   unit_commitment: true

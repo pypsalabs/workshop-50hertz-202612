@@ -1,7 +1,9 @@
 # Nodal and zonal network of Germany and its neighbours (PyPSA-Eur v2026.11.1).
 
 run:
-  name: [nodal, zonal]
+  name:
+  - nodal
+  - zonal
   scenarios:
     enable: true
     file: config/scenarios.redispatch.yaml
@@ -15,7 +17,19 @@ snapshots:
 atlite:
   default_cutout: europe-2024-sarah3-era5
 
-countries: [AT, BE, CH, CZ, DE, DK, FR, LU, NL, 'NO', PL, SE]
+countries:
+- AT
+- BE
+- CH
+- CZ
+- DE
+- DK
+- FR
+- LU
+- NL
+- 'NO'
+- PL
+- SE
 
 sector:
   enabled: false
@@ -38,7 +52,15 @@ clustering:
   build_bidding_zones:
     remove_islands: true
   # keep plants as single units, so both networks hold the same units
-  exclude_carriers: [nuclear, lignite, coal, CCGT, OCGT, oil, biomass, waste]
+  exclude_carriers:
+  - nuclear
+  - lignite
+  - coal
+  - CCGT
+  - OCGT
+  - oil
+  - biomass
+  - waste
 
 costs:
   emission_prices:

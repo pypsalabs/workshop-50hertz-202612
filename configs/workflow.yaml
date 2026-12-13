@@ -7,7 +7,8 @@ run:
     enable: true
     file: config/scenarios.workshop.yaml
 
-countries: [DE]
+countries:
+- DE
 
 snapshots:
   start: "2013-03-01 00:00"
@@ -25,7 +26,13 @@ sector:
 
 electricity:
   # no hydro: its inflow needs weather data of a full year
-  renewable_carriers: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
+  renewable_carriers:
+  - solar
+  - solar-hsat
+  - onwind
+  - offwind-ac
+  - offwind-dc
+  - offwind-float
 
 renewable:
   onwind:

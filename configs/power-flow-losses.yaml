@@ -4,7 +4,8 @@ run:
   name: losses-de
 
 planning_horizons: 2025
-countries: [DE]
+countries:
+- DE
 
 snapshots:
   start: "2013-03-01 00:00"
@@ -21,7 +22,13 @@ co2_budget:
 
 electricity:
   # no hydro: its inflow needs weather data of a full year
-  renewable_carriers: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
+  renewable_carriers:
+  - solar
+  - solar-hsat
+  - onwind
+  - offwind-ac
+  - offwind-dc
+  - offwind-float
   transmission_limit: v1.0   # no grid expansion
   extendable_carriers:
     Generator: []

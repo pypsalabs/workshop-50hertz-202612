@@ -20,12 +20,16 @@ A config written for an older version may contain keys that are no longer read. 
 ```yaml
 # before
 scenario:
-  clusters: [472]
-  opts: [Co2L-3h]
-  planning_horizons: [2030]
+  clusters:
+  - 472
+  opts:
+  - Co2L-3h
+  planning_horizons:
+  - 2030
 
 # now
-planning_horizons: [2030]
+planning_horizons:
+- 2030
 clustering:
   cluster_network:
     n_clusters: 472
