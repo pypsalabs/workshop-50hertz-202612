@@ -38,34 +38,29 @@ r.generators.loc[r.generators.carrier == "load", "marginal_cost"] = SHEDDING_COS
 final_levels = m.storage_units_t.state_of_charge.iloc[[-1]]
 r.storage_units_t.state_of_charge_set = final_levels.reindex(r.snapshots)
 
+model = r.optimize.create_model()
+market = xr.DataArray(m.generators_t.p, dims=["snapshot", "name"])
+storage = xr.DataArray(m.storage_units_t.p, dims=["snapshot", "name"])
 
-def add_bids(r, sns):
-    model = r.model
-    dims = ["snapshot", "name"]
-    market = xr.DataArray(m.generators_t.p.loc[sns], dims=dims)
-    storage = xr.DataArray(m.storage_units_t.p.loc[sns], dims=dims)
+# final = market + up - down
+up = model.add_variables(0, coords=market.coords, name="up")
+down = model.add_variables(0, coords=market.coords, name="down")
+model.add_constraints(model["Generator-p"] - up + down == market, name="bids")
 
-    # final = market + up - down
-    up = model.add_variables(0, coords=market.coords, name="up")
-    down = model.add_variables(0, coords=market.coords, name="down")
-    model.add_constraints(model["Generator-p"] - up + down == market, name="bids")
+# every MWh moved costs its bid plus the penalty
+down_bid = r.generators.carrier.isin(RENEWABLE) * (CURTAIL_BID - BID) + BID
+model.objective += (
+    (BID + PENALTY) * up + (xr.DataArray(down_bid) + PENALTY) * down
+).sum()
 
-    # every MWh moved costs its bid plus the penalty
-    down_bid = r.generators.carrier.isin(RENEWABLE) * (CURTAIL_BID - BID) + BID
-    cost = (BID + PENALTY) * up + (xr.DataArray(down_bid) + PENALTY) * down
-    model.objective += cost.sum()
+# changes balance in each country and hour, so the exchange stays as sold
+shift = model["StorageUnit-p_dispatch"] - model["StorageUnit-p_store"] - storage
+gen_country = xr.DataArray(r.generators.bus.map(country).rename("country"))
+store_country = xr.DataArray(r.storage_units.bus.map(country).rename("country"))
+moved = (up - down).groupby(gen_country).sum() + shift.groupby(store_country).sum()
+model.add_constraints(moved == 0, name="exchange")
 
-    # changes balance in each country and hour, so the exchange stays as sold
-    shift = model["StorageUnit-p_dispatch"] - model["StorageUnit-p_store"] - storage
-    gens = r.generators.groupby(r.generators.bus.map(country)).groups
-    stores = r.storage_units.groupby(r.storage_units.bus.map(country)).groups
-    for c in gens:
-        moved = (up - down).sel(name=gens[c]).sum("name")
-        moved += shift.sel(name=stores[c]).sum("name")
-        model.add_constraints(moved == 0, name=f"exchange-{c}")
-
-
-r.optimize(extra_functionality=add_bids, solver_name="highs")
+r.optimize.solve_model(solver_name="highs")
 
 # %% Compare: operating cost in million EUR, volumes in GWh
 cost = pd.Series(

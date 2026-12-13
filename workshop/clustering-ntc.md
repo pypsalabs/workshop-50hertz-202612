@@ -98,9 +98,8 @@ The steps stop at the clustered network. They need no weather data and no solver
    ```python
    de = n.buses.index[n.buses.country == "DE"]
    border = n.lines[n.lines.bus0.isin(de) != n.lines.bus1.isin(de)]
-   (border.s_nom * border.s_max_pu).groupby([border.bus0, border.bus1]).sum().div(
-       1e3
-   )  # GW
+   capacity = border.s_nom * border.s_max_pu / 1e3  # GW
+   capacity.groupby([border.bus0, border.bus1]).sum()
    ```
 
 4. Build the `tyndp-ntc` variant and compare with its NTCs (`n.links.p_nom`).

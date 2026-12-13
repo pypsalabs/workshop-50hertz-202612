@@ -1,6 +1,6 @@
 # Data layer and your own data
 
-This page shows where PyPSA-Eur keeps its input data, and how to bring in your own mirror, power plants, regions or grid data. The examples are for PyPSA-Eur v2026.11.1.
+This page shows where PyPSA-Eur keeps its input data, and how to bring in your own mirror, power plants, grid or cost data. The examples are for PyPSA-Eur v2026.11.1.
 
 :::{iframe} ../custom-data.pdf
 :width: 100%
@@ -75,4 +75,3 @@ These steps need the base config from the [workflow page](workflow.md).
 - PyPSA-Eur: [data versioning](https://pypsa-eur.readthedocs.io/en/latest/data_sources/), [`data`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#data_cf), [`electricity`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#electricity_cf) and [`clustering`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf) configuration
 - Pull requests: [data layer #1675](https://github.com/PyPSA/pypsa-eur/pull/1675), [version files #2189](https://github.com/PyPSA/pypsa-eur/pull/2189)
 - [powerplantmatching](https://github.com/PyPSA/powerplantmatching) and [open-MaStR](https://github.com/OpenEnergyPlatform/open-MaStR)
-- [Modelblocks](developments.md) will move data preparation into shared building blocks.

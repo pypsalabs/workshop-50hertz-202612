@@ -31,9 +31,8 @@ A dispatch-only model of Europe for January 2024 with trade limits from the TYND
 
    n = pypsa.Network("results/market-bz/networks/solved_2025.nc")
    n.buses_t.marginal_price.filter(like="DE").describe()
-   n.statistics.energy_balance(groupby=["bus", "carrier"], bus_carrier="AC").filter(
-       like="DE"
-   )
+   balance = n.statistics.energy_balance(groupby=["bus", "carrier"], bus_carrier="AC")
+   balance.filter(like="DE")
    ```
 
 3. Compare with day-ahead prices and generation by fuel of the [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/) for the same month.
