@@ -3,6 +3,12 @@
 **14 December 2026**<br>
 *In-house workshop for [50Hertz](https://www.50hertz.com/), delivered by [PyPSA Labs](https://pypsalabs.org/).*
 
+:::{figure} figures/pypsa-eur-base.png
+:alt: Map of Europe with the high-voltage grid coloured by voltage level and the power plants as circles sized by capacity and coloured by technology.
+
+High-voltage grid and power plant fleet of the unclustered PyPSA-Eur model, as of 1 January 2026. Source: [PyPSA-Eur](https://github.com/PyPSA/pypsa-eur), CC BY 4.0.
+:::
+
 Each topic has its own page with a short slide deck, an example configuration, and steps to try. The example configurations are in the
 [`configs/`](https://github.com/pypsalabs/workshop-50hertz-202612/tree/main/configs)
 folder of the workshop repository.

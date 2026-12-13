@@ -57,3 +57,9 @@ SPDX-License-Identifier = "CC-BY-4.0"
 path = "configs/redispatch/british_isles_grid.nc"
 SPDX-FileCopyrightText = "2026 Fabian Neumann"
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# Map from the PyPSA-Eur documentation, https://github.com/PyPSA/pypsa-eur
+path = "workshop/figures/pypsa-eur-base.png"
+SPDX-FileCopyrightText = "Contributors to PyPSA-Eur <https://github.com/pypsa/pypsa-eur>"
+SPDX-License-Identifier = "CC-BY-4.0"
