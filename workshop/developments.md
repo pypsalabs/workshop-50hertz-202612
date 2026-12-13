@@ -13,7 +13,7 @@ The survey helps to decide what is built next. It takes 10 to 15 minutes and is 
 
 ## Recent changes to configuration keys
 
-A config written for an older version may contain keys that are no longer read. PyPSA-Eur ignores them and uses the default. The [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) has the full list; these are the five most relevant changes.
+A config written for an older version may contain keys that are no longer read. PyPSA-Eur ignores most of them without an error and uses the default, for example the `scenario` block. A few raise an error, for example `snapshots: inclusive`. The [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) has the full list; these are the five most relevant changes.
 
 **1. Wildcards are gone (v2026.09.0).** The `scenario` block is no longer read. File names are fixed: `base`, `simplified`, `clustered`, `composed_{horizon}`, `solved_{horizon}`.
 
@@ -59,7 +59,7 @@ snapshots:
   end: "2013-12-31 23:00"
 ```
 
-**4. Line losses use secants by default (v2026.11.0).** Integers are deprecated.
+**4. Line losses use secants by default (v2026.11.0).** An integer still selects the old tangents, but is deprecated.
 
 ```yaml
 # before
@@ -74,9 +74,6 @@ solving:
       mode: secants
       atol: 15
       rtol: 0.5
-
-# old behaviour
-    transmission_losses: {mode: tangents, segments: 2}
 ```
 
 See the page on [power flow and network losses](power-flow-losses.md).

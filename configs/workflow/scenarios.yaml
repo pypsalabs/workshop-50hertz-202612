@@ -7,12 +7,12 @@ no-losses:
     options:
       transmission_losses: false
 
-tangent-losses:
+fine-losses:
   solving:
     options:
       transmission_losses:
-        mode: tangents
-        segments: 2
+        atol: 1
+        rtol: 0.1
 
 co2-price-100:
   costs:

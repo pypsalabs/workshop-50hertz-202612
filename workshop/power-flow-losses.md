@@ -16,7 +16,7 @@ Losses on AC lines are one setting under `solving: options`. It accepts `false`,
 | `false` | No losses | Fast first runs |
 | `{mode: secants, atol: 15, rtol: 0.5}` | PyPSA-Eur default: coarse secants | Planning studies |
 | `{mode: secants, atol: 1, rtol: 0.1}` | PyPSA default (`true`): fine secants | Loss studies |
-| `{mode: tangents, segments: 3}` | Behaviour before v2026.11.0 | Comparison with old results |
+| `3` | Three tangents, the behaviour before v2026.11.0 | Comparison with old results |
 
 A dispatch model of Germany for a loss study:
 

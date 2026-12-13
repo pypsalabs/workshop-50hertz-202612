@@ -1,4 +1,4 @@
-# Small test model for PyPSA-Eur v2026.11.1: Germany, two weeks, electricity only.
+# Small test model for PyPSA-Eur v2026.11.1: Germany, one week, electricity only.
 run:
   name: temporal-aggregation
 
@@ -7,19 +7,23 @@ countries: [DE]
 sector:
   enabled: false
 
+electricity:
+  # no hydro: its inflow needs weather data of a full year
+  renewable_carriers: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
+
 snapshots:
   start: "2013-03-01 00:00"
-  end: "2013-03-14 23:00"
+  end: "2013-03-07 23:00"
 
 atlite:
-  default_cutout: europe-2013-03-sarah3-era5  # March 2013 only, 140 MB
+  default_cutout: europe-2013-03-sarah3-era5  # first week of March 2013, 140 MB
 
 clustering:
   cluster_network:
     n_clusters: 10
   # temporal:               # set at most one
   #   averaging: 3h
-  #   segmentation: 112
+  #   segmentation: 56
   #   representative: 3
 
 renewable:                  # coarse land eligibility raster (m)

@@ -92,8 +92,13 @@ the settings that changed.
 
 **PyPSA examples in the browser.** The workshop JupyterHub has PyPSA
 pre-installed. We use it to run example notebooks from the
-[PyPSA documentation](https://docs.pypsa.org/latest/examples/).
+[PyPSA documentation](https://docs.pypsa.org/latest/examples/examples/).
 
 1. Open [workshop.pypsalabs.org](https://workshop.pypsalabs.org).
 2. Log in with any username and the **workshop password** shown by the presenter.
-3. Open a terminal and fetch the examples: `git clone --depth 1 https://github.com/PyPSA/PyPSA.git`. The notebooks are in `PyPSA/docs/examples/`.
+3. Open a terminal and fetch the examples. The notebooks are in `PyPSA/docs/examples/`. Their first cell turns deprecation warnings into errors, which stops most of them with recent pandas versions; the second command switches this off.
+
+   ```sh
+   git clone --depth 1 https://github.com/PyPSA/PyPSA.git
+   sed -i 's/warnings.filterwarnings(\\"error\\", category=DeprecationWarning)/pass/' PyPSA/docs/examples/*.ipynb
+   ```

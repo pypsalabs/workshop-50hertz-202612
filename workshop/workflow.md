@@ -51,7 +51,7 @@ The scenario file has one entry per scenario.
    ```python
    import pypsa
 
-   names = ["reference", "no-losses", "tangent-losses", "co2-price-100"]
+   names = ["reference", "no-losses", "fine-losses", "co2-price-100"]
    path = "results/workshop/{}/networks/solved_2050.nc"
    for name in names:
        n = pypsa.Network(path.format(name))

@@ -18,7 +18,7 @@ Set the scenarios after all components are added; they cannot be changed afterwa
    ```
 
 2. Open `PyPSA/docs/examples/stochastic-optimization.ipynb` and run it.
-3. Predict first, then check: what happens to the backup capacity when the probability of the rare scenario rises?
+3. The scenarios are three gas prices with the probabilities `PROB`. Predict first, then check: how do the capacities change when the high gas price becomes more likely?
 4. Add `n_stoch.set_risk_preference(alpha=0.9, omega=1)` before `n_stoch.optimize()`. Compare the capacities and the cost in each scenario.
 
 ## Resources

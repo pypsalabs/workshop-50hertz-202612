@@ -20,7 +20,7 @@
 
 % rows of settings: icon and label on the left of each card
 \foreach \i/\a/\b/\c/\d in {
-  0/{two weeks}/{hourly}/{few regions}/{coarse land raster},
+  0/{one week}/{hourly}/{few regions}/{coarse land raster},
   1/{full year}/{segmentation}/{target regions}/{default raster},
   2/{full year}/{hourly}/{target regions}/{default raster}}{
   \foreach \k/\ic/\t in {0/\faCalendar*/\a, 1/\faClock/\b, 2/\faProjectDiagram/\c, 3/\faBorderAll/\d}{
@@ -28,7 +28,7 @@
     \node[setting] at (\i*\pitch+0.9,4.85-\k*0.62) {\t};
   }
 }
-\node[codeline, anchor=north west] at (0.3,2.6) {snapshots: two weeks\\ n\_clusters: 40\\ excluder\_resolution: 1000};
+\node[codeline, anchor=north west] at (0.3,2.6) {snapshots: one week\\ n\_clusters: 40\\ excluder\_resolution: 1000};
 \node[codeline, anchor=north west] at (\pitch+0.3,2.6) {temporal:\\ \ \ segmentation: 2920};
 \node[codeline, anchor=north west] at (2*\pitch+0.3,2.6) {temporal:\\ \ \ segmentation: false};
 
