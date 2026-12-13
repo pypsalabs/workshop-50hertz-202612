@@ -1,15 +1,21 @@
-# Small test model for PyPSA-Eur v2026.11.1: Germany, one week, electricity only.
 run:
   name: temporal-aggregation
 
-countries: [DE]
+countries:
+- DE
 
 sector:
   enabled: false
 
 electricity:
   # no hydro: its inflow needs weather data of a full year
-  renewable_carriers: [solar, solar-hsat, onwind, offwind-ac, offwind-dc, offwind-float]
+  renewable_carriers:
+  - solar
+  - solar-hsat
+  - onwind
+  - offwind-ac
+  - offwind-dc
+  - offwind-float
 
 snapshots:
   start: "2013-03-01 00:00"
@@ -27,12 +33,18 @@ clustering:
   #   representative: 3
 
 renewable:                  # coarse land eligibility raster (m)
-  onwind: {excluder_resolution: 1000}
-  offwind-ac: {excluder_resolution: 1000}
-  offwind-dc: {excluder_resolution: 1000}
-  offwind-float: {excluder_resolution: 1000}
-  solar: {excluder_resolution: 1000}
-  solar-hsat: {excluder_resolution: 1000}
+  onwind:
+    excluder_resolution: 1000
+  offwind-ac:
+    excluder_resolution: 1000
+  offwind-dc:
+    excluder_resolution: 1000
+  offwind-float:
+    excluder_resolution: 1000
+  solar:
+    excluder_resolution: 1000
+  solar-hsat:
+    excluder_resolution: 1000
 
 solving:
   solver:

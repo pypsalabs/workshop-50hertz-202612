@@ -13,7 +13,7 @@ This page shows the PyPSA-Eur settings that reduce the number of time steps and 
 :language: yaml
 ```
 
-Set at most one of the three keys under [`clustering: temporal`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf). `segmentation` takes the number of blocks and uses [tsam](https://github.com/FZJ-IEK3-VSA/tsam); `representative: 3` keeps every third hour. [`excluder_resolution`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#renewable_cf) is the raster size of the land eligibility analysis in metres.
+Set at most one of the three keys under [`clustering: temporal`](https://pypsa-eur.readthedocs.io/en/latest/configuration/#clustering_cf). `segmentation` takes the number of blocks and uses [tsam](https://github.com/FZJ-IEK3-VSA/tsam); `representative: 3` keeps every third hour.
 
 ## Try it
 
