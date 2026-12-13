@@ -27,9 +27,9 @@ import pypsa
 
 n = pypsa.Network("results/<run>/networks/solved_<horizon>.nc")
 balance = n.statistics.energy_balance(bus_carrier="AC", groupby_time=False)
-by_carrier = balance.groupby("carrier").sum().T    # snapshots x carriers
+by_carrier = balance.groupby("carrier").sum().T  # snapshots x carriers
 
-mylib.area_chart(by_carrier)    # placeholder for your library
+mylib.area_chart(by_carrier)  # placeholder for your library
 ```
 
 ## Sankey diagrams (preview)
@@ -51,7 +51,9 @@ uv run --with "pypsa @ git+https://github.com/PyPSA/PyPSA@sankey" python sankey_
 **Flows between bus carriers.** `merge` joins the electricity buses into one hub. `collapse=True` hides the technologies between the hubs.
 
 ```python
-n.statistics.sankey(bus_carrier=energy, merge=merge, collapse=True, scale=1e-6, unit="TWh")
+n.statistics.sankey(
+    bus_carrier=energy, merge=merge, collapse=True, scale=1e-6, unit="TWh"
+)
 ```
 
 :::{iframe} ../sankey-energy-hubs.html
@@ -73,7 +75,9 @@ n.statistics.sankey(bus_carrier=electricity, merge=merge, scale=1e-6, unit="TWh"
 **Another quantity.** Carbon dioxide has its own unit and its own diagram. `split` shows the atmosphere as one node that supplies and one that receives.
 
 ```python
-n.statistics.sankey(bus_carrier=co2, split=["co2"], losses="carbon in fuels", scale=1e-6, unit="Mt")
+n.statistics.sankey(
+    bus_carrier=co2, split=["co2"], losses="carbon in fuels", scale=1e-6, unit="Mt"
+)
 ```
 
 :::{iframe} ../sankey-co2.html

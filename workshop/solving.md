@@ -47,9 +47,9 @@ Two measures beyond the settings above:
 - **Scaling.** The development version of PyPSA can hand the solver other units than megawatts and euros. This snippet runs with PyPSA master and linopy v0.10.1. PyPSA-Eur has no setting for it yet, because nobody has added one so far.
 
 ```python
-n.c.buses.static["scaling"] = 1e-4               # solver works in 10 GW
+n.c.buses.static["scaling"] = 1e-4  # solver works in 10 GW
 n.c.global_constraints.static["scaling"] = 1e-6
-n.optimize(objective_scaling=2e-3)               # solver works in 500 EUR
+n.optimize(objective_scaling=2e-3)  # solver works in 500 EUR
 ```
 
 ## Resources

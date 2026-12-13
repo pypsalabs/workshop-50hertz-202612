@@ -18,8 +18,13 @@ import pypsa
 n = pypsa.Network()
 n.set_snapshots(range(2))
 n.add("Bus", ["DE", "FR", "NL"])
-n.add("Generator", ["DE gas", "FR nuclear", "NL gas"], bus=["DE", "FR", "NL"],
-      p_nom=3000, marginal_cost=[70, 20, 60])
+n.add(
+    "Generator",
+    ["DE gas", "FR nuclear", "NL gas"],
+    bus=["DE", "FR", "NL"],
+    p_nom=3000,
+    marginal_cost=[70, 20, 60],
+)
 n.add("Load", ["DE load", "FR load", "NL load"], bus=["DE", "FR", "NL"], p_set=1000)
 
 # one row per critical line and outage (CNEC), one column per zone bus
@@ -32,9 +37,9 @@ ram = pd.Series([1000.0, 500.0], index=zonal_ptdf.index)
 n.c.global_constraints.add_flow_based(zonal_ptdf, ram)
 n.optimize()
 
-n.buses_t.net_position          # export of each zone
-n.buses_t.marginal_price        # price of each zone
-n.global_constraints_t.mu_ram   # value of 1 MW more margin on each CNEC
+n.buses_t.net_position  # export of each zone
+n.buses_t.marginal_price  # price of each zone
+n.global_constraints_t.mu_ram  # value of 1 MW more margin on each CNEC
 ```
 
 - A time-varying domain uses a `(snapshot, CNEC)` index for `zonal_ptdf` and a snapshot by CNEC table for `ram`. A `ram` of `NaN` drops the CNEC in that snapshot.
@@ -57,13 +62,6 @@ Published domains come from the [JAO publication tool](https://publicationtool.j
 2. Open `fbmc-simple-example.ipynb`. Parts 1 to 3 build the constraint by hand with `linopy` and also run with PyPSA v1.4.0, for example on the workshop hub. The appendix repeats the example with `add_flow_based`.
 3. Change one RAM value and solve again. Compare `n.buses_t.net_position` and `n.global_constraints_t.mu_ram`.
 4. Open `fbmc-building-domain.ipynb` to compute a domain from a nodal grid.
-
-## Pitfalls
-
-- **Two net position conventions.** In PyPSA, the net position of a zone includes the flow on its HVDC links. JAO files use virtual hubs: each link end has its own column. The [user guide](https://docs.pypsa.org/latest/user-guide/optimization/global-constraints/#flow-based-market-coupling) gives the conversion.
-- **No free lines inside the domain.** A line or an unlimited link between two flow-based zones lets power bypass the domain.
-- **JAO and ERAA files need filtering.** Keep only JAO rows with `Presolved` true and index by `Id`, because line names repeat. In ERAA files, an empty RAM means the CNEC is not part of that season.
-- **A domain fits one grid state.** For future years, use ERAA domains or build your own.
 
 ## Resources
 

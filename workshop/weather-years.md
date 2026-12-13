@@ -45,7 +45,9 @@ In a model across several years, annual costs and loads are multiplied by the nu
 
    runs = ["wy-2012", "wy-2013", "wy-2012-2013"]
    path = "results/weather-years/{}/networks/solved_2050.nc"
-   networks = pypsa.NetworkCollection([pypsa.Network(path.format(r)) for r in runs], index=runs)
+   networks = pypsa.NetworkCollection(
+       [pypsa.Network(path.format(r)) for r in runs], index=runs
+   )
    networks.statistics.optimal_capacity()
    ```
 
