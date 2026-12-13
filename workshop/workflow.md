@@ -58,6 +58,18 @@ Snakemake runs on the login node and submits every rule as a batch job. A profil
 :language: yaml
 ```
 
+Each rule states the resources of its job. Values that a rule does not state come from `default-resources` of the profile. This is the solve rule of PyPSA-Eur, shortened; it reads its memory and runtime from the `solving` section of the config.
+
+```python
+rule solve_network:
+    threads: solver_threads
+    resources:
+        mem_mb=config_provider("solving", "mem_mb"),
+        runtime=config_provider("solving", "runtime", default="6h"),
+    script:
+        scripts("solve_network.py")
+```
+
 Save the profile once in your home folder on the cluster. Then start Snakemake inside `screen`, so that it keeps running when the ssh connection closes.
 
 ```sh
@@ -76,9 +88,15 @@ To fetch results to your laptop, use `rsync` on the laptop. Add `-n` for a dry r
 rsync -uvarh cluster:pypsa-eur/results/workshop/ results/workshop/
 ```
 
-PyPSA-Eur also has a rule for this: with `remote: {ssh: cluster, path: pypsa-eur}` in the config, `pixi run snakemake -c1 sync` sends the files listed in `.sync-send` to the cluster and fetches `resources/`, `results/` and `logs/`.
+PyPSA-Eur also has a rule for this. It needs the address of the cluster in the config:
 
-Rules state their own `threads`, `mem_mb` and `runtime`. For the solve rule they come from `solving: mem_mb` and `solving: runtime`.
+```yaml
+remote:
+  ssh: cluster          # host name as in ~/.ssh/config
+  path: pypsa-eur       # folder of the checkout on the cluster
+```
+
+Then `pixi run snakemake -c1 sync` sends the files listed in `.sync-send` to the cluster and fetches `resources/`, `results/` and `logs/`.
 
 ## Building your own workflow on PyPSA-Eur
 
@@ -106,13 +124,6 @@ Practices that are good enough for most studies:
 - All results of a study come from one command.
 - Keep a test config that runs in minutes, and run it after every change.
 - Update from upstream often and in small steps. Read the [migration guide](https://pypsa-eur.readthedocs.io/en/latest/migration/) each time.
-
-## Pitfalls
-
-- **Do not share resources between scenarios.** `run: shared_resources` builds early stages once for all scenarios. A scenario that changes an early setting then uses the wrong inputs, without an error. Keep the default `false`.
-- **Unknown config keys raise no error.** A typo or an outdated key is ignored and the default applies.
-- **Changed code triggers reruns.** After a `git pull`, Snakemake may want to rebuild everything. Check with `-n` first.
-- **Do not solve on the login node**, and never start a second Snakemake in the same folder.
 
 ## Resources
 
