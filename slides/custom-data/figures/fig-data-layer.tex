@@ -1,0 +1,57 @@
+% Data layer: the registry data/versions.csv, the three sources and the config choice.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  cell/.style = {anchor=west, font=\fontsize{6.8}{8.3}\selectfont\ttfamily, text=ink},
+  yamlline/.style = {anchor=west, font=\fontsize{6.8}{9}\selectfont\ttfamily, text=brandblue},
+}
+
+% ---------------------------------------------------------------- registry
+\node[heading] at (0,6.45) {One registry};
+\fill[card] (0,1.9) rectangle (6.0,5.9);
+\node[tiny, anchor=west, text=brandblue] at (0.2,5.6) {\faIcon{table}\ \ data/versions.csv};
+\foreach \x/\h in {0.2/dataset, 1.5/version, 2.95/source, 4.2/tags}{ \node[cell, text=muted] at (\x,5.1) {\h}; }
+\draw[ctx] (0.2,4.9) -- (5.8,4.9);
+\foreach \i/\d/\v/\s/\t/\c in {
+  0/osm/0.8/primary/{latest supported}/ink,
+  1/osm/0.8/archive/{latest supported}/pypsared,
+  2/osm/0.7/archive/supported/ink,
+  3/osm/unknown/build/{latest supported}/ink,
+  4/cutout/v1.0/archive/{latest supported}/ink}{
+  \node[cell, text=\c] at (0.2,4.6-\i*0.45) {\d};
+  \node[cell, text=\c] at (1.5,4.6-\i*0.45) {\v};
+  \node[cell, text=\c] at (2.95,4.6-\i*0.45) {\s};
+  \node[cell, text=\c] at (4.2,4.6-\i*0.45) {\t};
+}
+\node[cell, text=muted] at (0.2,2.3) {...};
+\node[body, text width=5.9cm, text=muted] at (0,1.65)
+  {One row per dataset, version and source, each with a download address. Rows are never deleted.};
+
+% ---------------------------------------------------------------- sources
+\node[heading] at (6.5,6.45) {Three sources};
+\foreach \i/\ic/\t/\d in {
+  0/\faGlobe/primary/{the original publisher},
+  1/\faDatabase/archive/{a copy on data.pypsa.org},
+  2/\faIcon{cogs}/build/{made by the workflow itself}}{
+  \node[bubble, minimum size=0.9cm] at (6.95,5.1-\i*1.35) {};
+  \node[icon] at (6.95,5.1-\i*1.35) {\ic};
+  \node[anchor=west, font=\fontsize{8}{10}\selectfont, text width=2.9cm] at (7.6,5.1-\i*1.35) {\textbf{\t}\\ \textcolor{muted}{\d}};
+}
+
+% ---------------------------------------------------------------- config
+\begin{scope}[shift={(11.0,0)}]
+  \node[heading] at (0,6.45) {You choose in the config};
+  \fill[paper, rounded corners=0.1cm] (0,3.75) rectangle (4.0,5.9);
+  \foreach \i/\l in {0/{data:}, 1/{\ \ osm:}, 2/{\ \ \ \ source: archive}, 3/{\ \ \ \ version: latest}}{
+    \node[yamlline] at (0.2,5.55-\i*0.45) {\l};
+  }
+  \node[yamlline, text=pypsared] at (0.2,5.55-2*0.45) {\ \ \ \ source: archive};
+  \draw[flowblue] (2.0,3.7) -- (2.0,3.1);
+  \node[chip, anchor=north] at (2.0,3.0) {\faFolderOpen\ \ data/osm/archive/0.8/};
+  \node[body, text width=4.0cm, text=muted] at (0,2.1)
+    {One folder per source and version. A switch does not overwrite files.};
+\end{scope}
+\end{canvas}
+\end{document}

@@ -1,0 +1,60 @@
+% Three ways to limit trade between zones in a clustered model.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{4.8}\def\bot{0}\def\top{6.5}
+\tikzset{
+  note/.style = {font=\fontsize{7.8}{9.8}\selectfont},
+  zb/.style = {circle, fill=brandblue, text=white, font=\fontsize{7}{7}\selectfont\bfseries, minimum size=0.55cm},
+  code/.style = {codeline, fill=white, font=\fontsize{6.6}{9.2}\selectfont\ttfamily},
+  pro/.style = {note, anchor=west},
+}
+\foreach \i/\t in {0/{1\quad Use published NTCs}, 1/{2\quad Use a flow-based domain}, 2/{3\quad Compute your own limits}}{
+  \fill[card] (\i*\cw+\i*0.3,\bot) rectangle ++(\cw,\top-\bot);
+  \node[heading] at (\i*\cw+\i*0.3+0.3,\top-0.28) {\t};}
+\newcommand{\good}[3]{\node[iconsmall, text=brandblue, font=\fontsize{7}{7}\selectfont] at (#1+0.12,#2) {\faCheck}; \node[pro] at (#1+0.4,#2) {#3};}
+\newcommand{\bad}[3]{\node[iconsmall, text=pypsared, font=\fontsize{7}{7}\selectfont] at (#1+0.12,#2) {\faTimes}; \node[pro] at (#1+0.4,#2) {#3};}
+
+% ---------------------------------------------------------------- 1 NTC
+\node[zb] (a) at (1.1,4.9) {DE};
+\node[zb] (b) at (3.7,4.9) {FR};
+\draw[flow, draw=brandblue, line width=1.2pt] ($(a.east)+(0,0.1)$) -- ($(b.west)+(0,0.1)$) node[midway, above=2pt, note, text=brandblue] {NTC};
+\draw[flow, draw=brandblue, line width=1.2pt] ($(b.west)+(0,-0.1)$) -- ($(a.east)+(0,-0.1)$);
+\node[note, anchor=north west, text width=4.2cm] at (0.3,4.0) {One limit per border and direction, from the TYNDP.};
+\node[code, anchor=north west] at (0.3,2.95) {electricity:\\ \ \ base\_network: tyndp};
+\good{0.3}{1.5}{one setting in PyPSA-Eur}
+\bad{0.3}{1.05}{borders are independent}
+\bad{0.3}{0.6}{one node per zone only}
+
+% ---------------------------------------------------------------- 2 flow-based
+\begin{scope}[shift={(\cw+0.3,0)}]
+  \begin{scope}[shift={(2.4,5.0)}, scale=0.55]
+    \fill[brandblue!22] (1.35,0) -- (1.125,0.45) -- (-0.225,1.125) -- (-1.35,0) -- (-1.125,-0.45) -- (0.225,-1.125) -- cycle;
+    \draw[brandblue, line width=1pt] (1.35,0) -- (1.125,0.45) -- (-0.225,1.125) -- (-1.35,0) -- (-1.125,-0.45) -- (0.225,-1.125) -- cycle;
+    \draw[hint] (-1.9,0) -- (1.9,0);
+    \draw[hint] (0,-1.4) -- (0,1.5);
+  \end{scope}
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,4.0) {Line margins limit all net positions together.};
+  \node[code, anchor=north west] at (0.3,2.95) {n.c.global\_constraints\\ \ \ .add\_flow\_based(ptdf, ram)};
+  \good{0.3}{1.5}{as in the real Core market}
+  \bad{0.3}{1.05}{a domain fits one grid state}
+  \bad{0.3}{0.6}{PyPSA only, unreleased}
+\end{scope}
+
+% ---------------------------------------------------------------- 3 own
+\begin{scope}[shift={(2*\cw+0.6,0)}]
+  \foreach \n/\x/\y in {p1/1.0/5.35, p2/1.9/4.65, p3/1.1/4.55, q1/3.2/5.35, q2/3.9/4.75, q3/3.1/4.55}{ \coordinate (\n) at (\x,\y); }
+  \fill[brandblue!18, rounded corners=0.3cm] (0.7,4.25) rectangle (2.2,5.65);
+  \fill[brandblue!18, rounded corners=0.3cm] (2.8,4.25) rectangle (4.2,5.65);
+  \draw[ink!45, line width=0.6pt] (p1) -- (p2) -- (p3) -- cycle (q1) -- (q2) -- (q3) -- cycle (p2) -- (q3) (p1) -- (q1);
+  \foreach \n in {p1, p2, p3, q1, q2, q3}{ \fill[ink] (\n) circle (0.06); }
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,4.0) {Keep the nodal grid for the limits, cluster only the market.};
+  \node[code, anchor=north west] at (0.3,2.95) {calculate\_zonal\_PTDF()};
+  \node[tagred, anchor=east] at (4.55,2.72) {open PR};
+  \good{0.3}{1.5}{works for any future grid}
+  \bad{0.3}{1.05}{shift keys, margins: your choice}
+  \bad{0.3}{0.6}{most work, least tested}
+\end{scope}
+\end{canvas}
+\end{document}

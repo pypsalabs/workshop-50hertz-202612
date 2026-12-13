@@ -1,0 +1,18 @@
+# Scenarios for configs/redispatch.yaml: the same system at two resolutions.
+
+# Stage 2 network: the 38 NUTS2 regions in Germany, one node per country abroad.
+nodal:
+  clustering:
+    mode: administrative
+    administrative:
+      level: 0
+      countries:
+        DE: 2
+
+# Stage 1 network: one node per bidding zone. Lines inside a zone vanish,
+# so the market run does not see them.
+zonal:
+  clustering:
+    mode: administrative
+    administrative:
+      level: bz

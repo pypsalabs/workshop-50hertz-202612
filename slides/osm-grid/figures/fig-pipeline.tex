@@ -1,0 +1,35 @@
+% How the OSM-based grid is built, and how a model run gets it.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  yaml/.style = {anchor=north west, align=left, font=\fontsize{7.2}{9.6}\selectfont\ttfamily, text=brandblue},
+}
+% ---------------------------------------------------------------- four steps
+\foreach \i/\ic/\t/\d in {
+  0/\faCloudDownload*/{Retrieve}/{power lines, cables, substations from OpenStreetMap},
+  1/\faBroom/{Clean}/{voltages, circuits, frequency; drop what is incomplete},
+  2/\faProjectDiagram/{Connect}/{split lines at substations, merge close buses, add transformers},
+  3/\faBolt/{Parametrise}/{standard line types give resistance, reactance, rating}}{
+  \fill[card] (\i*3.8,3.35) rectangle ++(3.5,3.15);
+  \node[bubble, draw=brandblue, minimum size=0.8cm] at (\i*3.8+0.7,5.8) {};
+  \node[icon, text=pypsared, font=\fontsize{10.5}{10.5}\selectfont] at (\i*3.8+0.7,5.8) {\ic};
+  \node[heading, anchor=west] at (\i*3.8+1.25,5.8) {\t};
+  \node[note, anchor=north west, text width=3.0cm] at (\i*3.8+0.3,5.15) {\d};
+}
+\foreach \i in {0,1,2}{ \node[iconsmall] at (\i*3.8+3.65,4.9) {\faChevronRight}; }
+
+% ---------------------------------------------------------------- two ways to get it
+\node[subheading] at (0,2.85) {Prebuilt (default)};
+\node[note, anchor=north west, text width=3.6cm] at (0,2.4) {Tables for buses, lines, links, converters and transformers. Versioned, so results can be repeated.};
+\fill[paper, rounded corners=0.08cm] (4.0,0.2) rectangle (7.3,2.9);
+\node[yaml] at (4.2,2.7) {data:\\ \ \ osm:\\ \ \ \ \ source: archive\\ \ \ \ \ version: "0.8"};
+
+\node[subheading] at (7.9,2.85) {Built now};
+\node[note, anchor=north west, text width=3.3cm] at (7.9,2.4) {Runs all four steps on today's map. Slow, and the result changes with every map edit.};
+\fill[paper, rounded corners=0.08cm] (11.5,0.2) rectangle (15,2.9);
+\node[yaml] at (11.7,2.7) {data:\\ \ \ osm:\\ \ \ \ \ source: build\\ \ \ \ \ version: unknown};
+\end{canvas}
+\end{document}

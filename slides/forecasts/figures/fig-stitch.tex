@@ -1,0 +1,43 @@
+% How Open-Meteo builds its archive of past forecasts, compared with a day-ahead forecast.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}, lab/.style = {font=\fontsize{6.8}{8.3}\selectfont, text=muted, anchor=east}}
+\fill[card] (0,0) rectangle (9.6,6.5);
+\node[heading] at (0.3,6.22) {Model runs over two days};
+\def\xa{2.1}\def\u{0.145}   % x of hour 0, cm per hour
+% model runs: start hour
+\begin{scope}
+  \clip (\xa-0.05,2.6) rectangle (9.3,5.7);
+  \foreach \k/\s in {0/0, 1/6, 2/12, 3/18, 4/24, 5/30, 6/36, 7/42}{
+    \fill[brandblue!18] (\xa+\s*\u,5.3-\k*0.36) rectangle ++(60*\u,0.24);
+    \fill[pypsared] (\xa+\s*\u,5.3-\k*0.36) rectangle ++(6*\u-0.03,0.24);
+  }
+  % day-ahead part of the third run: lead hours 12 to 36
+  \fill[brandblue] (\xa+24*\u,5.3-2*0.36) rectangle ++(24*\u,0.24);
+\end{scope}
+\node[lab] at (\xa-0.2,5.42) {first run};
+\node[lab] at (\xa-0.2,5.42-7*0.36) {latest run};
+\draw[hint] (1.2,5.15) -- (1.2,3.2);
+% stitched rows
+\draw[ctx] (0.3,2.45) -- (9.3,2.45);
+\foreach \s in {0, 6, 12, 18, 24, 30, 36, 42}{ \fill[pypsared] (\xa+\s*\u,1.85) rectangle ++(6*\u-0.03,0.24); }
+\node[lab, text=pypsared] at (\xa-0.2,1.97) {\textbf{archive}};
+\fill[brandblue] (\xa+24*\u,1.25) rectangle ++(24*\u,0.24);
+\node[lab, text=brandblue] at (\xa-0.2,1.37) {\textbf{day-ahead}};
+% time axis
+\draw[ink, line width=0.5pt] (\xa,0.95) -- (\xa+48*\u,0.95);
+\foreach \h/\t in {0/{day 1}, 24/{day 2}, 48/{}}{ \draw[ink, line width=0.5pt] (\xa+\h*\u,0.95) -- ++(0,-0.1); }
+\node[tiny, anchor=north] at (\xa+12*\u,0.85) {day 1};
+\node[tiny, anchor=north] at (\xa+36*\u,0.85) {day 2};
+
+% ---------------------------------------------------------------- reading
+\node[subheading, text=pypsared] at (10.0,6.1) {Open-Meteo archive};
+\node[note, anchor=north west, text width=4.8cm] at (10.0,5.65) {\texttt{historical-forecast} joins the \textbf{first hours of each run}. The lead time is a few hours.};
+\node[subheading, text=brandblue] at (10.0,3.9) {Day-ahead forecast};
+\node[note, anchor=north west, text width=4.8cm] at (10.0,3.45) {What the market sees: \textbf{one run}, read 12 to 36 hours ahead.};
+\node[note, anchor=north west, text width=4.8cm] at (10.0,1.9) {The archive is therefore likely to show less error than a day-ahead forecast.};
+\draw[pypsared, line width=1.2pt] (9.85,1.9) -- (9.85,0.95);
+\end{canvas}
+\end{document}

@@ -1,0 +1,59 @@
+% Three checks before trusting loss numbers from the model.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{4.8}\def\bot{0}\def\top{6.5}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  yaml/.style = {codeline, fill=white, anchor=south west},
+}
+\foreach \i/\t in {0/{Losses counted twice}, 1/{Losses as a sink}, 2/{Lines that grow}}{
+  \fill[card] (\i*\cw+\i*0.3,\bot) rectangle ++(\cw,\top-\bot);
+  \node[heading] at (\i*\cw+\i*0.3+0.3,\top-0.28) {\t};
+}
+% ---------------------------------------------------------------- 1: double counting
+\begin{scope}[shift={(0.95,3.8)}]
+  \fill[brandblue] (0,0) rectangle (1.1,0.9);
+  \fill[ink!30] (0,0.9) rectangle (1.1,1.3);
+  \fill[pypsared] (0,1.3) rectangle (1.1,1.7);
+  \draw[ink, line width=0.6pt] (-0.15,0) -- (-0.25,0) -- (-0.25,1.3) -- (-0.15,1.3);
+  \node[tiny, rotate=90, anchor=south] at (-0.3,0.65) {measured load};
+  \node[note, anchor=west] at (1.3,0.45) {consumption};
+  \node[note, anchor=west, text=muted] at (1.3,1.1) {grid losses};
+  \node[note, anchor=west, text=pypsared] at (1.3,1.5) {\textbf{model losses}};
+\end{scope}
+\node[note, anchor=north west, text width=4.2cm] at (0.3,3.4) {ENTSO-E load already contains grid losses. The model adds its own on top.};
+\node[yaml] at (0.3,0.35) {load:\\ \quad scaling\_factor: 0.98};
+\node[tiny, anchor=south west] at (0.3,1.3) {example value: lower the load};
+
+% ---------------------------------------------------------------- 2: fictitious losses
+\begin{scope}[shift={(\cw+0.3,0)}]
+  \begin{scope}[shift={(2.4,3.85)}, x=0.9cm]
+    \fill[pypsared!18] plot[domain=-1.7:1.7, samples=40] (\x,{0.55*\x*\x}) -- (1.7,1.75) -- (-1.7,1.75) -- cycle;
+    \draw[ink, line width=0.5pt] (-1.9,0) -- (1.9,0);
+    \draw[draw=pypsared, line width=1.3pt, line join=round] (-1.7,1.5895) -- (-0.85,0.3974) -- (0,0) -- (0.85,0.3974) -- (1.7,1.5895);
+    \fill[brandblue] (0.6,0.2805) circle (0.075);
+    \fill[pypsared] (0.6,1.3) circle (0.075);
+    \draw[hint, draw=pypsared] (0.6,0.4) -- (0.6,1.18);
+    \node[tiny, text=pypsared] at (-0.45,1.35) {allowed};
+  \end{scope}
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.4) {The secants bound losses from below only. At zero or negative prices, the model may raise them to dump energy.};
+  \node[note, anchor=south west, text width=4.2cm] at (0.3,0.35) {\textbf{Check} hours with curtailment before you add up losses.};
+\end{scope}
+
+% ---------------------------------------------------------------- 3: iterating impedances
+\begin{scope}[shift={(2*\cw+0.6,0)}]
+  \begin{scope}[shift={(0.6,4.4)}]
+    \draw[brandblue, line width=1.4pt] (0,0.9) -- (3.6,0.9);
+    \foreach \y in {-0.12,0,0.12}{ \draw[brandblue, line width=1.4pt] (0,\y) -- (3.6,\y); }
+    \foreach \x in {0,3.6}{ \draw[ink, line width=2pt, line cap=round] (\x,0.7) -- (\x,1.1); \draw[ink, line width=2pt, line cap=round] (\x,-0.3) -- (\x,0.3); }
+    \node[tiny, anchor=south] at (1.8,0.95) {one circuit: resistance $r$};
+    \node[tiny, anchor=north] at (1.8,-0.22) {three circuits: $r/3$};
+  \end{scope}
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.55) {An expanded line has a lower resistance. With fixed impedances, losses come out too high.};
+  \node[yaml] at (0.3,0.35) {skip\_iterations: false\\min\_iterations: 2\\max\_iterations: 3};
+  \node[tiny, anchor=south west] at (0.3,1.55) {only if lines can be expanded};
+\end{scope}
+\end{canvas}
+\end{document}

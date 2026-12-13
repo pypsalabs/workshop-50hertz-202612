@@ -1,0 +1,46 @@
+% What each way of reducing time steps keeps and loses.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  cell/.style = {font=\fontsize{7.5}{9.2}\selectfont, anchor=north west, text width=2.55cm},
+  good/.style = {cell, text=brandblue},
+  bad/.style = {cell, text=pypsared},
+  rowhead/.style = {font=\fontsize{7.5}{9.2}\selectfont\bfseries, anchor=north west, text width=2.6cm},
+}
+\def\x0{3.3}\def\cw{2.78}\def\pitch{2.93}
+\foreach \i/\t in {0/Averaging, 1/Segmentation, 2/Every n-th hour, 3/Short window}{
+  \fill[card] (\x0+\i*\pitch,0.95) rectangle ++(\cw,5.55);
+  \node[heading] at (\x0+\i*\pitch+0.2,6.25) {\t};
+}
+\foreach \y in {4.4, 3.2, 2.0}{ \draw[ctx] (0,\y+0.2) -- (15,\y+0.2); }
+
+\node[rowhead] at (0,5.5) {Peaks and ramps};
+\node[bad]  at (\x0+0.2,5.5) {flattened; the daily solar cycle blurs};
+\node[good] at (\x0+\pitch+0.2,5.5) {short blocks where things change fast};
+\node[cell] at (\x0+2*\pitch+0.2,5.5) {kept for sampled hours only};
+\node[good] at (\x0+3*\pitch+0.2,5.5) {kept in full};
+
+\node[rowhead] at (0,4.25) {Storage over days and seasons};
+\node[good] at (\x0+0.2,4.25) {order of time kept};
+\node[good] at (\x0+\pitch+0.2,4.25) {order of time kept};
+\node[cell] at (\x0+2*\pitch+0.2,4.25) {order kept, with gaps between steps};
+\node[bad]  at (\x0+3*\pitch+0.2,4.25) {no seasons};
+
+\node[rowhead] at (0,3.05) {Unit commitment, ramp limits};
+\node[bad]  at (\x0+0.2,3.05) {counted per step, not per hour};
+\node[bad]  at (\x0+\pitch+0.2,3.05) {steps of unequal length};
+\node[bad]  at (\x0+2*\pitch+0.2,3.05) {counted per step, not per hour};
+\node[good] at (\x0+3*\pitch+0.2,3.05) {hourly, as intended};
+
+\node[rowhead] at (0,1.85) {Good for};
+\node[cell] at (\x0+0.2,1.85) {quick drafts at 2 to 4 hours};
+\node[cell] at (\x0+\pitch+0.2,1.85) {investment studies of a full year};
+\node[cell] at (\x0+2*\pitch+0.2,1.85) {first tests};
+\node[cell] at (\x0+3*\pitch+0.2,1.85) {dispatch and redispatch tests};
+
+\node[small, anchor=west, text=muted] at (0,0.45) {\textcolor{brandblue}{\textbf{blue}} keeps the property, \textcolor{pypsared}{\textbf{red}} loses it. In PyPSA-Eur, segmentation stays close to the hourly cost down to about 1000 steps per year;};
+\node[small, anchor=west, text=muted] at (0,0.1) {averaging stays close up to about 4 hours per step (sector-coupled model with 60 regions, PyPSA-Eur documentation).};
+\end{canvas}
+\end{document}

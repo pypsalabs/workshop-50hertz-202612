@@ -2,7 +2,7 @@
 # their next server start (Stop All on /hub/admin to force it).
 #
 # ONE-TIME manual step after the first run: make the GHCR package
-# `workshop-tennet-202612-notebook` public (org -> Packages -> package -> settings ->
+# `workshop-50hertz-202612-notebook` public (org -> Packages -> package -> settings ->
 # Change visibility) so the VM pulls it without credentials.
 name: Notebook image
 
@@ -34,7 +34,7 @@ jobs:
     - id: meta
       uses: docker/metadata-action@v5
       with:
-        images: ghcr.io/pypsalabs/workshop-tennet-202612-notebook
+        images: ghcr.io/pypsalabs/workshop-50hertz-202612-notebook
         tags: |
           type=raw,value=latest
           type=sha

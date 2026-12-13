@@ -1,0 +1,15 @@
+% Shared preamble of all mini decks. Each deck starts with \input{preamble}.
+\documentclass[aspectratio=169]{beamer}
+\usetheme{PyPSALabs}
+\usepackage{deckstyle}
+\usepackage{standalone}
+\usepackage{graphicx}
+
+\setbeamersize{text margin left=0.5cm, text margin right=0.5cm}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{footline}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \hspace{0.5cm}\insertframenumber\hfill\vspace{0.25cm}}
+
+% one figure per frame: \figframe{title}{figure file without extension}
+\newcommand{\figframe}[2]{\begin{frame}{#1}\centering\input{figures/#2}\end{frame}}

@@ -1,5 +1,5 @@
 [workspace]
-name = "workshop-tennet-202612"
+name = "workshop-50hertz-202612"
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-64", "osx-arm64", "win-64"]
 

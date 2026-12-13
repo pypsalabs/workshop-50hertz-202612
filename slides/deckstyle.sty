@@ -1,0 +1,66 @@
+% Shared style for the PyPSA-Eur status deck: colours, fonts and TikZ styles.
+% Loaded by the beamer deck and by every standalone figure, so both match.
+% Figures are drawn on a 15 x 6.5 cm canvas, the content area of one frame.
+\ProvidesPackage{deckstyle}
+
+\RequirePackage[sfdefault,semibold,math]{inter}
+\RequirePackage{fontawesome5}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, shapes.misc, shapes.geometric, backgrounds, fit, chains}
+
+% PyPSA Labs palette plus the PyPSA accents
+\definecolor{brandblue}{HTML}{26547C}
+\definecolor{ink}{HTML}{20242C}
+\definecolor{pypsared}{HTML}{D10A49}
+\colorlet{muted}{ink!72}
+\colorlet{faint}{ink!28}
+\colorlet{paper}{brandblue!7}
+\colorlet{frame}{brandblue!25}
+
+\newcommand{\co}{CO\textsubscript{2}}
+\newcommand{\hh}{H\textsubscript{2}}
+\newcommand{\code}[1]{{\fontsize{6.8}{8.3}\selectfont\ttfamily #1}}
+
+\newenvironment{canvas}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (15,6.5);
+}{%
+  \end{tikzpicture}}
+
+% a brick: lower-left corner, width, height, colour, text
+\newcommand{\brick}[5]{%
+  \fill[#4, rounded corners=0.06cm] (#1) rectangle ++(#2,#3);
+  \foreach \s in {0.28, 0.72}{ \fill[#4] ($(#1)+(\s*#2-0.11,#3-0.02)$) rectangle ++(0.22,0.12); }
+  \node[font=\fontsize{7}{8.4}\selectfont\bfseries, text=white, align=center] at ($(#1)+(0.5*#2,0.5*#3)$) {#5};
+}
+
+\tikzset{
+  every node/.style = {font=\fontsize{7.5}{9.2}\selectfont, text=ink, inner sep=0pt, align=left,
+                       execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\relax}},
+  heading/.style = {font=\fontsize{9}{10.5}\selectfont\bfseries, text=brandblue, anchor=north west},
+  subheading/.style = {font=\fontsize{7.5}{9.2}\selectfont\bfseries, text=ink, anchor=north west},
+  body/.style = {font=\fontsize{7.5}{9.2}\selectfont, anchor=north west},
+  small/.style = {font=\fontsize{6.8}{8.3}\selectfont},
+  tiny/.style = {font=\fontsize{6.8}{8.3}\selectfont, text=muted},
+  card/.style = {rounded corners=0.18cm, fill=paper, draw=none},
+  cardwhite/.style = {rounded corners=0.15cm, fill=white, draw=frame, line width=0.4pt},
+  tag/.style = {font=\fontsize{6.8}{8}\selectfont\bfseries, text=white, fill=brandblue, rounded corners=0.08cm, inner xsep=3pt, inner ysep=2pt},
+  tagred/.style = {tag, fill=pypsared},
+  tagmuted/.style = {tag, fill=ink!60},
+  codeline/.style = {anchor=west, align=left, font=\fontsize{6.8}{9}\selectfont\ttfamily, text=brandblue, fill=paper, rounded corners=0.08cm, inner xsep=4pt, inner ysep=3.5pt},
+  chip/.style = {font=\fontsize{6.8}{8.3}\selectfont, fill=brandblue!12, text=ink, rounded corners=0.06cm, inner xsep=3pt, inner ysep=2pt},
+  flow/.style = {-{Stealth[length=1.7mm, width=1.4mm]}, line width=0.7pt, draw=ink},
+  flowblue/.style = {flow, draw=brandblue},
+  hint/.style = {-{Stealth[length=1.4mm, width=1.2mm]}, line width=0.5pt, draw=muted},
+  ctx/.style = {line width=0.4pt, draw=faint},
+  stage/.style = {rounded corners=0.1cm, fill=brandblue, text=white, font=\fontsize{7.2}{8.5}\selectfont\bfseries, inner xsep=6pt, inner ysep=4.5pt, align=center},
+  stageold/.style = {rounded corners=0.1cm, fill=ink!10, text=muted, font=\fontsize{6.5}{7.8}\selectfont, inner xsep=4pt, inner ysep=3.5pt, align=center},
+  rulebox/.style = {rounded corners=0.08cm, draw=frame, fill=white, line width=0.5pt, inner xsep=5pt, inner ysep=3.5pt, font=\fontsize{7}{8.4}\selectfont, align=center},
+  dagnode/.style = {circle, fill=faint, inner sep=0pt, minimum size=2.4mm},
+  dagnodeblue/.style = {dagnode, fill=brandblue},
+  dagedge/.style = {-{Stealth[length=1.2mm, width=1mm]}, line width=0.45pt, draw=faint},
+  icon/.style = {font=\fontsize{12}{12}\selectfont, text=brandblue},
+  iconsmall/.style = {font=\fontsize{8.5}{8.5}\selectfont, text=brandblue},
+  bubble/.style = {circle, fill=white, draw=brandblue, line width=0.7pt, align=center, inner sep=0pt},
+  cluster/.style = {rounded corners=0.45cm, fill=paper, draw=none},
+}

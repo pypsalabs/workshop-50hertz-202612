@@ -1,0 +1,11 @@
+# One node per bidding zone, grid from OpenStreetMap.
+# The lines between zones keep their summed physical capacity.
+run:
+  name: bidding-zones
+
+clustering:
+  mode: administrative
+  administrative:
+    level: bz
+  build_bidding_zones:
+    remove_islands: true

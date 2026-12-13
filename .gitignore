@@ -3,25 +3,19 @@ _build
 .ipynb_checkpoints
 
 # data and intermediate outputs
-tennet/data
-tennet/tmp/
-tennet/*.csv
+50hertz/tmp/
 *.geojson
 *.nc
 *.tiff
 *.tif
 *.html
 *.png
-!tennet/logo*.png
-!tennet/pypsa-terminal.png
-!tennet/cvar-distribution.png
-!tennet/weather-years-system-cost.png
-!tennet/adaptive-robust-optimisation.png
-!tennet/cost-of-self-sufficiency.png
-!tennet/time-series-aggregation.png
+!50hertz/logo*.png
+!50hertz/figures/*.png
+!slides/**/*.png
+!50hertz/weather-years-system-cost.png
+!50hertz/time-series-aggregation.png
 *cleared.ipynb
-data
-!tennet/data/
 
 # local asset-generation utilities
 .local/
@@ -30,3 +24,9 @@ data
 .venv
 __pycache__
 .ruff_cache
+
+# LaTeX build files of the slide decks (built PDFs live in public/50hertz)
+slides/*/slides.*
+!slides/*/slides.tex
+slides/*/figures/*.aux
+slides/*/figures/*.log

@@ -1,0 +1,47 @@
+# Smaller models for quick tests: overrides for PyPSA-Eur v2026.11.1.
+# Electricity-only model of Germany, two weeks, solved with HiGHS.
+run:
+  name: temporal-aggregation
+
+countries: [DE]
+
+sector:
+  enabled: false
+
+# Shortcut 1: a short window instead of a full year. Both ends are included.
+snapshots:
+  start: "2013-03-01 00:00"
+  end: "2013-03-14 23:00"
+
+# Small cutout for March 2013 (140 MB instead of 6 GB for the full year).
+atlite:
+  default_cutout: europe-2013-03-sarah3-era5
+
+clustering:
+  cluster_network:
+    n_clusters: 10
+  # Shortcut 2: fewer time steps. Set at most one of the three.
+  temporal:
+    averaging: false       # e.g. 3h: blocks of equal length
+    segmentation: false    # e.g. 112: number of blocks of variable length (here 3 h on average)
+    representative: false  # e.g. 3: keep every third hour
+
+# Shortcut 3: coarser raster for the land eligibility analysis (in metres).
+renewable:
+  onwind:
+    excluder_resolution: 1000
+  offwind-ac:
+    excluder_resolution: 1000
+  offwind-dc:
+    excluder_resolution: 1000
+  offwind-float:
+    excluder_resolution: 1000
+  solar:
+    excluder_resolution: 1000
+  solar-hsat:
+    excluder_resolution: 1000
+
+solving:
+  solver:
+    name: highs
+    options: highs-default

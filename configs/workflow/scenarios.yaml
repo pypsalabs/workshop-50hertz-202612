@@ -1,0 +1,23 @@
+# One top-level key per scenario. Each scenario lists only the settings that
+# differ from the main config file.
+# Copy to config/scenarios.workshop.yaml in a PyPSA-Eur v2026.11.1 checkout.
+
+reference: {}                     # main config as it is (secant losses)
+
+no-losses:
+  solving:
+    options:
+      transmission_losses: false
+
+tangent-losses:
+  solving:
+    options:
+      transmission_losses:
+        mode: tangents
+        segments: 2
+
+co2-price-100:
+  costs:
+    emission_prices:
+      enable: true
+      co2: 100.                   # EUR/t

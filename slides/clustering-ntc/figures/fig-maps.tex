@@ -1,0 +1,15 @@
+% Three clustering settings for the same grid. Maps: clustering-maps.pdf from plot_clustering.py
+% (PyPSA-Eur v2026.11.1, OSM grid, ETRS89-LAEA projection).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\usepackage{graphicx}
+\begin{document}
+\graphicspath{{figures/}{./}}
+\begin{canvas}
+\tikzset{code/.style = {codeline, font=\fontsize{6.6}{9}\selectfont\ttfamily, anchor=north west}}
+\node[anchor=north west] at (0,6.5) {\includegraphics[width=15cm]{clustering-maps.pdf}};
+\node[code] at (0.58,0.85) {mode: administrative\\ administrative: \{level: bz\}};
+\node[code] at (5.34,0.85) {administrative:\\ \ \ \{level: bz, countries: \{DE: 1\}\}};
+\node[code] at (10.07,0.85) {focus\_weights: \{DE: 0.5\}\\ cluster\_network: \{n\_clusters: 80\}};
+\end{canvas}
+\end{document}

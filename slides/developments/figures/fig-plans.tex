@@ -1,0 +1,36 @@
+% Further development ideas for PyPSA-Eur as themed bubbles.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+
+% cluster: x0 y0 x1 y1 title
+\newcommand{\clusterbox}[5]{\fill[cluster] (#1,#2) rectangle (#3,#4); \node[heading] at (#1+0.3,#4-0.28) {#5};}
+% bubble with label below: x y icon title description
+\newcommand{\bub}[5]{%
+  \node[bubble, draw=brandblue, minimum size=1.1cm] at (#1,#2) {}; \node[icon, text=pypsared] at (#1,#2) {#3};
+  \node[small, anchor=north, align=center, text width=3.2cm] at (#1,#2-0.7) {\textbf{#4}\\ #5};}
+% bubble with label to the right
+\newcommand{\bubside}[5]{%
+  \node[bubble, draw=brandblue, minimum size=1.1cm] at (#1,#2) {}; \node[icon, text=pypsared] at (#1,#2) {#3};
+  \node[small, anchor=west, text width=2.6cm] at (#1+0.8,#2) {\textbf{#4}\\ #5};}
+
+\def\ty{5.1}\def\by{1.7}
+
+\clusterbox{0}{3.4}{15}{6.5}{Validate more}
+\bub{1.9}{\ty}{\faClipboardCheck}{Input data schemas}{with pandera}
+\bub{5.65}{\ty}{\faHistory}{Backtesting}{dispatch, prices, flows}
+\bub{9.4}{\ty}{\faLightbulb}{Insights pages}{what a setting changes}
+\bub{13.1}{\ty}{\faIcon{vial}}{Automatic testing}{unit and regression tests}
+
+\clusterbox{0}{0}{6.3}{3.1}{Model more}
+\bub{1.6}{\by}{\faRandom}{Near-optimal alternatives}{MGA built in}
+\bub{4.7}{\by}{\faTruck}{Transport}{fleet turnover, segments}
+
+\clusterbox{6.6}{0}{10.65}{3.1}{Show more}
+\bubside{7.45}{1.45}{\faStream}{Sankey diagrams}{energy and material flows}
+
+\clusterbox{10.95}{0}{15}{3.1}{Resolve more}
+\bubside{11.8}{1.45}{\faFire}{District heating}{largest systems explicit}
+\end{canvas}
+\end{document}

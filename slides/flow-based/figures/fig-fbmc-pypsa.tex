@@ -1,0 +1,51 @@
+% Flow-based market coupling in PyPSA: net positions per zone bus and the domain as global constraints.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  mono/.style = {font=\fontsize{7.2}{9}\selectfont\ttfamily},
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+}
+
+% ---------------------------------------------------------------- zones and net positions
+\node[heading] at (0,6.45) {Zones trade net positions};
+\fill[brandblue, rounded corners=0.12cm] (4.55,1.35) rectangle (5.15,5.65);
+\node[rotate=90, text=white, font=\fontsize{8}{8}\selectfont\bfseries] at (4.85,3.5) {sum of NP = 0};
+\foreach \z/\y in {A/4.95, B/3.5, C/2.05}{
+  \fill[card] (0,\y-0.55) rectangle (2.7,\y+0.55);
+  \node[font=\fontsize{9}{9}\selectfont\bfseries, text=brandblue, anchor=west] at (0.25,\y) {\z};
+  \node[iconsmall, anchor=center] at (1.1,\y+0.2) {\faIndustry};
+  \node[iconsmall, anchor=center] at (1.1,\y-0.22) {\faHome};
+  \node[small, anchor=west, text=muted] at (1.4,\y+0.2) {generation};
+  \node[small, anchor=west, text=muted] at (1.4,\y-0.22) {load};
+  \draw[flow, draw=pypsared, {Stealth[length=1.7mm, width=1.4mm]}-{Stealth[length=1.7mm, width=1.4mm]}] (2.85,\y) -- (4.4,\y);
+  \node[note, text=pypsared, anchor=south] at (3.62,\y+0.05) {NP\textsubscript{\z}};
+}
+\node[note, anchor=north west, text=muted, text width=5.8cm] at (0,1.05) {One bus per zone, no lines between them.};
+
+% ---------------------------------------------------------------- the domain as table
+\def\tx{6.5}
+\node[heading] at (\tx,6.45) {The domain is a table};
+\fill[card] (\tx,2.85) rectangle (15,5.75);
+\foreach \x/\t in {0.3/name, 1.75/type, 4.3/ptdf\_A, 5.5/ptdf\_B, 6.7/ptdf\_C, 7.85/ram}{
+  \node[mono, text=muted, anchor=base west] at (\tx+\x,5.3) {\t};
+}
+\draw[ctx] (\tx+0.3,5.15) -- (14.7,5.15);
+\foreach \y/\n/\a/\b/\c/\r in {4.75/{AB (+)}/0.33/-0.33/0/1000, 4.25/{BC (+)}/0.33/0.67/0/1500, 3.75/{AC (+)}/0.67/0.33/0/2000}{
+  \node[mono, anchor=base west] at (\tx+0.3,\y) {\n};
+  \node[mono, anchor=base west, text=muted] at (\tx+1.75,\y) {flow\_based};
+  \foreach \x/\v in {4.3/\a, 5.5/\b, 6.7/\c}{ \node[mono, anchor=base west, text=pypsared] at (\tx+\x,\y) {\v}; }
+  \node[mono, anchor=base west, text=brandblue] at (\tx+7.85,\y) {\r};
+}
+\node[mono, anchor=base west, text=muted] at (\tx+0.3,3.25) {...};
+\node[small, anchor=base east, text=muted] at (14.7,3.1) {one row per critical line and direction};
+\node[codeline, anchor=south east] at (15,5.9) {n.global\_constraints};
+
+% ---------------------------------------------------------------- outputs
+\foreach \y/\c/\t in {2.05/{n.buses\_t.net\_position}/{export of each zone}, 1.3/{n.buses\_t.marginal\_price}/{price of each zone}, 0.55/{n.global\_constraints\_t.mu\_ram}/{value of 1 MW more margin}}{
+  \node[codeline] at (\tx,\y) {\c};
+  \node[note, anchor=west] at (\tx+4.4,\y) {\t};
+}
+\end{canvas}
+\end{document}

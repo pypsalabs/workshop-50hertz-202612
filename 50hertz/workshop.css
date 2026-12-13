@@ -1,0 +1,36 @@
+/* Topic menu on the start page: one tinted panel per group of blocks. */
+.topic-group {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.25rem 0.4rem;
+  border-radius: 0.6rem;
+  background: #eef2f6;
+}
+
+.topic-group h3 {
+  margin: 0 0 0.5rem;
+  color: #26547c;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dark .topic-group {
+  background: #262b33;
+}
+
+.dark .topic-group h3 {
+  color: #8fb8dc;
+}
+
+/* Block header: the question a block answers and the release status of its features. */
+.block-meta {
+  margin: 0 0 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid #d10a49;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.dark .block-meta {
+  color: #cbd5e1;
+}

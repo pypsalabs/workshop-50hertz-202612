@@ -1,0 +1,48 @@
+% Abridged structure of the instructor's Claude Code setup.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\bot{1.3}\def\top{6.45}
+\tikzset{file/.style={codeline, fill=white, anchor=north west}}
+
+% ---------------------------------------------------------------- always loaded
+\fill[card] (0,\bot) rectangle (4.7,\top);
+\node[icon] at (0.5,\top-0.5) {\faIcon{thumbtack}};
+\node[heading] at (0.95,\top-0.3) {Always loaded};
+\node[file] at (0.3,\top-1.0) {\textasciitilde/.claude/CLAUDE.md};
+\node[body, text width=4.1cm] at (0.3,\top-1.5) {\textbf{Global rules}, about 150 lines:\\ how to communicate, standard of work, scientific integrity, code style};
+\node[file] at (0.3,\top-3.05) {<project>/CLAUDE.md};
+\node[body, text width=4.1cm] at (0.3,\top-3.55) {\textbf{Project brief}:\\ goals, scope, pointers to literature, code and data};
+
+% ---------------------------------------------------------------- on demand
+\fill[card] (5.0,\bot) rectangle (10.0,\top);
+\node[icon] at (5.5,\top-0.5) {\faIcon{puzzle-piece}};
+\node[heading] at (5.95,\top-0.3) {Loaded on demand};
+\node[file] at (5.3,\top-1.0) {\textasciitilde/.claude/skills/<name>/SKILL.md};
+\node[body, text width=4.4cm] at (5.3,\top-1.5) {\textbf{Skills}: one page of rules per kind of task. Only the one-line description is always in the context.};
+\foreach \x/\y/\i/\t in {
+  5.3/2.55/\faIcon{pen}/writing, 7.65/2.55/\faIcon{chart-bar}/figures,
+  5.3/1.95/\faIcon{chalkboard-teacher}/teaching, 7.65/1.95/\faIcon{code-branch}/code review,
+  5.3/1.35/\faIcon{flask}/research, 7.65/1.35/\faIcon{server}/HPC cluster}{
+  \fill[white, rounded corners=0.08cm] (\x,\y+0.1) rectangle ++(2.25,0.48);
+  \node[iconsmall, text=pypsared, font=\fontsize{7}{7}\selectfont] at (\x+0.28,\y+0.34) {\i};
+  \node[small, anchor=west] at (\x+0.55,\y+0.34) {\t};
+}
+
+% ---------------------------------------------------------------- between sessions
+\fill[card] (10.3,\bot) rectangle (15,\top);
+\node[icon] at (10.8,\top-0.5) {\faIcon{history}};
+\node[heading] at (11.25,\top-0.3) {Kept between sessions};
+\node[file] at (10.6,\top-1.0) {LOGBOOK.md};
+\node[body, text width=4.1cm] at (10.6,\top-1.5) {one short entry per session: done, insights, decisions, next};
+\node[file] at (10.6,\top-2.35) {THOUGHTS.md};
+\node[body, text width=4.1cm] at (10.6,\top-2.85) {my own ideas and doubts; the agent reads it, never edits it};
+\node[file] at (10.6,\top-3.7) {memory/};
+\node[body, text width=4.1cm] at (10.6,\top-4.2) {corrections and preferences the agent saved};
+
+% ---------------------------------------------------------------- into the context
+\foreach \x in {2.35,7.5,12.65}{ \draw[flowblue] (\x,\bot-0.05) -- (\x,0.75); }
+\node[stage, minimum width=15cm, minimum height=0.6cm] at (7.5,0.4) {context of each session, before the first prompt};
+\end{canvas}
+\end{document}

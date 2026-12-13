@@ -1,0 +1,39 @@
+% The open_meteo module of atlite (pull request 561).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{codeline/.append style = {fill=white}, note/.style = {font=\fontsize{8}{10}\selectfont}}
+% ---------------------------------------------------------------- code
+\fill[card] (0,0) rectangle (8.3,6.5);
+\node[heading] at (0.3,6.22) {A cutout from a forecast};
+\node[tagred, anchor=north east] at (8.0,6.25) {open pull request};
+\node[codeline, anchor=north west] at (0.3,5.5) {cutout = atlite.Cutout(\\ \ \ "forecast.nc",\\ \ \ module="open\_meteo",\\ \ \ open\_meteo\_api="forecast",\\ \ \ open\_meteo\_model="icon\_d2",\\ \ \ time=slice(today, today + 3 days),\\ \ \ x=slice(7, 11.5), y=slice(53, 55),\\ )\\ cutout.prepare(features=["wind"])};
+\node[codeline, anchor=north west] at (0.3,1.75) {cutout.wind("Vestas\_V112\_3MW",\\ \ \ interpolation\_method="power")};
+\node[small, anchor=west, text=muted] at (0.3,0.35) {From here on, a forecast cutout works like any other cutout.};
+
+% ---------------------------------------------------------------- endpoints
+\begin{scope}[shift={(8.6,3.45)}]
+  \fill[card] (0,0) rectangle (6.4,3.05);
+  \node[heading] at (0.3,2.77) {Three kinds of data};
+  \foreach \k/\c/\t in {0/forecast/{up to 16 days ahead}, 1/historical-forecast/{archive of past forecasts}, 2/archive/{reanalysis, mainly ERA5}}{
+    \node[chip, anchor=west, font=\fontsize{6.8}{8.3}\selectfont\ttfamily] (c\k) at (0.3,1.95-\k*0.6) {\c};
+    \node[small, anchor=west] at (3.0,1.95-\k*0.6) {\t};
+  }
+\end{scope}
+% ---------------------------------------------------------------- variables
+\begin{scope}[shift={(8.6,0)}]
+  \fill[card] (0,0) rectangle (6.4,3.15);
+  \node[heading] at (0.3,2.87) {Variables};
+  \foreach \k/\t in {0/wind speed, 1/solar radiation, 2/temperature, 3/height}{
+    \node[small, text=brandblue] at (0.45,2.05-\k*0.45) {\faCheck};
+    \node[small, anchor=west] at (0.7,2.05-\k*0.45) {\t};
+  }
+  \foreach \k/\t in {0/albedo, 1/radiation above the air, 2/surface roughness, 3/runoff}{
+    \node[small, text=pypsared] at (3.05,2.05-\k*0.45) {\faTimes};
+    \node[small, anchor=west] at (3.3,2.05-\k*0.45) {\t};
+  }
+  \node[tiny, anchor=west] at (3.0,0.28) {add from ERA5};
+\end{scope}
+\end{canvas}
+\end{document}

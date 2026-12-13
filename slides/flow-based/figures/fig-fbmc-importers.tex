@@ -1,0 +1,81 @@
+% Where flow-based domains come from: JAO, ERAA, own TSO files, and how they map to PyPSA.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{4.8}\def\bot{1.55}\def\top{6.5}
+\tikzset{
+  note/.style = {font=\fontsize{7.5}{9.4}\selectfont},
+  mono/.style = {font=\fontsize{6.4}{8}\selectfont\ttfamily},
+  sheet/.style = {fill=white, rounded corners=0.08cm},
+}
+% card: index, heading, source line
+\newcommand{\srccard}[3]{%
+  \fill[card] (#1*\cw+#1*0.3,\bot) rectangle ++(\cw,\top-\bot);
+  \node[heading] at (#1*\cw+#1*0.3+0.3,\top-0.28) {#2};
+  \node[tiny, anchor=north west] at (#1*\cw+#1*0.3+0.3,\top-0.78) {#3};}
+% pitfall line: x, y, text
+\newcommand{\pit}[3]{%
+  \node[iconsmall, text=pypsared, font=\fontsize{7}{7}\selectfont] at (#1+0.12,#2) {\faExclamationTriangle};
+  \node[note, anchor=west] at (#1+0.4,#2) {#3};}
+
+% ---------------------------------------------------------------- JAO
+\srccard{0}{JAO publication tool}{day-ahead, one CSV per hour, Core}
+\fill[sheet] (0.3,3.55) rectangle (4.5,5.3);
+\foreach \x/\t in {0.45/Id, 1.05/Presolved, 2.3/Ram, 3.0/Ptdf\_DE}{
+  \node[mono, text=muted, anchor=base west] at (\x,4.98) {\t};}
+\draw[ctx] (0.45,4.86) -- (4.35,4.86);
+\foreach \y/\i/\p/\r/\a in {4.56/1/True/956/-0.018, 4.24/2/True/1151/-0.018, 3.92/3/False/2210/0.004}{
+  \node[mono, anchor=base west] at (0.45,\y) {\i};
+  \node[mono, anchor=base west] at (1.05,\y) {\p};
+  \node[mono, anchor=base west, text=brandblue] at (2.3,\y) {\r};
+  \node[mono, anchor=base west, text=pypsared] at (3.0,\y) {\a};}
+\node[mono, text=muted, anchor=base west] at (0.45,3.66) {...};
+\pit{0.3}{3.05}{keep rows with \code{Presolved}}
+\pit{0.3}{2.6}{line names repeat, use \code{Id}}
+\pit{0.3}{2.15}{HVDC ends are virtual hubs}
+
+% ---------------------------------------------------------------- ERAA
+\begin{scope}[shift={(\cw+0.3,0)}]
+\srccard{0}{ERAA}{adequacy study, Excel, Core and Nordic}
+\fill[sheet] (0.3,3.55) rectangle (4.5,5.3);
+\foreach \x/\t in {0.45/{PTDF 2030}, 2.0/{RAM 2030}}{
+  \node[chip, anchor=base west] at (\x,4.95) {\t};}
+\node[tiny, anchor=base west] at (3.45,4.95) {per year};
+\foreach \x/\t in {0.45/FB\_ID, 1.25/DE, 1.85/FR, 2.55/winter1, 3.45/summer1}{
+  \node[mono, text=muted, anchor=base west] at (\x,4.42) {\t};}
+\draw[ctx] (0.45,4.3) -- (4.35,4.3);
+\foreach \y/\i/\a/\b/\r/\s in {4.0/c1/0.12/-0.07/1480/1210, 3.68/c2/0.03/0.21/2650/{}}{
+  \node[mono, anchor=base west] at (0.45,\y) {\i};
+  \node[mono, anchor=base west, text=pypsared] at (1.25,\y) {\a};
+  \node[mono, anchor=base west, text=pypsared] at (1.85,\y) {\b};
+  \node[mono, anchor=base west, text=brandblue] at (2.55,\y) {\r};
+  \node[mono, anchor=base west, text=brandblue] at (3.45,\y) {\s};}
+\pit{0.3}{3.05}{one margin column per season}
+\pit{0.3}{2.6}{empty margin: line not in domain}
+\pit{0.3}{2.15}{HVDC columns: other convention}
+\end{scope}
+
+% ---------------------------------------------------------------- TSO
+\begin{scope}[shift={(2*\cw+0.6,0)}]
+\srccard{0}{Your own domain}{from the capacity calculation of a TSO}
+\fill[sheet] (0.3,3.55) rectangle (4.5,5.3);
+\node[note, anchor=west] at (0.5,4.95) {The same three parts:};
+\node[iconsmall] at (0.7,4.5) {\faBolt};
+\node[note, anchor=west] at (1.0,4.5) {one row per line and outage};
+\node[iconsmall] at (0.7,4.12) {\faTable};
+\node[note, anchor=west] at (1.0,4.12) {one PTDF column per zone, link};
+\node[iconsmall] at (0.7,3.74) {\faRulerHorizontal};
+\node[note, anchor=west] at (1.0,3.74) {one margin, per hour or type day};
+\pit{0.3}{3.05}{check the net position convention}
+\pit{0.3}{2.6}{check link direction and sign}
+\pit{0.3}{2.15}{zone names must match bus names}
+\end{scope}
+
+% ---------------------------------------------------------------- to PyPSA
+\node[tagred, anchor=west] at (0,1.0) {PLANNED};
+\node[note, anchor=west] at (1.6,1.0) {importers for these formats. \textbf{Today:} read the file with pandas into two tables.};
+\node[codeline, anchor=west] at (0,0.35) {n.c.global\_constraints.add\_flow\_based(zonal\_ptdf, ram)};
+\node[tiny, anchor=west] at (7.35,0.35) {\code{zonal\_ptdf}: lines $\times$ zones \quad \code{ram}: lines, or hours $\times$ lines};
+\end{canvas}
+\end{document}

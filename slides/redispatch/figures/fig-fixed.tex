@@ -1,0 +1,59 @@
+% What the redispatch run keeps from the market run: exchange, storage levels at block ends, units without bids.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{4.8}\def\bot{0}\def\top{6.5}
+\tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}}
+\foreach \i/\t in {0/{Exchange across borders}, 1/{Storage levels}, 2/{Units without bids}}{
+  \fill[card] (\i*\cw+\i*0.3,\bot) rectangle ++(\cw,\top-\bot);
+  \node[heading] at (\i*\cw+\i*0.3+0.3,\top-0.28) {\t};
+}
+
+% ---------------------------------------------------------------- exchange
+\fill[brandblue!20, rounded corners=0.5cm] (0.5,3.5) rectangle (2.3,5.3);
+\fill[brandblue!20, rounded corners=0.4cm] (3.1,3.8) rectangle (4.3,5.0);
+\node[font=\fontsize{9}{9}\selectfont\bfseries, text=brandblue] at (1.4,4.95) {DE};
+\draw[flow, draw=brandblue, line width=1.4pt] (2.0,4.4) -- (3.35,4.4);
+\node[bubble, minimum size=0.55cm] at (2.7,4.4) {};
+\node[iconsmall, text=pypsared] at (2.7,4.4) {\faLock};
+\draw[flow, draw=pypsared] (1.05,4.65) -- (1.05,4.15);
+\draw[flow, draw=brandblue] (1.6,3.85) -- (1.6,4.35);
+\node[tiny] at (1.33,3.68) {up $=$ down};
+\node[note, anchor=north west, text width=4.2cm] at (0.3,3.1) {Up equals down in each country, so trade stays as sold.};
+\node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {A cost per MWh lets it change as a last resort.};
+\node[codeline, fill=white] at (0.3,0.5) {cross\_border\_penalty: 10};
+
+% ---------------------------------------------------------------- storage
+\begin{scope}[shift={(\cw+0.3,0)}]
+  \begin{scope}[shift={(0.45,3.75)}]
+    \draw[ink, line width=0.5pt] (0,1.75) -- (0,0) -- (3.95,0);
+    \foreach \x in {1.3, 2.6, 3.9}{ \draw[faint, line width=0.5pt, dashed] (\x,0) -- (\x,1.75); }
+    \draw[muted, line width=1pt] (0,0.9) .. controls (0.5,1.5) and (0.9,1.3) .. (1.3,1.0) .. controls (1.8,0.5) and (2.2,0.7) .. (2.6,1.2) .. controls (3.1,1.6) and (3.5,1.1) .. (3.9,0.7);
+    \draw[brandblue, line width=1.1pt] (0,0.9) .. controls (0.5,1.1) and (0.9,0.8) .. (1.3,1.0) .. controls (1.8,0.95) and (2.2,1.4) .. (2.6,1.2) .. controls (3.1,1.0) and (3.5,0.4) .. (3.9,0.7);
+    \foreach \p in {(0,0.9), (1.3,1.0), (2.6,1.2), (3.9,0.7)}{ \fill[pypsared] \p circle (0.075); }
+    \foreach \x/\l in {0.65/week 1, 1.95/week 2, 3.25/week 3}{ \node[tiny, anchor=north] at (\x,-0.06) {\l}; }
+    \node[tiny, anchor=west, text=muted] at (0.15,1.6) {market};
+    \node[tiny, anchor=west, text=brandblue] at (1.4,1.62) {\textbf{redispatch}};
+  \end{scope}
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.1) {Each block starts and ends at the market level.};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {Blocks solve in parallel. No energy moves between them.};
+  \node[codeline, fill=white] at (0.3,0.5) {block: 168 \ \# hours};
+\end{scope}
+
+% ---------------------------------------------------------------- frozen units
+\begin{scope}[shift={(2*\cw+0.6,0)}]
+  \foreach \y/\t/\c/\i in {4.95/{thermal plants}/brandblue/\faExchange*, 4.35/{wind, solar}/brandblue/\faExchange*, 3.75/{flexible demand}/muted/\faLock}{
+    \fill[white, rounded corners=0.08cm] (0.3,\y-0.22) rectangle (4.5,\y+0.22);
+    \node[iconsmall, text=\c] at (0.65,\y) {\i};
+    \node[anchor=west, font=\fontsize{8}{9.5}\selectfont, text=\c] at (1.0,\y) {\t};
+  }
+  \node[tiny, anchor=east, text=brandblue] at (4.4,4.95) {bid};
+  \node[tiny, anchor=east, text=brandblue] at (4.4,4.35) {bid};
+  \node[tiny, anchor=east] at (4.4,3.75) {no bid};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,3.1) {A unit without a bid keeps its market schedule.};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,1.85) {This is how you choose who takes part.};
+  \node[codeline, fill=white] at (0.3,0.5) {p == market};
+\end{scope}
+\end{canvas}
+\end{document}

@@ -1,0 +1,37 @@
+% PyPSA-Eur v2026.11.0: industry plants map and release highlights.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\usepackage{graphicx}
+\begin{document}
+\graphicspath{{figures/}{./}}
+\begin{canvas}
+\definecolor{chemgrey}{HTML}{6F7A8A}
+
+\node[anchor=south west] at (0,0) {\includegraphics{release-map.pdf}};
+
+% ---------------------------------------------------------------- hero
+\def\lx{6.6}
+\node[tagred, anchor=north west] at (\lx,6.4) {INDUSTRY};
+\node[anchor=north west, font=\fontsize{12}{14}\selectfont\bfseries, text=brandblue] at (\lx,5.85)
+  {Endogenous steel and cement};
+\node[body, text width=7.6cm, text=muted, font=\fontsize{8.5}{11}\selectfont] at (\lx,5.2)
+  {Blast furnace or direct reduction, kilns, carbon capture retrofits. Existing plants retire by age.};
+\foreach \x/\c/\t in {0/pypsared/steel, 1.75/brandblue/cement, 3.85/chemgrey/chemicals}{
+  \fill[\c] (\lx+\x+0.12,3.72) circle (0.12);
+  \node[anchor=base west, font=\fontsize{9.5}{11}\selectfont\bfseries, text=\c] at (\lx+\x+0.38,3.6) {\t};
+}
+
+% ---------------------------------------------------------------- further features
+\foreach \x/\y/\i/\t/\d in {
+  0/2.75/\faThermometerHalf/{Process heat}/{three bands above 100\,°C},
+  0/1.75/\faLeaf/{Land-based removal}/{rock, biochar, trees, grass},
+  0/0.75/\faShip/{Shipping fuels}/{oil, LNG, methanol, hydrogen},
+  4.55/2.75/\faSolarPanel/{Solar DC/AC ratio}/{clipped at inverter},
+  4.55/1.75/\faBroadcastTower/{Voltage levels}/{optionally kept},
+  4.55/0.75/\faIcon{sync-alt}/{Data updates}/{grid, costs, emissions}}{
+  \node[icon, anchor=center] at (\lx+\x+0.25,\y-0.22) {\i};
+  \node[subheading, font=\fontsize{8.5}{10}\selectfont\bfseries] at (\lx+\x+0.75,\y) {\t};
+  \node[body, text=muted] at (\lx+\x+0.75,\y-0.37) {\d};
+}
+\end{canvas}
+\end{document}

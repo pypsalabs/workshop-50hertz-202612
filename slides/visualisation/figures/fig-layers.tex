@@ -1,0 +1,51 @@
+% Where an in-house plotting library connects: on the data layer, not on plot scripts.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\colorlet{pypsagreen}{green!45!black}
+
+% ---------------------------------------------------------------- layer 1: files
+\fill[card] (0,2.6) rectangle (3.6,6.45);
+\node[heading] at (0.3,6.15) {1\; Result files};
+\node[icon] at (0.6,5.2) {\faIcon{database}};
+\node[subheading, anchor=west] at (1.05,5.2) {Solved network};
+\node[codeline, fill=white] at (0.3,4.6) {solved\_<horizon>.nc};
+\node[icon] at (0.6,3.75) {\faIcon{table}};
+\node[subheading, anchor=west] at (1.05,3.75) {Summary tables};
+\node[codeline, fill=white] at (0.3,3.15) {csvs/*.csv};
+
+% ---------------------------------------------------------------- layer 2: statistics
+\fill[card] (4.5,2.6) rectangle (9.0,6.45);
+\node[heading] at (4.8,6.15) {2\; Tables};
+\node[codeline, fill=white] at (4.8,5.4) {n.statistics.energy\_balance()};
+\node[codeline, fill=white] at (4.8,4.8) {n.statistics.optimal\_capacity()};
+\node[body, text width=3.9cm] at (4.8,4.35) {\textbf{pandas objects} with named index levels: component, carrier, bus carrier};
+\node[body, text width=3.9cm, text=muted] at (4.8,3.1) {documented and tested};
+
+% ---------------------------------------------------------------- layer 3: plots
+\fill[card] (9.9,5.0) rectangle (15,6.45);
+\node[heading] at (10.2,6.15) {3a\; Built-in plots};
+\node[body, text width=4.5cm] at (10.2,5.7) {PyPSA \code{.plot} and \code{.iplot}, PyPSA-Eur plot scripts};
+
+\fill[brandblue] [rounded corners=0.18cm] (9.9,2.6) rectangle (15,4.1);
+\node[heading, text=white] at (10.2,3.85) {3b\; Your library};
+\node[body, text width=4.5cm, text=white] at (10.2,3.4) {a thin adapter: table in, figure out, with your colours and layout};
+
+\draw[flowblue, line width=1pt] (3.7,4.5) -- (4.4,4.5);
+\draw[flowblue, line width=1pt] (9.1,5.0) -- (9.8,5.6);
+\draw[flowblue, line width=1.6pt] (9.1,4.0) -- (9.8,3.4);
+\draw[flow, draw=pypsared, dashed] (10.5,4.12) -- (10.5,4.98);
+\node[tagred, anchor=west] at (10.75,4.55) {\faIcon{times}\; wrapping couples you to internals};
+
+% ---------------------------------------------------------------- options
+\foreach \x/\w/\c/\t/\d in {
+  0/4.8/muted/{O1\; Use the built-in plots}/{No upkeep. Style through \code{plotting:} config and \code{tech\_colors}.},
+  5.1/4.8/brandblue/{O2\; Adapter on the tables}/{Low upkeep. The interface is documented and tested.},
+  10.2/4.8/pypsared/{O3\; Wrap the plot scripts}/{High upkeep. Scripts and their arguments change between releases.}}{
+  \fill[\c] (\x,0.25) rectangle ++(0.07,1.85);
+  \node[subheading, text=\c] at (\x+0.25,2.1) {\t};
+  \node[body, text width=4.3cm] at (\x+0.25,1.65) {\d};
+}
+\end{canvas}
+\end{document}

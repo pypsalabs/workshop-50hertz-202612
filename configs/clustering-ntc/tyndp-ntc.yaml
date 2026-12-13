@@ -1,0 +1,26 @@
+# One node per bidding zone, connected by net transfer capacities (NTC)
+# of the TYNDP 2024 reference grid. Transport model: no Kirchhoff voltage law.
+run:
+  name: tyndp-ntc
+
+electricity:
+  base_network: tyndp
+
+clustering:
+  mode: administrative
+  administrative:
+    level: bz
+  cluster_network:
+    n_clusters: all    # the TYNDP grid already has one node per zone
+  build_bidding_zones:
+    remove_islands: true
+    aggregate_to_tyndp: true
+
+links:
+  p_min_pu: 0          # each direction of a border is its own link with its own NTC
+
+transmission_projects:
+  include:             # the project lists refer to the OSM grid, not to the TYNDP grid
+    tyndp2020: false
+    nep: false
+    manual: false

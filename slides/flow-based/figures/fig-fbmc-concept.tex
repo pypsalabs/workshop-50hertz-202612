@@ -1,0 +1,75 @@
+% Flow-based market coupling: the concept in three steps (after the PyPSA example notebooks).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{4.8}\def\bot{1.35}\def\top{6.5}
+\tikzset{
+  zone/.style = {circle, fill=brandblue, text=white, font=\fontsize{9}{9}\selectfont\bfseries, minimum size=0.75cm},
+  gridline/.style = {line width=2.2pt, draw=ink!18, line cap=round},
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+}
+\foreach \i/\t in {0/{Power takes every path}, 1/{Each line has a margin}, 2/{Margins bound the trade}}{
+  \fill[card] (\i*\cw+\i*0.3,\bot) rectangle ++(\cw,\top-\bot);
+  \node[heading] at (\i*\cw+\i*0.3+0.3,\top-0.28) {\t};
+}
+
+% ---------------------------------------------------------------- 1: flows split
+% a zone with its nodal grid: name, x, y
+\newcommand{\zonegrid}[3]{%
+  \fill[brandblue!20] (#2,#3) circle (0.62);
+  \coordinate (#1a) at (#2-0.26,#3+0.22); \coordinate (#1b) at (#2+0.28,#3+0.18); \coordinate (#1c) at (#2+0.02,#3-0.3);
+  \draw[ink!45, line width=0.5pt] (#1a) -- (#1b) -- (#1c) -- cycle;}
+\zonegrid{A}{1.05}{4.75}
+\zonegrid{B}{3.75}{4.75}
+\zonegrid{C}{2.4}{3.05}
+\draw[ink!45, line width=0.5pt] (Ab) -- (Ba) (Ac) -- (Ca) (Bc) -- (Cb);
+\foreach \n in {Aa, Ab, Ac, Ba, Bb, Bc, Ca, Cb, Cc}{ \fill[ink] (\n) circle (0.055); }
+\node[zone, fill=none, text=brandblue] at (0.5,5.35) {A};
+\node[zone, fill=none, text=brandblue] at (4.3,5.35) {B};
+\node[zone, fill=none, text=brandblue] at (3.25,2.7) {C};
+\draw[flow, draw=pypsared, line width=1.6pt] ($(Ac)+(-0.16,-0.06)$) -- ($(Ca)+(-0.16,-0.06)$);
+\draw[flow, draw=pypsared] ($(Ab)+(0.05,0.13)$) -- ($(Ba)+(-0.05,0.13)$);
+\draw[flow, draw=pypsared] ($(Bc)+(0.16,-0.06)$) -- ($(Cb)+(0.16,-0.06)$);
+\node[note, text=pypsared, anchor=east] at (1.3,3.75) {\textbf{2 MW}};
+\node[note, text=pypsared, anchor=south] at (2.4,5.2) {1 MW};
+\node[note, text=pypsared, anchor=west] at (3.5,3.75) {1 MW};
+\node[note, anchor=north west, text width=4.2cm] at (0.3,2.25) {A sells 3 MW to C. The share on each line is its \textbf{PTDF}.};
+
+% ---------------------------------------------------------------- 2: remaining available margin
+\begin{scope}[shift={(\cw+0.3,0)}]
+  \fill[ink!30] (0.6,2.6) rectangle (1.6,3.5);
+  \fill[ink!14] (0.6,3.5) rectangle (1.6,4.0);
+  \fill[brandblue] (0.6,4.0) rectangle (1.6,5.55);
+  \draw[ink, line width=0.8pt] (0.45,5.55) -- (1.75,5.55);
+  \node[note, anchor=west, text=brandblue] at (1.85,4.78) {\textbf{left for trade}};
+  \node[note, anchor=west, text=muted] at (1.85,3.75) {safety margin};
+  \node[note, anchor=west, text=muted] at (1.85,3.05) {flows already there};
+  \node[note, anchor=north west, text width=4.2cm] at (0.3,2.25) {This is the \textbf{RAM}: the remaining available margin.};
+\end{scope}
+
+% ---------------------------------------------------------------- 3: the domain
+\begin{scope}[shift={(2*\cw+0.6+2.4,3.95)}]
+  \begin{scope}
+    \clip (-1.75,-1.6) rectangle (1.75,1.6);
+    \foreach \k in {1.35,-1.35}{ \draw[ink!25, line width=0.5pt] (-3,-3-\k) -- (3,3-\k); }
+    \foreach \k in {2.025,-2.025}{ \draw[ink!25, line width=0.5pt] (-3,{(\k+3)/2}) -- (3,{(\k-3)/2}); }
+    \foreach \k in {2.7,-2.7}{ \draw[ink!25, line width=0.5pt] ({(\k+3)/2},-3) -- ({(\k-3)/2},3); }
+  \end{scope}
+  \fill[brandblue!22] (1.35,0) -- (1.125,0.45) -- (-0.225,1.125) -- (-1.35,0) -- (-1.125,-0.45) -- (0.225,-1.125) -- cycle;
+  \draw[brandblue, line width=1pt] (1.35,0) -- (1.125,0.45) -- (-0.225,1.125) -- (-1.35,0) -- (-1.125,-0.45) -- (0.225,-1.125) -- cycle;
+  \draw[pypsared, line width=1.6pt, line cap=round] (1.35,0) -- (0.225,-1.125);
+  \draw[hint] (-1.85,0) -- (1.9,0);
+  \draw[hint] (0,-1.6) -- (0,1.65);
+  \node[tiny, anchor=south east, fill=paper, inner sep=1.5pt] at (2.1,0.1) {A exports};
+  \node[tiny, anchor=north west, fill=paper, inner sep=1.5pt] at (0.12,1.7) {B exports};
+  \node[note, text=brandblue] at (-0.3,0.3) {\textbf{feasible}};
+  \node[tiny, text=pypsared, anchor=north west] at (0.85,-0.6) {\textbf{line AB}};
+\end{scope}
+\node[note, anchor=north west, text width=4.2cm] at (2*\cw+0.9,2.25) {One edge per line and direction.};
+
+% ---------------------------------------------------------------- the rule
+\node[anchor=west, font=\fontsize{11}{13}\selectfont] at (0.3,0.68) {$\sum_{z}$ \textcolor{pypsared}{PTDF$_z$} $\cdot$ NP$_z$ $\;\le\;$ \textcolor{brandblue}{RAM}};
+\node[small, anchor=west, text=muted] at (0.3,0.2) {for every critical line; NP$_z$ is the net export of zone $z$};
+\end{canvas}
+\end{document}

@@ -1,0 +1,42 @@
+% The agentic modelling loop for a PyPSA-Eur study with human checkpoints and failure modes.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+% step: index, icon, title, description
+\newcommand{\step}[4]{%
+  \node[bubble, minimum size=1.05cm] (s#1) at (1.25+#1*2.5,4.75) {};
+  \node[icon] at (s#1) {#2};
+  \node[small, anchor=north, align=center, text width=2.3cm] at (1.25+#1*2.5,4.05) {\textbf{#3}\\ #4};}
+
+\step{0}{\faIcon{question}}{Question}{and the smallest model that answers it}
+\step{1}{\faIcon{sliders-h}}{Config}{\code{config.yaml}\\ \code{scenarios.yaml}}
+\step{2}{\faIcon{server}}{Run}{Snakemake on the cluster: submit, monitor}
+\step{3}{\faIcon{search}}{Check}{logs, load shedding, plausibility}
+\step{4}{\faIcon{chart-bar}}{Figures}{plots, tables, numbers from files}
+\step{5}{\faIcon{book}}{Logbook}{done, insights, decisions, next}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,4}{ \draw[flowblue] (s\i) -- (s\j); }
+
+% loop back from check to config
+\draw[flow, draw=muted, rounded corners=0.2cm] (s3.north) -- ++(0,0.45) -| (s1.north);
+\node[tiny, anchor=south] at (6.25,5.78) {fix and rerun};
+
+% human checkpoints
+\node[tagred] (c1) at (2.5,6.2) {\faIcon{user}\; you approve the plan};
+\draw[hint, draw=pypsared] (c1.south) -- (2.5,4.9);
+\node[tagred] (c2) at (10,6.2) {\faIcon{user}\; you review the results};
+\draw[hint, draw=pypsared] (c2.south) -- (10,4.9);
+
+% failure modes
+\fill[card] (0,0) rectangle (15,2.55);
+\node[heading] at (0.3,2.3) {What goes wrong, and what helps};
+\foreach \x/\i/\t/\d in {
+  0.3/\faIcon{dice}/{Invented numbers}/{Take every number from a result file.},
+  5.2/\faIcon{band-aid}/{Silent workarounds}/{Ask for errors, not fallbacks. Read the diff.},
+  10.1/\faIcon{battery-full}/{Context overflow}/{Write the logbook, then start a fresh session.}}{
+  \node[icon, text=pypsared] at (\x+0.35,1.15) {\i};
+  \node[subheading] at (\x+0.85,1.6) {\t};
+  \node[body, text width=3.7cm, text=muted] at (\x+0.85,1.2) {\d};
+}
+\end{canvas}
+\end{document}

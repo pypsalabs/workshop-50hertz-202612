@@ -1,0 +1,92 @@
+# Two networks for a two-stage redispatch study of Germany.
+# Overrides for PyPSA-Eur v2026.11.1. The scenarios in
+# configs/redispatch/scenarios.yaml set the two spatial resolutions.
+# PyPSA-Eur builds and solves both; the redispatch stage itself is own code.
+#
+#   snakemake -call solve_networks --configfile <path>/redispatch.yaml
+
+run:
+  name: [nodal, zonal]
+  scenarios:
+    enable: true
+    file: config/scenarios.redispatch.yaml  # copy of configs/redispatch/scenarios.yaml
+
+planning_horizons: 2025
+
+# Two weeks for a first test. Start on the first day of a month if
+# conventional: dynamic_fuel_price is on (v2026.11.1, fixed by PR 2466).
+snapshots:
+  start: "2024-02-01 00:00"
+  end: "2024-02-14 23:00"
+
+atlite:
+  default_cutout: europe-2024-sarah3-era5
+
+sector:
+  enabled: false
+
+co2_budget:
+  upper:
+
+# Germany and its electrical neighbours.
+countries: [AT, BE, CH, CZ, DE, DK, FR, LU, NL, 'NO', PL, SE]
+
+electricity:
+  base_network: osm
+  transmission_limit: v1.0
+  extendable_carriers:
+    Generator: []
+    StorageUnit: []
+    Store: []
+    Link: []
+  renewable_carriers: [solar, onwind, offwind-ac, hydro]
+  estimate_renewable_capacities:
+    year: 2024
+  estimate_battery_capacities: true
+
+# Today's grid only.
+lines:
+  s_max_pu: 0.7  # 30 % of each rating stays free as a proxy for N-1 security
+  under_construction: remove
+
+links:
+  under_construction: remove
+
+transmission_projects:
+  enable: false
+
+clustering:
+  build_bidding_zones:
+    remove_islands: true
+  # The same plant units must exist in both networks: aggregate as little
+  # as possible, and in the same way.
+  exclude_carriers: [nuclear, lignite, coal, CCGT, OCGT, oil, biomass, waste]
+
+conventional:
+  dynamic_fuel_price: false
+  estimate_efficiencies:
+    enable: true
+
+costs:
+  year: 2025
+  emission_prices:
+    enable: true
+    co2: 65  # EUR/t, own assumption for the test
+
+renewable:
+  onwind:
+    excluder_resolution: 500
+  offwind-ac:
+    excluder_resolution: 500
+  solar:
+    excluder_resolution: 500
+
+solving:
+  options:
+    load_shedding:
+      enable: true
+      default_cost: 3000
+    transmission_losses: false
+  solver:
+    name: highs
+    options: highs-default

@@ -1,0 +1,51 @@
+% What can be changed about the grid, and what is coming.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{3.525}\def\top{6.5}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  yaml/.style = {codeline, fill=white, anchor=south west},
+}
+\foreach \i/\t in {0/{Voltage levels}, 1/{Transformers}, 2/{Planned lines}, 3/{Official data}}{
+  \fill[card] (\i*\cw+\i*0.3,0) rectangle ++(\cw,\top);
+  \node[heading] at (\i*\cw+\i*0.3+0.25,\top-0.28) {\t};
+}
+% ---------------------------------------------------------------- voltage levels
+\begin{scope}[shift={(0.25,0)}]
+  \foreach \y/\v/\c in {5.3/{380 kV}/brandblue, 4.85/{220 kV}/brandblue, 4.4/{110 kV}/pypsared, 3.95/{63 kV}/pypsared}{
+    \draw[\c, line width=1.6pt, line cap=round] (0,\y) -- (1.5,\y);
+    \node[note, anchor=west, text=\c] at (1.7,\y) {\v};
+  }
+  \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Default: 220 kV and above. Lower levels are \textbf{experimental} and need a fresh build.};
+  \node[yaml] at (0,0.3) {electricity:\\ \ voltages: [110.,\\ \ \ \ 220., 380., ...]};
+\end{scope}
+% ---------------------------------------------------------------- transformers
+\begin{scope}[shift={(\cw+0.55,0)}]
+  \draw[brandblue, line width=1.6pt, line cap=round] (0,5.2) -- (1.05,5.2) (1.95,5.2) -- (3.0,5.2);
+  \foreach \x in {1.38,1.62}{ \draw[pypsared, fill=paper, line width=0.9pt] (\x,5.2) circle (0.2); }
+  \node[tiny, anchor=north] at (0.5,5.05) {380 kV}; \node[tiny, anchor=north] at (2.5,5.05) {220 kV};
+  \draw[ink!30, line width=1.6pt, line cap=round] (0,4.2) -- (3.0,4.2);
+  \node[tiny, anchor=north] at (1.5,4.05) {default: all as 380 kV};
+  \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Keep voltage levels and transformers. Works best without clustering.};
+  \node[yaml] at (0,0.3) {clustering:\\ \ simplify\_network:\\ \ \ \ to\_380: false};
+\end{scope}
+% ---------------------------------------------------------------- planned lines
+\begin{scope}[shift={(2*\cw+0.85,0)}]
+  \draw[brandblue, line width=1.6pt, line cap=round] (0,4.3) -- (1.2,5.3) -- (3.0,4.9);
+  \draw[pypsared, line width=1.6pt, line cap=round, dash pattern=on 4pt off 3pt] (0,4.3) -- (3.0,4.9);
+  \foreach \p in {(0,4.3), (1.2,5.3), (3.0,4.9)}{ \fill[ink] \p circle (0.08); }
+  \node[tiny, text=pypsared, anchor=north] at (1.6,4.3) {under construction};
+  \node[note, anchor=north west, text width=3.0cm] at (0,3.6) {Projects from the TYNDP and the German grid plan, selected by status.};
+  \node[yaml] at (0,0.3) {transmission\_projects:\\ \ enable: true\\ \ status: [confirmed]};
+\end{scope}
+% ---------------------------------------------------------------- upcoming
+\begin{scope}[shift={(3*\cw+1.15,0)}]
+  \node[tagred, anchor=west] at (0,5.4) {OPEN PR};
+  \node[note, anchor=north west, text width=3.0cm] at (0,5.05) {\textbf{JAO static grid model}: published line impedances and ratings, matched to the OSM lines.};
+  \node[note, anchor=north west, text width=3.0cm] at (0,2.8) {\textbf{TYNDP 2026} projects replace the 2020 list.};
+  \node[note, anchor=north west, text width=3.0cm, text=muted] at (0,1.55) {Own grid tables: there is no switch yet. See the page for two routes.};
+\end{scope}
+\end{canvas}
+\end{document}

@@ -1,0 +1,71 @@
+% What the user controls: configuration, prompting and a clean context window.
+% Redrawn after L. Trippe and L. Franken, PyPSA x AI Workshop 2026 (CC BY 4.0).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\bot{0.6}\def\top{6.45}
+
+% list card: x, width, icon, heading, subtitle, items
+\newcommand{\listcard}[6]{%
+\begin{scope}[shift={(#1,0)}]
+  \fill[card] (0,\bot) rectangle (#2,\top);
+  \node[icon] at (0.5,\top-0.5) {#3};
+  \node[heading] at (0.95,\top-0.3) {#4};
+  \node[tiny, anchor=north west] at (0.3,\top-1.0) {#5};
+  \foreach \t [count=\i from 0] in {#6}{
+    \fill[white, rounded corners=0.08cm] (0.3,\top-2.3-\i*0.95) rectangle ++(#2-0.6,0.8);
+    \node[body, anchor=west, text width=#2cm-1cm] at (0.5,\top-1.9-\i*0.95) {\t};
+  }
+\end{scope}}
+
+\listcard{0}{4.1}{\faIcon{cog}}{Configuration}{what the agent finds first}{
+  {\code{CLAUDE.md} or \code{AGENTS.md}},
+  {project files, docs, release notes},
+  {skills and tools},
+  {permissions: what it may run}}
+
+\listcard{4.4}{4.1}{\faIcon{comment-dots}}{Prompting}{what you write every turn}{
+  {the task and its goal},
+  {the files and pages to read},
+  {the check that says it is done},
+  {``make a plan first, then ask me''}}
+
+% ---------------------------------------------------------------- clean window
+\begin{scope}[shift={(8.8,0)}]
+  \fill[card] (0,\bot) rectangle (6.2,\top);
+  \node[icon] at (0.5,\top-0.5) {\faIcon{broom}};
+  \node[heading] at (0.95,\top-0.3) {A clean window};
+  \node[tiny, anchor=north west] at (0.3,\top-1.0) {one task per session, hand over a file};
+
+  \node[subheading] at (0.3,\top-1.55) {One long session};
+  \fill[faint] (0.3,\top-2.55) rectangle ++(0.5,0.5);
+  \fill[brandblue!60] (0.83,\top-2.55) rectangle ++(2.4,0.5);
+  \fill[brandblue] (3.26,\top-2.55) rectangle ++(1.0,0.5);
+  \fill[pypsared] (4.29,\top-2.55) rectangle ++(1.6,0.5);
+  \node[tiny, text=white] at (2.03,\top-2.3) {research};
+  \node[tiny, text=white] at (3.76,\top-2.3) {plan};
+  \node[tiny, text=white] at (5.09,\top-2.3) {implement};
+
+  \node[subheading] at (0.3,\top-3.0) {Split sessions};
+  \fill[faint] (0.3,\top-4.0) rectangle ++(0.5,0.5);
+  \fill[brandblue!60] (0.83,\top-4.0) rectangle ++(2.4,0.5);
+  \node[tiny, text=white] at (2.03,\top-3.75) {research};
+  \node[tiny, anchor=west] at (3.4,\top-3.75) {$\rightarrow$ writes \code{notes.md}};
+  \fill[faint] (0.3,\top-4.6) rectangle ++(0.5,0.5);
+  \fill[ink] (0.83,\top-4.6) rectangle ++(0.75,0.5);
+  \fill[brandblue] (1.61,\top-4.6) rectangle ++(1.0,0.5);
+  \node[tiny, text=white] at (1.2,\top-4.35) {notes};
+  \node[tiny, text=white] at (2.11,\top-4.35) {plan};
+  \node[tiny, anchor=west] at (3.4,\top-4.35) {$\rightarrow$ writes \code{plan.md}};
+  \fill[faint] (0.3,\top-5.2) rectangle ++(0.5,0.5);
+  \fill[ink] (0.83,\top-5.2) rectangle ++(0.75,0.5);
+  \fill[pypsared] (1.61,\top-5.2) rectangle ++(1.6,0.5);
+  \node[tiny, text=white] at (1.2,\top-4.95) {plan};
+  \node[tiny, text=white] at (2.41,\top-4.95) {implement};
+  \node[tiny, anchor=west] at (3.4,\top-4.95) {no detours};
+\end{scope}
+
+\node[tiny, anchor=south west] at (0,0) {Redrawn after L.\ Trippe and L.\ Franken, PyPSA x AI Workshop, Stuttgart 2026 (CC BY 4.0)};
+\end{canvas}
+\end{document}

@@ -1,0 +1,51 @@
+% Four ways to reduce the number of time steps, shown on one stylised day.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{codeline/.append style = {fill=white}}
+\def\w{0.27}\def\hs{1.25}
+% hourly values of the stylised series
+\def\hourly{0/0.30, 1/0.28, 2/0.25, 3/0.27, 4/0.35, 5/0.50, 6/0.70, 7/0.85, 8/0.90, 9/0.80, 10/0.60, 11/0.45,
+  12/0.40, 13/0.42, 14/0.50, 15/0.65, 16/0.85, 17/0.95, 18/0.90, 19/0.70, 20/0.50, 21/0.40, 22/0.34, 23/0.30}
+\newcommand{\ghost}{\foreach \i/\h in \hourly { \fill[brandblue!16] (\i*\w,0) rectangle ++(\w-0.04,\h*\hs); }}
+% card: column, row, title, code, note
+\newcommand{\methodcard}[5]{%
+  \begin{scope}[shift={(#1*7.65,#2*3.4)}]
+    \fill[card] (0,0) rectangle (7.35,3.1);
+    \node[heading] at (0.3,2.82) {#3};
+    \node[tiny, anchor=north east] at (7.05,2.78) {#5};
+    \node[codeline] at (0.3,2.05) {#4};
+  \end{scope}}
+
+\methodcard{0}{1}{Hourly}{clustering: temporal: averaging: false}{24 steps per day}
+\methodcard{1}{1}{Averaging}{clustering: temporal: averaging: 3h}{8 equal blocks}
+\methodcard{0}{0}{Segmentation}{clustering: temporal: segmentation: 2920}{blocks follow the changes}
+\methodcard{1}{0}{Short window}{snapshots: \{start: 2013-03-01, end: 2013-03-14\}}{full detail, part of the year}
+
+% hourly
+\begin{scope}[shift={(0.45,3.7)}]
+  \foreach \i/\h in \hourly { \fill[brandblue] (\i*\w,0) rectangle ++(\w-0.04,\h*\hs); }
+\end{scope}
+% averaging over 3 hours
+\begin{scope}[shift={(8.1,3.7)}]
+  \ghost
+  \foreach \i/\h in {0/0.277, 3/0.373, 6/0.817, 9/0.617, 12/0.440, 15/0.817, 18/0.700, 21/0.347}{
+    \fill[brandblue] (\i*\w,0) rectangle ++(3*\w-0.04,\h*\hs); }
+\end{scope}
+% segmentation: start hour, length, mean
+\begin{scope}[shift={(0.45,0.3)}]
+  \ghost
+  \foreach \i/\k/\h in {0/4/0.275, 4/2/0.425, 6/4/0.813, 10/2/0.525, 12/3/0.440, 15/1/0.650, 16/4/0.850, 20/4/0.385}{
+    \fill[brandblue] (\i*\w,0) rectangle ++(\k*\w-0.04,\h*\hs); }
+\end{scope}
+% short window
+\begin{scope}[shift={(8.1,0.3)}]
+  \foreach \i/\h in \hourly {
+    \ifnum\i>5 \ifnum\i<12 \fill[pypsared] (\i*\w,0) rectangle ++(\w-0.04,\h*\hs);
+    \else \fill[brandblue!16] (\i*\w,0) rectangle ++(\w-0.04,\h*\hs); \fi
+    \else \fill[brandblue!16] (\i*\w,0) rectangle ++(\w-0.04,\h*\hs); \fi }
+  \draw[pypsared, line width=0.6pt] (6*\w-0.06,-0.08) -- (12*\w+0.02,-0.08);
+\end{scope}
+\end{canvas}
+\end{document}

@@ -1,0 +1,43 @@
+% Redispatch benchmark for Germany against observed volumes (Bundesnetzagentur), and the levers.
+% Model: own benchmark, one German zone, 200 nodes, hourly; German units, TWh per year.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\top{6.5}
+\tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}}
+
+% ---------------------------------------------------------------- volumes
+\fill[card] (0,0) rectangle (7.3,\top);
+\node[heading] at (0.3,\top-0.28) {Redispatch volume in Germany (TWh)};
+\def\s{0.105}\def\b{1.15}
+\draw[ink, line width=0.5pt] (0.5,\b) -- (6.9,\b);
+\foreach \x/\obs/\mod/\l in {0.8/12.9/30.0/up, 2.2/17.3/32.5/down, 4.0/15.2/27.7/up, 5.4/19.1/37.1/down}{
+  \fill[ink!30] (\x,\b) rectangle ++(0.5,\obs*\s);
+  \fill[pypsared] (\x+0.55,\b) rectangle ++(0.5,\mod*\s);
+  \node[small, anchor=south, text=muted] at (\x+0.25,\b+\obs*\s+0.03) {\obs};
+  \node[small, anchor=south, text=pypsared] at (\x+0.8,\b+\mod*\s+0.03) {\textbf{\mod}};
+  \node[small, anchor=north, text height=1.5ex, text depth=0.4ex] at (\x+0.52,\b-0.06) {\l};
+}
+\node[subheading, anchor=north] at (2.02,0.62) {2024};
+\node[subheading, anchor=north] at (5.22,0.62) {2023};
+\fill[ink!30] (0.5,5.42) rectangle ++(0.22,0.22); \node[small, anchor=west] at (0.8,5.53) {observed};
+\fill[pypsared] (2.3,5.42) rectangle ++(0.22,0.22); \node[small, anchor=west, text=pypsared] at (2.6,5.53) {\textbf{model}};
+
+% ---------------------------------------------------------------- levers
+\begin{scope}[shift={(7.6,0)}]
+  \fill[card] (0,0) rectangle (7.4,\top);
+  \node[heading] at (0.3,\top-0.28) {What moves the result (2024)};
+  \foreach \y/\i/\t/\d in {
+    5.15/\faGripLines/{Line limit}/{Full ratings, not 70\,\%: 19 up, 16 down.},
+    3.9/\faBalanceScale/{Volume penalty}/{Without it, 52 up: the market is redone.},
+    2.65/\faWind/{Curtailment}/{Penalty lifts it from 10 to 24; observed 9.},
+    1.4/\faBolt/{Cost of load shedding}/{Too low, and it beats moving plants.}}{
+    \node[bubble, minimum size=0.8cm] at (0.8,\y) {};
+    \node[icon, text=pypsared, font=\fontsize{10}{10}\selectfont] at (0.8,\y) {\i};
+    \node[anchor=west, font=\fontsize{8}{10.5}\selectfont, text width=5.7cm] at (1.4,\y) {\textbf{\t}\\ \textcolor{muted}{\d}};
+  }
+  \node[tiny, anchor=west] at (0.3,0.4) {Cost fits better: 2.4 against 3.3 bn EUR observed (2023).};
+\end{scope}
+\end{canvas}
+\end{document}

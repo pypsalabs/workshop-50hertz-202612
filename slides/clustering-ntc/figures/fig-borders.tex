@@ -1,0 +1,20 @@
+% Summed line ratings against TYNDP NTCs on the German borders.
+% Chart: border-capacities.pdf from plot_clustering.py.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\usepackage{graphicx}
+\begin{document}
+\graphicspath{{figures/}{./}}
+\begin{canvas}
+\tikzset{note/.style = {font=\fontsize{8}{10.4}\selectfont}, code/.style = {codeline, fill=white, font=\fontsize{6.6}{9}\selectfont\ttfamily, anchor=north west}}
+\node[anchor=north west] at (0,6.5) {\includegraphics[width=8.2cm]{border-capacities.pdf}};
+\fill[card] (9.0,3.45) rectangle (15,6.5);
+\node[heading] at (9.3,6.22) {Grey: clustered grid};
+\node[note, anchor=north west, text width=5.4cm] at (9.3,5.65) {One node per bidding zone from the OpenStreetMap grid. Each border keeps the sum of its line ratings.};
+\node[code] at (9.3,4.4) {administrative: \{level: bz\}\\ lines: \{s\_max\_pu: 0.7\}};
+\fill[card] (9.0,0.3) rectangle (15,3.2);
+\node[heading, text=pypsared] at (9.3,2.92) {Red: transfer capacities};
+\node[note, anchor=north west, text width=5.4cm] at (9.3,2.35) {Net transfer capacities of the TYNDP 2024 reference grid, which includes planned lines.};
+\node[code] at (9.3,1.25) {electricity: \{base\_network: tyndp\}};
+\end{canvas}
+\end{document}

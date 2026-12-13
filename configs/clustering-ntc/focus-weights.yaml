@@ -1,0 +1,11 @@
+# 80 nodes by k-means, half of them in Germany.
+run:
+  name: focus-weights
+
+clustering:
+  mode: busmap
+  focus_weights:
+    DE: 0.5            # share of all nodes; the rest is split by load
+  cluster_network:
+    n_clusters: 80
+    algorithm: kmeans

@@ -1,0 +1,43 @@
+% Forecast errors and redispatch: market run on forecast profiles, redispatch on actual profiles.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\top{6.5}
+\tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}}
+
+% ---------------------------------------------------------------- the idea
+\fill[card] (0,2.3) rectangle (5.6,\top);
+\node[heading] at (0.3,\top-0.28) {Wind at one node};
+\begin{scope}[shift={(0.6,3.15)}]
+  \draw[ink, line width=0.5pt] (0,2.3) -- (0,0) -- (4.6,0);
+  \fill[pypsared!25] (0,0.8) .. controls (0.8,1.5) and (1.4,2.2) .. (2.3,1.7) .. controls (3.2,1.2) and (3.8,1.0) .. (4.6,1.3) -- (4.6,0.8) .. controls (3.8,0.5) and (3.3,1.6) .. (2.3,2.0) .. controls (1.4,2.2) and (0.8,1.0) .. (0,0.8);
+  \draw[muted, line width=1pt, dashed] (0,0.8) .. controls (0.8,1.5) and (1.4,2.2) .. (2.3,1.7) .. controls (3.2,1.2) and (3.8,1.0) .. (4.6,1.3);
+  \draw[brandblue, line width=1.2pt] (0,0.8) .. controls (0.8,1.0) and (1.4,2.2) .. (2.3,2.0) .. controls (3.3,1.6) and (3.8,0.5) .. (4.6,0.8);
+  \node[tiny, anchor=west, text=muted] at (3.55,1.7) {forecast};
+  \node[tiny, anchor=west, text=brandblue] at (3.25,0.45) {\textbf{actual}};
+  \node[tiny, anchor=north] at (2.3,-0.06) {hours of one day};
+\end{scope}
+
+% ---------------------------------------------------------------- three runs
+\begin{scope}[shift={(5.9,0)}]
+  \fill[card] (0,2.3) rectangle (9.1,\top);
+  \node[heading] at (0.3,\top-0.28) {Two chains, one difference};
+  \foreach \y/\a/\b/\c in {4.95/forecast/actual/pypsared, 3.5/actual/actual/brandblue}{
+    \node[stage, fill=ink!60, minimum width=2.3cm] (m) at (1.75,\y) {market run};
+    \node[stage, minimum width=2.3cm] (r) at (5.15,\y) {redispatch};
+    \draw[flow] (m) -- (r);
+    \node[tiny, anchor=north] at (1.75,\y-0.3) {on the \a};
+    \node[tiny, anchor=north] at (5.15,\y-0.3) {on the \b};
+    \draw[flow] (r) -- (7.0,\y);
+  }
+  \node[anchor=west, font=\fontsize{8.5}{10}\selectfont\bfseries, text=pypsared] at (7.1,4.95) {volume A};
+  \node[anchor=west, font=\fontsize{8.5}{10}\selectfont\bfseries, text=brandblue] at (7.1,3.5) {volume B};
+\end{scope}
+
+% ---------------------------------------------------------------- result and caveat
+\node[anchor=west, font=\fontsize{11}{13}\selectfont] at (0.3,1.55) {effect of the forecast error $=$ \textcolor{pypsared}{A} $-$ \textcolor{brandblue}{B}};
+\node[codeline] at (0.3,0.75) {n.generators\_t.p\_max\_pu = forecast \ \# run 1 \qquad = actual \ \# run 2};
+\node[small, anchor=west, text=muted] at (0.3,0.2) {An upper bound: intraday trade corrects part of the error before redispatch starts.};
+\end{canvas}
+\end{document}

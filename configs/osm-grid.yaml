@@ -1,0 +1,41 @@
+# Choose the grid dataset and its voltage levels.
+# Overrides for PyPSA-Eur v2026.11.1; all other settings keep their defaults.
+#
+#   snakemake -call resources/osm-grid/networks/base.nc --configfile <path>/osm-grid.yaml
+#   snakemake -call resources/osm-grid/maps/base_network.pdf --configfile <path>/osm-grid.yaml
+
+run:
+  name: osm-grid
+
+countries: [DE]
+
+sector:
+  enabled: false
+
+electricity:
+  base_network: osm
+  # Default: 220 kV and above. Lower levels need a network built from raw
+  # OpenStreetMap data (`source: build` below) and are experimental.
+  voltages: [220., 300., 330., 380., 400., 500., 750.]
+  # voltages: [110., 220., 300., 330., 380., 400., 500., 750.]
+
+data:
+  osm:
+    # archive: prebuilt network from data.pypsa.org (same files as on Zenodo)
+    # primary: prebuilt network from Zenodo
+    # build:   query OpenStreetMap now (slow; use with `version: unknown`)
+    source: archive
+    version: "0.8"  # pin a version for reproducible results; `latest` follows updates
+
+# Planned lines from the TYNDP and the German grid development plan.
+transmission_projects:
+  enable: true
+  status: [under_construction, in_permitting, confirmed]
+
+clustering:
+  simplify_network:
+    # true: map all lines to 380 kV and remove transformers (default).
+    # false: keep voltage levels and transformers; use with `n_clusters: all`.
+    to_380: true
+  cluster_network:
+    n_clusters: 50

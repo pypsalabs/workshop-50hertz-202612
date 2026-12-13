@@ -1,0 +1,52 @@
+% SLURM: laptop, login node and compute nodes; Snakemake submits each rule as a job.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\bot{2.3}\def\top{6.45}
+\tikzset{
+  node box/.style = {rounded corners=0.06cm, fill=brandblue!18, minimum width=1.5cm, minimum height=0.62cm, font=\fontsize{6.5}{7.5}\selectfont, text=brandblue, align=center},
+  job/.style = {node box, fill=pypsared, text=white},
+}
+
+% ---------------------------------------------------------------- laptop
+\node[bubble, minimum size=1.3cm] (pc) at (1.1,4.7) {};
+\node[icon, font=\fontsize{15}{15}\selectfont] at (1.1,4.7) {\faLaptop};
+\node[subheading, anchor=north, align=center] at (1.1,3.85) {Your laptop};
+\node[tiny, anchor=north, align=center] at (1.1,3.5) {edit, inspect results};
+
+% ---------------------------------------------------------------- login node
+\fill[card] (3.3,\bot) rectangle (8.2,\top);
+\node[icon] at (3.75,\top-0.5) {\faTerminal};
+\node[heading] at (4.15,\top-0.28) {Login node};
+\node[body, text width=4.3cm] at (3.6,5.5) {Snakemake runs here, inside \textbf{tmux}, and only hands out work.};
+\node[codeline, fill=white] at (3.6,4.05) {tmux new -s run\\ snakemake -{}-profile\\ \ \ profiles/slurm};
+\node[codeline, fill=white] at (3.6,2.85) {squeue -{}-me};
+\node[tiny, anchor=west] at (5.4,2.85) {jobs in the queue};
+\draw[flowblue] (pc.east) -- node[above=2pt, small, text=brandblue] {ssh} (3.25,4.7);
+
+% ---------------------------------------------------------------- compute nodes
+\fill[card] (9.6,\bot) rectangle (15,\top);
+\node[icon] at (10.05,\top-0.5) {\faServer};
+\node[heading] at (10.45,\top-0.28) {Compute nodes};
+\foreach \r in {0,1,2}{ \foreach \c in {0,1,2}{
+  \node[node box] at (10.75+\c*1.65, 5.2-\r*0.78) {};
+}}
+\node[job] at (10.75, 5.2) {network};
+\node[job] at (12.4, 5.2) {profiles};
+\node[job] at (10.75, 4.42) {profiles};
+\node[job, fill=pypsared!70] at (14.05, 4.42) {solve};
+\node[job, fill=pypsared!70] at (12.4, 3.64) {solve};
+\node[tiny, anchor=west, text width=5.0cm] at (9.95,2.78) {one job per rule, with its own CPUs, memory and time};
+\draw[flowblue] (8.25,4.7) -- node[above=2pt, small, text=brandblue] {sbatch} (9.55,4.7);
+
+% ---------------------------------------------------------------- shared file system
+\fill[brandblue, rounded corners=0.1cm] (3.3,1.45) rectangle (15,2.05);
+\node[text=white, font=\fontsize{7.5}{9}\selectfont\bfseries] at (9.15,1.75) {\faIcon{hdd}\ \ shared file system: data/ \ resources/ \ results/};
+
+% ---------------------------------------------------------------- profile
+\node[codeline] at (0,0.6) {executor: cluster-generic};
+\node[codeline] at (4.3,0.6) {default-resources: \{mem\_mb: 6000, runtime: 2h, partition: standard\}};
+\node[tiny, anchor=west] at (0.08,0.12) {profiles/slurm/config.yaml: how to submit a job, and what a rule gets if it asks for nothing};
+\end{canvas}
+\end{document}

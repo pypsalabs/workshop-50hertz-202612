@@ -1,0 +1,42 @@
+# Solver setup for a dispatch model with HiGHS and a rolling horizon.
+# Overrides for PyPSA-Eur v2026.11.1; all other settings keep their defaults.
+# Use it on top of your own configuration:
+#
+#   snakemake -call solve_networks --configfile config/config.yaml <path>/solving.yaml
+
+solving:
+  solver:
+    name: highs
+    options: highs-default  # interior point, no crossover; try highs-hipo for large models
+
+  options:
+    # Rolling horizon: solve windows of `horizon` snapshots one after another.
+    # Each window keeps its first `horizon - overlap` snapshots.
+    rolling_horizon: true
+    horizon: 168
+    overlap: 24
+
+    # Conditioning
+    noisy_costs: true     # small random cost differences break ties between equal plants
+    clip_p_max_pu: 0.01   # set availability below 1 % to zero: no tiny coefficients
+    load_shedding:
+      enable: true
+      default_cost: 10000  # EUR/MWh; high, but not orders of magnitude above other costs
+
+    # Coarse loss approximation: few extra rows per line.
+    transmission_losses:
+      mode: secants
+      atol: 15
+      rtol: 0.5
+
+  # Presets are sets of solver options. Override single values of a preset
+  # here; the names are HiGHS option names. These are the default values.
+  solver_options:
+    highs-default:
+      ipm_optimality_tolerance: 1.0e-04      # looser is faster and less exact
+      primal_feasibility_tolerance: 1.0e-05
+      dual_feasibility_tolerance: 1.0e-05
+      small_matrix_value: 1.0e-06            # matrix entries below this are dropped
+
+  mem_mb: 16000   # memory reserved for the solve rule
+  runtime: 6h

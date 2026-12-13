@@ -1,0 +1,63 @@
+% PyPSA: two-stage stochastic optimisation with CVaR (v1.0).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  stagenode/.style = {circle, draw=ink, fill=white, line width=0.8pt, minimum size=3.2mm},
+  leaf/.style = {circle, fill=brandblue, minimum size=3.2mm},
+  big/.style = {font=\fontsize{8.5}{10.5}\selectfont},
+}
+
+% ---------------------------------------------------------------- scenario tree
+\node[heading] at (0,6.45) {Two stages};
+\node[stagenode] (a) at (0.5,4.0) {};
+\node[stagenode] (b) at (2.5,4.0) {};
+\draw[line width=1.4pt, draw=brandblue] (a) -- (b);
+\foreach \n/\y/\p/\t/\c in {s1/5.3/50\,\%/Baseline/brandblue, s2/4.0/40\,\%/Gas crisis/brandblue, s3/2.7/10\,\%/Volcano/pypsared}{
+  \node[leaf, fill=\c] (\n) at (4.2,\y) {};
+  \draw[line width=0.9pt, draw=\c] (b) -- (\n);
+  \node[big, anchor=west, text=\c] at (4.45,\y) {\textbf{\t}\ \ \p};
+}
+\node[big, anchor=south, align=center, text=brandblue] at (1.5,4.25) {\textbf{invest once}};
+\node[small, anchor=north, align=center, text=muted] at (1.5,3.8) {before the\\ outcome is known};
+\node[big, anchor=north west, text=brandblue] at (3.6,2.2) {\textbf{dispatch adapts}};
+\node[small, anchor=north west, text=muted] at (3.6,1.8) {in every scenario};
+
+% ---------------------------------------------------------------- objective
+\def\ox{6.7}
+\node[heading] at (\ox,6.45) {One objective};
+\node[anchor=base west, font=\fontsize{11}{13}\selectfont] (m) at (\ox,5.05) {min};
+\node[anchor=base west, font=\fontsize{11}{13}\selectfont, text=brandblue] (c) at ($(m.base east)+(0.25,0)$) {CAPEX};
+\node[anchor=base west, font=\fontsize{11}{13}\selectfont] (e) at ($(c.base east)+(0.1,0)$) {$+\;(1-\omega)\sum_{s} p_s\,$OPEX$_s$};
+\node[anchor=base west, font=\fontsize{11}{13}\selectfont, text=pypsared] (r) at ($(e.base east)+(0.1,0)$) {$+\;\omega\,$CVaR$_\alpha$};
+\foreach \n/\t/\c in {c/{invest once}/brandblue, e/{expected operating cost}/muted, r/{cost in the worst tail}/pypsared}{
+  \draw[\c, line width=0.5pt] ($(\n.south west)+(0.08,-0.18)$) -- ($(\n.south east)+(-0.05,-0.18)$);
+  \node[small, anchor=north, text=\c] at ($(\n.south)+(0,-0.28)$) {\t};
+}
+
+% ---------------------------------------------------------------- tail of the cost distribution
+\begin{scope}[shift={(\ox,1.45)}, xscale=1.1, yscale=1.1]
+  \def\k{3.7}
+  \fill[brandblue!18] (0,0) -- plot[domain=0:5.5, samples=60] ({0.5*\x},{\k*\x*\x*exp(-\x)}) -- (2.75,0) -- cycle;
+  \fill[pypsared!45] (2.75,0) -- plot[domain=5.5:9, samples=30] ({0.5*\x},{\k*\x*\x*exp(-\x)}) -- (4.5,0) -- cycle;
+  \draw[ink, line width=0.8pt] plot[domain=0:9, samples=90] ({0.5*\x},{\k*\x*\x*exp(-\x)});
+  \draw[ink, line width=0.5pt] (0,0) -- (4.6,0);
+  \draw[pypsared, line width=0.6pt, densely dashed] (2.75,0) -- (2.75,1.45);
+  \node[small, anchor=south, text=pypsared] at (2.75,1.5) {VaR$_\alpha$};
+  \draw[hint, draw=pypsared] (3.75,0.95) -- (3.42,0.2);
+  \node[small, anchor=south west, text=pypsared] at (3.3,0.98) {\textbf{worst $1-\alpha$}};
+  \node[small, anchor=north, text=muted] at (2.9,-0.1) {operating cost};
+\end{scope}
+
+% ---------------------------------------------------------------- the two settings
+\foreach \y/\s/\t in {3.0/{\alpha}/{how much of the tail counts}, 1.95/{\omega}/{how much weight the tail gets}}{
+  \node[bubble, draw=pypsared, minimum size=0.62cm] at (12.4,\y) {};
+  \node[font=\fontsize{10}{10}\selectfont, text=pypsared] at (12.4,\y) {$\s$};
+  \node[small, anchor=west, text width=2.2cm] at (12.9,\y) {\t};
+}
+% ---------------------------------------------------------------- syntax
+\node[codeline, anchor=south west] at (0,0.05)
+  {n.set\_scenarios(baseline=0.5, gas\_crisis=0.4, volcano=0.1)\\ n.set\_risk\_preference(alpha=0.9, omega=0.5)\\ n.optimize()};
+\end{canvas}
+\end{document}

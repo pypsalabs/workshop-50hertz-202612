@@ -1,0 +1,53 @@
+% How atol and rtol place the secant corners, and two settings to choose from.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\top{6.5}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  axis/.style = {draw=ink, line width=0.5pt},
+  yaml/.style = {anchor=north west, align=left, font=\fontsize{7.2}{9.6}\selectfont\ttfamily, text=brandblue},
+}
+% ---------------------------------------------------------------- how corners are placed
+\fill[card] (0,0) rectangle (7.6,\top);
+\node[heading] at (0.3,\top-0.28) {Where the corners go};
+\begin{scope}[shift={(0.75,1.75)}]
+  % parabola 0.12 x^2 on [0, 5.9]; corners at 0, 1, 2, 3.6, 5.9
+  \draw[axis] (0,0) -- (6.3,0);
+  \draw[axis] (0,0) -- (0,4.0);
+  \draw[draw=ink!45, line width=0.9pt] plot[domain=0:5.9, samples=60] (\x,{0.12*\x*\x});
+  \draw[draw=pypsared, line width=1.4pt, line join=round] (0,0) -- (1,0.12) -- (2,0.48) -- (3.6,1.5552) -- (5.9,4.1772);
+  \foreach \x/\y in {0/0, 1/0.12, 2/0.48, 3.6/1.5552, 5.9/4.1772}{
+    \fill[pypsared] (\x,\y) circle (0.07);
+    \draw[ctx] (\x,0) -- (\x,-0.5); }
+  % largest gap between secant and parabola, at the midpoint of the last segment
+  \draw[brandblue, line width=0.9pt] (4.75,2.7075) -- (4.75,2.8662);
+  \draw[hint, draw=brandblue] (5.55,1.9) -- (4.83,2.72);
+  \node[tiny, text=brandblue, anchor=north, align=center] at (5.6,1.85) {largest\\ error};
+  \draw[brandblue, line width=1.1pt] (0,-0.3) -- (2,-0.3);
+  \draw[pypsared, line width=1.1pt] (2,-0.3) -- (5.9,-0.3);
+  \node[note, text=brandblue, anchor=north] at (1,-0.6) {\textbf{atol}: equal steps};
+  \node[note, text=pypsared, anchor=north] at (3.95,-0.6) {\textbf{rtol}: growing steps};
+  \node[tiny, anchor=south west] at (0.1,3.75) {loss (MW)};
+  \node[tiny, anchor=south east] at (6.3,0.06) {flow (MW)};
+\end{scope}
+\node[small, text=muted, anchor=west] at (0.3,0.32) {At most \texttt{max\_segments} corners per direction (default 20).};
+
+% ---------------------------------------------------------------- two settings
+\begin{scope}[shift={(7.9,0)}]
+  \fill[card] (0,3.95) rectangle (3.4,\top);
+  \node[heading] at (0.3,\top-0.28) {Planning};
+  \node[tiny, anchor=north west] at (0.3,\top-0.72) {PyPSA-Eur default};
+  \node[yaml] at (0.3,5.25) {mode: secants\\atol: 15\\rtol: 0.5};
+  \fill[card] (3.7,3.95) rectangle (7.1,\top);
+  \node[heading] at (4.0,\top-0.28) {Loss study};
+  \node[tiny, anchor=north west] at (4.0,\top-0.72) {PyPSA default};
+  \node[yaml] at (4.0,5.25) {mode: secants\\atol: 1\\rtol: 0.1};
+
+  \node[subheading] at (0,3.55) {What the tolerances mean};
+  \node[note, anchor=north west, text width=7cm] at (0,3.1) {\textbf{atol}: largest error near zero flow, in MW per line.\\[2pt] \textbf{rtol}: largest error relative to the true loss at higher flows.\\[2pt] Tighter values add corners, and each corner adds two constraints per line and time step.};
+  \node[codeline] at (0,0.32) {losses = n.lines\_t.p0 + n.lines\_t.p1};
+\end{scope}
+\end{canvas}
+\end{document}

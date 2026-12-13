@@ -1,0 +1,40 @@
+% PyPSA roadmap: pypsa.org/roadmap and the PyPSA Taskforce candidates in five areas.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\cw{2.76}\def\pitch{3.06}
+
+% item in a column: column, row, icon, title
+\newcommand{\roaditem}[4]{%
+  \node[bubble, draw=brandblue, minimum size=0.8cm] at (#1*\pitch+0.5*\cw,5.25-#2*1.95) {};
+  \node[icon, text=pypsared, font=\fontsize{10.5}{10.5}\selectfont] at (#1*\pitch+0.5*\cw,5.25-#2*1.95) {#3};
+  \node[anchor=north, align=center, text width=2.5cm, font=\fontsize{7.5}{9}\selectfont\bfseries] at (#1*\pitch+0.5*\cw,4.73-#2*1.95) {#4};}
+
+\foreach \i/\t in {0/Uncertainty, 1/Operation, 2/Investment, 3/Grid physics, 4/Data exchange}{
+  \fill[cluster, rounded corners=0.3cm] (\i*\pitch,0) rectangle ++(\cw,6.5);
+  \node[heading, anchor=north] at (\i*\pitch+0.5*\cw,6.22) {\t};
+}
+
+\roaditem{0}{0}{\faCodeBranch}{Multi-stage stochastic}
+\roaditem{0}{1}{\faPuzzlePiece}{Decomposition}
+\roaditem{0}{2}{\faDice}{Monte Carlo and sensitivity analysis}
+
+\roaditem{1}{0}{\faExchange*}{Flow-based market coupling}
+\node[tagred, anchor=west] at (\pitch+0.5*\cw+0.3,5.65) {merged};
+\roaditem{1}{1}{\faLifeRing}{Reserve constraints}
+\roaditem{1}{2}{\faPowerOff}{Unit commitment extensions}
+
+\roaditem{2}{0}{\faHourglassEnd}{Early retirement}
+\roaditem{2}{1}{\faTools}{Retrofit}
+\roaditem{2}{2}{\faChartLine}{Technology learning}
+
+\roaditem{3}{0}{\faBurn}{Gas flow by pressure}
+\roaditem{3}{1}{\faHome}{Distribution grid power flow}
+\roaditem{3}{2}{\faIcon{sliders-h}}{Grid enhancing technologies}
+
+\roaditem{4}{0}{\faFileImport}{Importers for standard formats}
+\roaditem{4}{1}{\faPlug}{Hand-over to power flow tools}
+\roaditem{4}{2}{\faCloud}{Lazy, cloud-ready files}
+\end{canvas}
+\end{document}

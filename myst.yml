@@ -1,53 +1,78 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  title: PyPSA Workshop TenneT
+  title: PyPSA-Eur Workshop 50Hertz
   authors:
   - name: Fabian Neumann
-  - name: Iegor Riepin
   license: CC-BY-4.0
   open_access: true
   copyright: "2026"
-  github: pypsalabs/workshop-tennet-202612
-  settings:
-    output_matplotlib_strings: remove
+  github: pypsalabs/workshop-50hertz-202612
   # Slide-deck PDFs, copied verbatim into the built site (dev server and HTML
   # export). Each entry lands at the site root under its basename, so a single
-  # source file is published at both /<file>.pdf and /tennet/<file>.pdf — the two
+  # source file is published at both /<file>.pdf and /50hertz/<file>.pdf — the two
   # places where the slide pages' iframes resolve `../<file>.pdf`, depending on
   # whether the page URL carries a trailing slash (GitHub Pages redirects to
-  # `/tennet/<page>/`; the dev server and in-site navigation use `/tennet/<page>`).
+  # `/50hertz/<page>/`; the dev server and in-site navigation use `/50hertz/<page>`).
   static_files:
-  - public/tennet
-  - public/tennet/PyPSA-TenneT.pdf
-  - public/tennet/PyPSA-Eur-TenneT.pdf
-  - public/tennet/PyPSA-AI-TenneT.pdf
-  - public/tennet/pypsa-slides.pdf
-  # The sidebar follows the agenda in tennet/intro.md. "Day" entries are plain
-  # labels; workshop.css draws a line from each label along the pages below it.
+  - public/50hertz
+  - public/50hertz/developments.pdf
+  - public/50hertz/workflow.pdf
+  - public/50hertz/custom-data.pdf
+  - public/50hertz/osm-grid.pdf
+  - public/50hertz/clustering-ntc.pdf
+  - public/50hertz/power-flow-losses.pdf
+  - public/50hertz/market-modelling.pdf
+  - public/50hertz/flow-based.pdf
+  - public/50hertz/redispatch.pdf
+  - public/50hertz/solving.pdf
+  - public/50hertz/temporal-aggregation.pdf
+  - public/50hertz/weather-years.pdf
+  - public/50hertz/forecasts.pdf
+  - public/50hertz/stochastic.pdf
+  - public/50hertz/ai.pdf
+  - public/50hertz/ai-context-engineering.pdf
+  - public/50hertz/visualisation.pdf
+  - public/50hertz/pypsa-eur-overview.pdf
+  # One page per topic block; the groups are plain labels. Blocks are
+  # independent, so they can be covered in any order.
   toc:
-  - file: tennet/intro.md
-  - file: tennet/setup.md
-  - title: Day 1
-    children: []
-  - file: tennet/pypsa-ecosystem.md
-  - file: tennet/01-pypsa-intro.ipynb
-  - file: tennet/02-pypsa-dispatch-problems.ipynb
-  - file: tennet/03-pypsa-sectors-expansion.ipynb
-  - file: tennet/04-pypsa-stochastic.ipynb
-  - title: Day 2
-    children: []
-  - file: tennet/pypsa-eur-model.md
-  - file: tennet/other-topics.md
-  - file: tennet/pypsa-ai.md
-  - file: tennet/annex-python.ipynb
-  - file: tennet/annex-pandas.ipynb
+  - file: 50hertz/intro.md
+  - title: Workflow and data
+    children:
+    - file: 50hertz/developments.md
+    - file: 50hertz/workflow.md
+    - file: 50hertz/custom-data.md
+  - title: Grid
+    children:
+    - file: 50hertz/osm-grid.md
+    - file: 50hertz/clustering-ntc.md
+    - file: 50hertz/power-flow-losses.md
+  - title: Market and operation
+    children:
+    - file: 50hertz/market-modelling.md
+    - file: 50hertz/flow-based.md
+    - file: 50hertz/redispatch.md
+  - title: Solving
+    children:
+    - file: 50hertz/solving.md
+    - file: 50hertz/temporal-aggregation.md
+  - title: Weather and uncertainty
+    children:
+    - file: 50hertz/weather-years.md
+    - file: 50hertz/forecasts.md
+    - file: 50hertz/stochastic.md
+  - title: Tools
+    children:
+    - file: 50hertz/ai.md
+    - file: 50hertz/visualisation.md
+    - file: 50hertz/pypsa-eur-overview.md
 site:
   options:
-    logo: tennet/logo-primary-light.svg
-    logo_dark: tennet/logo-primary-dark.svg
+    logo: 50hertz/logo-primary-light.svg
+    logo_dark: 50hertz/logo-primary-dark.svg
     folders: true
-    style: tennet/workshop.css
+    style: 50hertz/workshop.css
     hide_authors: true
   # Pinned: newer book-theme releases need a newer mystmd than pixi.lock provides.
   template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip

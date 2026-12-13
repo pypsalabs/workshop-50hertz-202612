@@ -1,0 +1,55 @@
+% Levers for a realistic market dispatch: available as config in PyPSA-Eur v2026.11.1, or own code and data.
+% The order is the author's judgement from a benchmark of Germany, not a measured ranking.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\top{6.5}
+\tikzset{
+  row/.style = {anchor=west, font=\fontsize{8}{9.5}\selectfont},
+  key/.style = {anchor=east, font=\fontsize{6.8}{8.3}\selectfont\ttfamily, text=brandblue},
+}
+
+% ---------------------------------------------------------------- config
+\fill[card] (0,0.75) rectangle (8.2,\top);
+\node[heading] at (0.3,\top-0.28) {A setting in the config};
+\foreach \t/\k [count=\i] in {
+  {Fuel and CO\textsubscript{2} prices over time}/{dynamic\_fuel\_price},
+  {Zones and trade limits (NTC)}/{base\_network: tyndp},
+  {Plants as units, by efficiency}/{exclude\_carriers},
+  {Minimum load, start-up cost}/{unit\_commitment},
+  {Reservoirs follow the season}/{flatten\_dispatch},
+  {Limited foresight}/{rolling\_horizon},
+  {Reserve held back}/{operational\_reserve}}{
+  \pgfmathsetmacro\y{5.95-\i*0.66}
+  \fill[white, rounded corners=0.08cm] (0.3,\y-0.24) rectangle (7.9,\y+0.24);
+  \node[iconsmall, text=brandblue] at (0.62,\y) {\faCheck};
+  \node[row] at (0.95,\y) {\t};
+  \node[key] at (7.75,\y) {\k};
+}
+
+% ---------------------------------------------------------------- own code
+\begin{scope}[shift={(8.5,0)}]
+  \fill[card] (0,0.75) rectangle (6.5,\top);
+  \node[heading] at (0.3,\top-0.28) {Own code or data};
+  \foreach \t/\d [count=\i] in {
+    {Outages and maintenance}/{},
+    {Must-run of CHP and biogas}/{},
+    {Flow-based trade limits}/{},
+    {Water values}/{},
+    {Subsidies in the bids}/{},
+    {Mix of PV orientations}/{},
+    {Unit data from registers}/{}}{
+    \pgfmathsetmacro\y{5.95-\i*0.66}
+    \fill[white, rounded corners=0.08cm] (0.3,\y-0.24) rectangle (6.2,\y+0.24);
+    \node[iconsmall, text=pypsared] at (0.62,\y) {\faWrench};
+    \node[row] at (0.95,\y) {\t};
+  }
+  \node[key, text=pypsared] at (6.05,{5.95-1*0.66}) {PR 1895};
+  \node[key, text=pypsared] at (6.05,{5.95-2*0.66}) {PR 2454};
+  \node[key, text=pypsared] at (6.05,{5.95-3*0.66}) {PyPSA};
+\end{scope}
+
+\node[small, anchor=west, text=muted] at (0.3,0.3) {Order by our judgement, most important first. A market run does not see lines inside a zone: they matter for redispatch.};
+\end{canvas}
+\end{document}

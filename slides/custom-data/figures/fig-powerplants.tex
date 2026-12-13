@@ -1,0 +1,48 @@
+% Custom power plants: filter the matched table, add own rows, assign to buses.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  tablecard/.style = {rounded corners=0.1cm, minimum width=3.3cm, minimum height=0.8cm, font=\fontsize{7.5}{9}\selectfont\bfseries, text=white, align=center},
+}
+
+% ---------------------------------------------------------------- two tables
+\node[heading] at (0,6.45) {Two tables};
+\node[tablecard, fill=brandblue] (pm) at (1.75,5.35) {\faIcon{table}\ \ powerplantmatching};
+\node[codeline] at (0.1,4.55) {powerplants\_filter:\\ \ \ "Country != 'DE' and ..."};
+\node[tablecard, fill=pypsared] (own) at (1.75,3.15) {\faIcon{table}\ \ your CSV files};
+\node[codeline] at (0.1,2.35) {custom\_powerplants:\\ \ \ "Country == 'DE'"};
+\node[codeline] at (0.1,1.45) {custom\_powerplants\_fn:\\ \ \ - data/powerplants\_mastr.csv};
+
+% ---------------------------------------------------------------- merge
+\node[stage, minimum width=2.3cm] (build) at (6.6,4.25) {\faIcon{cogs}\ \ build\_powerplants};
+\draw[flowblue] (pm.east) to[out=0, in=160] (build.west);
+\draw[flow, draw=pypsared] (own.east) to[out=0, in=200] (build.west);
+\node[tiny, anchor=north, align=center, text width=3.4cm] at (6.6,3.8) {joins both tables and assigns each plant to a model region};
+\node[heading] at (4.9,6.45) {One fleet};
+
+% ---------------------------------------------------------------- regions
+\begin{scope}[shift={(9.6,2.6)}]
+  \fill[brandblue!14] (0,1.6) -- (1.6,2.6) -- (2.5,1.7) -- (1.9,0.6) -- (0.4,0.4) -- cycle;
+  \fill[brandblue!26] (2.5,1.7) -- (1.6,2.6) -- (3.4,3.2) -- (4.6,2.2) -- (3.7,1.2) -- cycle;
+  \fill[brandblue!20] (1.9,0.6) -- (2.5,1.7) -- (3.7,1.2) -- (4.2,0.1) -- (2.6,-0.3) -- cycle;
+  \foreach \p in {(0.9,1.4), (1.5,1.9), (1.3,0.9)}{ \fill[pypsared] \p circle (0.09); }
+  \foreach \p in {(2.9,2.4), (3.7,2.1), (3.3,1.7)}{ \fill[brandblue] \p circle (0.09); }
+  \foreach \p in {(2.7,0.6), (3.4,0.4)}{ \fill[brandblue] \p circle (0.09); }
+  \node[tiny, text=pypsared] at (1.1,2.75) {your plants};
+  \node[tiny, text=brandblue] at (4.3,3.2) {matched};
+\end{scope}
+\draw[flowblue] (build.east) -- (9.4,4.25);
+
+% ---------------------------------------------------------------- pitfalls
+\foreach \x/\t/\d in {
+  4.9/{No filter}/{the date filter is not applied to your rows},
+  8.35/{ISO2 codes}/{\texttt{DE}, not \texttt{Germany}},
+  11.8/{Same names}/{fuel types and technologies as in the matched table}}{
+  \node[iconsmall, anchor=north, text=pypsared] at (\x+0.2,1.75) {\faExclamationTriangle};
+  \node[subheading] at (\x+0.55,1.78) {\t};
+  \node[body, text width=2.6cm, text=muted] at (\x+0.55,1.4) {\d};
+}
+\end{canvas}
+\end{document}

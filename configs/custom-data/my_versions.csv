@@ -1,0 +1,4 @@
+dataset,version,source,tags,added,note,url
+osm,2026-12-own,archive,supported,2026-12-14,Own grid data in the file format of the prebuilt OSM grid.,https://data.example.org/pypsa-eur/osm/2026-12-own
+osm,0.8,archive,latest supported,2026-12-14,Own mirror of the prebuilt OSM grid. Same files as upstream.,https://data.example.org/pypsa-eur/osm/0.8
+powerplants,2026-12-own,primary,supported,2026-12-14,Own power plant table in powerplantmatching format.,https://data.example.org/pypsa-eur/powerplants/2026-12-own/powerplants.csv

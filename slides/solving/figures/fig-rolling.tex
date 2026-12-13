@@ -1,0 +1,39 @@
+% Rolling horizon: windows of `horizon` snapshots that overlap by `overlap`.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  yaml/.style = {anchor=north west, align=left, font=\fontsize{7.2}{9.6}\selectfont\ttfamily, text=brandblue},
+}
+% time axis
+\draw[ink, line width=0.5pt, -{Stealth[length=1.7mm, width=1.4mm]}] (0.3,2.45) -- (10.1,2.45);
+\node[tiny, anchor=north east] at (10.1,2.35) {snapshots};
+% windows: kept part (blue) and overlap (light), each shifted by horizon - overlap = 2.4
+\foreach \i/\y in {0/5.0, 1/4.2, 2/3.4}{
+  \fill[brandblue, rounded corners=0.05cm] (0.3+\i*2.4,\y) rectangle ++(2.4,0.45);
+  \fill[brandblue!28, rounded corners=0.05cm] (2.7+\i*2.4,\y) rectangle ++(0.9,0.45);
+  \node[font=\fontsize{7}{8}\selectfont\bfseries, text=white] at (1.5+\i*2.4,\y+0.225) {kept};
+  \node[tiny, anchor=west] at (3.7+\i*2.4,\y+0.225) {\ifcase\i window 1\or window 2\or window 3\fi};
+}
+\node[tiny, anchor=west, text=muted] at (8.5,2.9) {\ldots};
+% dimension lines
+\draw[ink, line width=0.5pt, {Bar[width=1.6mm]}-{Bar[width=1.6mm]}] (0.3,6.05) -- (3.6,6.05);
+\node[note, anchor=west] at (3.7,6.05) {\texttt{horizon}};
+\draw[pypsared, line width=0.5pt, {Bar[width=1.6mm]}-{Bar[width=1.6mm]}] (2.7,5.65) -- (3.6,5.65);
+\node[note, text=pypsared, anchor=west] at (3.7,5.65) {\texttt{overlap}: solved, then discarded};
+% storage hand-over
+\draw[flow, draw=pypsared] (2.7,4.98) -- (2.7,4.68);
+\node[tiny, text=pypsared, anchor=north west, text width=2.35cm] at (0.3,4.8) {storage and unit status carry over};
+
+\node[note, anchor=north west, text width=9.6cm] at (0.3,1.8) {Each window is a small problem, so memory stays low. The overlap lets a window see the next day before it fixes its last hours. Storage cannot plan beyond the window: it starts empty and is not cyclic.};
+
+% config
+\fill[card] (10.6,0) rectangle (15,6.5);
+\node[heading] at (10.9,6.22) {Configuration};
+\node[yaml] at (10.9,5.6) {solving:\\ \ \ options:\\ \ \ \ \ rolling\_horizon: true\\ \ \ \ \ horizon: 168\\ \ \ \ \ overlap: 24};
+\node[note, anchor=north west, text width=3.8cm] at (10.9,3.3) {Both count \textbf{snapshots}, not hours. With 3-hourly data, 168 snapshots are three weeks.};
+\node[note, anchor=north west, text width=3.8cm, text=muted] at (10.9,1.55) {Dispatch only: capacities cannot be expanded in this mode.};
+\end{canvas}
+\end{document}

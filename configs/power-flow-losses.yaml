@@ -1,0 +1,55 @@
+# Grid losses in Germany: a dispatch model with a tight loss approximation.
+# Overrides for PyPSA-Eur v2026.11.1; all other settings keep their defaults.
+#
+#   snakemake -call solve_networks --configfile <path>/power-flow-losses.yaml
+
+run:
+  name: losses-de
+
+planning_horizons: 2025  # a label for file names; the year comes from the snapshots
+
+countries: [DE]
+
+# Two weeks keep the model small enough for HiGHS on a VM.
+snapshots:
+  start: "2013-03-01 00:00"
+  end: "2013-03-14 23:00"
+
+sector:
+  enabled: false
+
+# Dispatch only: no emission cap needed.
+co2_budget:
+  upper:
+
+electricity:
+  transmission_limit: v1.0  # no grid expansion, so impedances stay fixed
+  extendable_carriers:
+    Generator: []
+    StorageUnit: []
+    Store: []
+    Link: []
+
+# The measured load already contains grid losses. Scale it down by the
+# share you expect the model to add, so that losses are not counted twice.
+load:
+  scaling_factor: 1.0
+
+clustering:
+  cluster_network:
+    n_clusters: 50
+
+solving:
+  solver:
+    name: highs
+    options: highs-default
+  options:
+    # Secants with the PyPSA default tolerances (PyPSA-Eur default: atol 15, rtol 0.5).
+    transmission_losses:
+      mode: secants
+      atol: 1      # largest loss error near zero flow, in MW per line
+      rtol: 0.1    # largest relative loss error at higher flows
+    # Only needed if lines are expanded: update impedances between solves.
+    skip_iterations: true
+    load_shedding:
+      enable: true  # shows where the grid cannot deliver, at a high price

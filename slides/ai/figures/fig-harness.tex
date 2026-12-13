@@ -1,0 +1,47 @@
+% What a harness is: the layer around the model that builds the context and runs tools.
+% Redrawn after L. Trippe and L. Franken, PyPSA x AI Workshop 2026 (CC BY 4.0).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\colorlet{csys}{brandblue}\colorlet{ctool}{brandblue!60}\colorlet{cins}{brandblue!25}
+
+% ---------------------------------------------------------------- harness card
+\fill[card] (0,1.25) rectangle (6.4,6.45);
+\node[heading] at (0.3,6.15) {Harness};
+\node[tiny, anchor=north west] at (1.75,6.12) {e.g.\ Claude Code, Codex CLI, opencode};
+\foreach \x/\y/\i/\t in {
+  0.3/4.6/\faIcon{sync-alt}/Loop,
+  3.3/4.6/\faIcon{tools}/Tools,
+  0.3/3.6/\faIcon{lock}/Permissions,
+  3.3/3.6/\faIcon{book}/System prompt,
+  0.3/2.6/\faIcon{file-alt}/Instruction files,
+  3.3/2.6/\faIcon{compress-alt}/Compaction}{
+  \fill[white, rounded corners=0.08cm] (\x,\y) rectangle ++(2.8,0.8);
+  \node[iconsmall] at (\x+0.4,\y+0.4) {\i};
+  \node[subheading, anchor=west] at (\x+0.8,\y+0.4) {\t};
+}
+\fill[pypsared!10, rounded corners=0.08cm] (0.3,1.55) rectangle ++(5.8,0.8);
+\node[iconsmall, text=pypsared] at (0.7,1.95) {\faIcon{puzzle-piece}};
+\node[subheading, anchor=west] at (1.1,1.95) {Extensions: skills, hooks, plugins, MCP};
+
+% ---------------------------------------------------------------- context stack
+\draw[flowblue] (6.6,3.85) -- node[above=3pt, tiny, align=center] {builds,\\every turn} (8.3,3.85);
+\node[heading, anchor=south] at (9.9,5.85) {Context};
+\foreach \i/\c/\tc/\t in {0/csys/white/System prompt, 1/ctool/white/Tools, 2/cins/ink/Instructions, 3/brandblue!12/ink/Conversation, 4/ink/white/{Files, tool results}}{
+  \fill[\c] (8.5,5.0-\i*0.78) rectangle ++(2.8,0.72);
+  \node[font=\fontsize{7.2}{8.5}\selectfont\bfseries, text=\tc] at (9.9,5.36-\i*0.78) {\t};
+}
+
+% ---------------------------------------------------------------- model
+\draw[flowblue] (11.5,3.85) -- node[above=3pt, tiny] {sent to} (12.6,3.85);
+\node[rulebox, draw=brandblue, line width=0.9pt, minimum width=2.2cm, minimum height=1.6cm] (m) at (13.85,3.85)
+  {{\fontsize{10}{12}\selectfont\bfseries\color{brandblue} Model}\\[2pt] sees only\\the context};
+
+% ---------------------------------------------------------------- return path
+\draw[flow, draw=pypsared, rounded corners=0.15cm] (13.85,2.95) -- (13.85,0.8) -- (3.2,0.8) -- (3.2,1.2);
+\node[body, anchor=south, text=pypsared] at (8.5,0.88) {The answer or tool call goes back to the loop, which runs the tool and sends again.};
+
+\node[tiny, anchor=south west] at (0,0) {Redrawn after L.\ Trippe and L.\ Franken, PyPSA x AI Workshop, Stuttgart 2026 (CC BY 4.0)};
+\end{canvas}
+\end{document}

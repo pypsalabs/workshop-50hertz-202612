@@ -1,0 +1,60 @@
+% Scenario management: a file of differences, shared stages, one results folder per scenario.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  shared/.style = {stage, minimum width=1.55cm},
+  own/.style = {stage, fill=pypsared, minimum width=1.15cm, inner ysep=3.5pt},
+  yamlline/.style = {anchor=west, font=\fontsize{6.8}{9}\selectfont\ttfamily, text=brandblue},
+}
+
+% ---------------------------------------------------------------- scenario file
+\node[heading] at (0,6.45) {A file of differences};
+\fill[cardwhite] (0,1.75) rectangle (4.5,5.85);
+\fill[brandblue!15] (0,5.42) rectangle (4.5,5.85);
+\node[tiny, anchor=west, text=brandblue] at (0.2,5.63) {\faIcon{file-alt}\ \ config/scenarios.yaml};
+\foreach \i/\l/\c in {0/{reference: \{\}}/pypsared, 1/{no-losses:}/pypsared, 2/{\ \ solving:}/brandblue, 3/{\ \ \ \ options:}/brandblue,
+  4/{\ \ \ \ \ \ transmission\_losses: false}/brandblue, 5/{co2-price-100:}/pypsared, 6/{\ \ costs:}/brandblue, 7/{\ \ \ \ emission\_prices:}/brandblue,
+  8/{\ \ \ \ \ \ enable: true}/brandblue, 9/{\ \ \ \ \ \ co2: 100.}/brandblue}{
+  \node[yamlline, text=\c] at (0.2,5.1-\i*0.345) {\l};
+}
+\node[body, text width=4.4cm, text=muted] at (0,1.5)
+  {Each scenario lists only what differs from the main config file.};
+
+\draw[ctx] (4.9,0.2) -- (4.9,6.45);
+
+% ---------------------------------------------------------------- shared and own stages
+\node[heading] at (5.25,6.45) {Shared stages run once};
+\foreach \i/\n in {0/base, 1/simplified, 2/clustered}{
+  \node[shared] (s\i) at (6.1, 4.6-\i*0.95) {\n};
+}
+\draw[flowblue] (s0) -- (s1); \draw[flowblue] (s1) -- (s2);
+\foreach \i/\n in {0/reference, 1/no-losses, 2/co2-price-100}{
+  \node[own, fill=pypsared!75] (c\i) at (8.4, 4.95-\i*1.3) {composed};
+  \node[own] (v\i) at (10.02, 4.95-\i*1.3) {solved};
+  \draw[flow, draw=pypsared] (c\i) -- (v\i);
+  \node[tiny, anchor=south west, text=pypsared] at ($(c\i.north west)+(0,0.06)$) {\n};
+  \draw[flowblue] (7.25, 4.95-\i*1.3) -- (c\i.west);
+}
+\draw[brandblue, line width=0.7pt] (s2.east) -- (7.25,2.7) (7.25,4.95) -- (7.25,2.35);
+\node[codeline] at (5.25,0.95) {shared\_resources: \{policy: base\}};
+\node[tiny, anchor=west] at (5.33,0.5) {networks and profiles are built once};
+
+\draw[ctx] (10.75,0.2) -- (10.75,6.45);
+
+% ---------------------------------------------------------------- results
+\node[heading] at (11.1,6.45) {One folder each};
+\node[iconsmall, anchor=west] at (11.1,5.6) {\faFolderOpen};
+\node[small, anchor=west] at (11.5,5.6) {results/workshop/};
+\foreach \i/\n in {0/reference, 1/no-losses, 2/co2-price-100}{
+  \node[iconsmall, anchor=west, text=pypsared] at (11.5,5.1-\i*1.05) {\faFolderOpen};
+  \node[small, anchor=west, text=pypsared] at (11.9,5.1-\i*1.05) {\textbf{\n/}};
+  \node[tiny, anchor=west] at (11.9,4.72-\i*1.05) {networks/solved\_2050.nc};
+}
+\draw[ctx] (11.25,5.4) -- (11.25,3.0);
+\foreach \i in {0,1,2}{ \draw[ctx] (11.25,5.1-\i*1.05) -- (11.45,5.1-\i*1.05); }
+\node[codeline] at (11.1,1.55) {run:\\ \ \ name: all\\ \ \ scenarios: \{enable: true\}};
+\node[tiny, anchor=west] at (11.18,0.5) {or a list of scenario names};
+\end{canvas}
+\end{document}

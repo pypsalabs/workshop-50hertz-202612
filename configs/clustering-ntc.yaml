@@ -1,0 +1,17 @@
+# Several nodes in Germany, one node per bidding zone elsewhere.
+# PyPSA-Eur v2026.11.1. Run with:
+#   snakemake -call resources/de-nuts1-bz/networks/clustered.nc --configfile <this file>
+run:
+  name: de-nuts1-bz
+
+clustering:
+  mode: administrative
+  administrative:
+    level: bz          # default for all countries: one node per bidding zone
+    countries:
+      DE: 1            # Germany: NUTS1 (16 federal states); 2 gives 38 NUTS2 regions
+  build_bidding_zones:
+    remove_islands: true
+
+lines:
+  s_max_pu: 0.7        # share of the thermal rating that may be used (N-1 proxy)

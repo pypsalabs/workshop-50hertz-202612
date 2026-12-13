@@ -1,10 +1,10 @@
 version = 1
-SPDX-PackageName = "PyPSA Workshop TenneT"
+SPDX-PackageName = "PyPSA-Eur Workshop 50Hertz"
 SPDX-PackageSupplier = "PyPSA Labs <contact@pypsalabs.org>"
-SPDX-PackageDownloadLocation = "https://github.com/pypsalabs/workshop-tennet-202612"
+SPDX-PackageDownloadLocation = "https://github.com/pypsalabs/workshop-50hertz-202612"
 
 [[annotations]]
-# Workshop materials: text, notebooks (including their code), figures, slides and data
+# Workshop materials: text, figures, slides and example configurations
 path = "**"
 SPDX-FileCopyrightText = "2026 Fabian Neumann, Iegor Riepin, Lukas Trippe"
 SPDX-License-Identifier = "CC-BY-4.0"
@@ -20,7 +20,9 @@ path = [
     "pixi.toml",
     "REUSE.toml",
     "ruff.toml",
-    "tennet/workshop.css",
+    "configs/**",
+    "slides/Makefile",
+    "50hertz/workshop.css",
 ]
 SPDX-FileCopyrightText = "2026 Fabian Neumann, Iegor Riepin, Lukas Trippe"
 SPDX-License-Identifier = "MIT"
@@ -28,46 +30,29 @@ SPDX-License-Identifier = "MIT"
 # Third-party materials keep their original licence
 
 [[annotations]]
-path = "public/tennet/PyPSA-AI-TenneT.pdf"
+path = "public/50hertz/ai-context-engineering.pdf"
 SPDX-FileCopyrightText = "2026 Lukas Trippe, Lukas Franken"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
-path = "public/tennet/pypsa-slides.pdf"
-SPDX-FileCopyrightText = "2026 Fabian Neumann"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-# Slides presented at ECEMP 2026, https://github.com/resilient-project/project-material
-path = "tennet/cost-of-self-sufficiency.png"
-SPDX-FileCopyrightText = "2026 Bobby Xiong, Iegor Riepin, Tom Brown"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-# Graphical abstract of https://doi.org/10.1016/j.isci.2023.106702
-path = "tennet/near-optimal-graphical-abstract.jpg"
-SPDX-FileCopyrightText = "2023 Fabian Neumann, Tom Brown"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
 # Figure from https://doi.org/10.1038/s41467-024-54853-3
-path = "tennet/weather-years-system-cost.png"
+path = "50hertz/weather-years-system-cost.png"
 SPDX-FileCopyrightText = "2024 Ebbe Kyhl Gøtske, Gorm Bruun Andresen, Fabian Neumann, Marta Victoria"
 SPDX-License-Identifier = "CC-BY-NC-ND-4.0"
 
 [[annotations]]
-# Figure from https://doi.org/10.1016/j.apenergy.2022.119686
-path = "tennet/adaptive-robust-optimisation.png"
-SPDX-FileCopyrightText = "2022 Elsevier Ltd"
-SPDX-License-Identifier = "LicenseRef-all-rights-reserved"
-
-[[annotations]]
-path = "tennet/logo-primary-*.svg"
+path = "50hertz/logo-primary-*.svg"
 SPDX-FileCopyrightText = "PyPSA Labs"
 SPDX-License-Identifier = "LicenseRef-all-rights-reserved"
 
 [[annotations]]
-# Licence as stated in the file header
-path = "tennet/data/ninja_weather_country_DE_merra-2_population_weighted.csv"
-SPDX-FileCopyrightText = "Renewables.ninja, based on NASA MERRA-2"
-SPDX-License-Identifier = "LicenseRef-NASA-data-policy"
+# Figures from https://doi.org/10.1038/s41597-025-04550-7
+path = ["50hertz/figures/osm-grid-*.png", "slides/osm-grid/figures/*.png"]
+SPDX-FileCopyrightText = "2025 Bobby Xiong, Davide Fioriti, Fabian Neumann, Iegor Riepin, Tom Brown"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# Figures from https://doi.org/10.1016/j.apenergy.2022.118859
+path = "slides/power-flow-losses/figures/flow-comparison-*.pdf"
+SPDX-FileCopyrightText = "2022 Fabian Neumann, Veit Hagenmeyer, Tom Brown"
+SPDX-License-Identifier = "CC-BY-4.0"

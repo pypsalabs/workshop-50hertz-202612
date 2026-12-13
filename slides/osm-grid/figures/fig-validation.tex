@@ -1,0 +1,20 @@
+% Validation against the ENTSO-E inventory (Xiong et al., 2025).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{note/.style = {font=\fontsize{8}{10}\selectfont}, big/.style = {font=\fontsize{17}{17}\selectfont\bfseries, text=brandblue, anchor=west}}
+\node[anchor=north west] at (0,6.5) {\includegraphics[width=10.4cm]{lengths.png}};
+\node[small, text=muted, anchor=north west, text width=10.2cm] at (0,1.85) {Route and circuit length of lines from 220 kV to 750 kV per country: ENTSO-E inventory of 2023, the OSM-based grid, and the grid traced from the ENTSO-E map.};
+\node[tiny, anchor=south west] at (0,0) {Xiong, Fioriti, Neumann, Riepin and Brown (2025), Scientific Data 12, 277, CC BY 4.0};
+
+\node[subheading] at (11.0,6.45) {Correlation with the inventory};
+\node[note, anchor=north west] at (11.0,5.8) {circuit length};
+\node[big] at (11.0,5.0) {0.998};
+\node[note, anchor=west, text=muted] at (13.0,4.95) {map: 0.986};
+\node[note, anchor=north west] at (11.0,4.2) {route length};
+\node[big] at (11.0,3.4) {0.964};
+\node[note, anchor=west, text=muted] at (13.0,3.35) {map: 0.950};
+\node[note, anchor=north west, text width=3.9cm] at (11.0,2.5) {The OSM lines follow the real routes. The lines on the ENTSO-E map are stylised.};
+\end{canvas}
+\end{document}

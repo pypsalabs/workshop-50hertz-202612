@@ -1,0 +1,67 @@
+% Slide 1: development highlights of the past year as four feature cards.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+
+\def\cw{3.52}\def\gap{0.3}\def\bot{0.25}\def\top{6.45}
+\def\tw{2.95cm}
+
+% a card with an icon bullet list: #1 x-shift, #2 icon, #3 heading, #4 colour, #5 list of y/icon/title/description
+\newcommand{\bulletcard}[5]{%
+\begin{scope}[shift={(#1,0)}]
+  \fill[card] (0,\bot) rectangle (\cw,\top);
+  \node[icon, text=#4] at (0.45,\top-0.5) {#2};
+  \node[heading] at (0.85,\top-0.3) {#3};
+  \foreach \y/\i/\t/\d in {#5}{
+    \node[iconsmall, text=#4, anchor=north] at (0.45,\top-\y) {\i};
+    \node[subheading] at (0.85,\top-\y+0.05) {\t};
+    \node[body, text width=2.45cm, text=muted] at (0.85,\top-\y-0.32) {\d};
+  }
+\end{scope}}
+
+% ---------------------------------------------------------------- card 1: one workflow
+\begin{scope}[shift={(0,0)}]
+  \fill[card] (0,\bot) rectangle (\cw,\top);
+  \node[icon] at (0.45,\top-0.5) {\faProjectDiagram};
+  \node[heading] at (0.85,\top-0.3) {One workflow};
+  \node[body, text width=\tw] at (0.25,\top-1.05)
+    {All foresight modes, electricity-only and sector-coupled: the same five stages.};
+  \foreach \i/\n in {0/base, 1/simplified, 2/clustered, 3/composed, 4/solved}{
+    \node[stage, minimum width=1.6cm, inner ysep=3.5pt] (p\i) at (\cw/2, \top-2.95-\i*0.56) {\n};
+  }
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,3}{ \draw[flowblue] (p\i) -- (p\j); }
+\end{scope}
+
+% ---------------------------------------------------------------- card 2: stability
+\bulletcard{\cw+\gap}{\faIcon{shield-alt}}{Fewer surprises}{brandblue}{
+  1.3/\faLock/{Pixi lockfiles}/{same environment on every machine},
+  2.95/\faCheckCircle/{Config schema}/{settings validated, stale keys flagged},
+  4.6/\faDatabase/{Data layer}/{inputs versioned, downloads mirrored}}
+
+% ---------------------------------------------------------------- card 3: documentation
+\begin{scope}[shift={(2*\cw+2*\gap,0)}]
+  \fill[card] (0,\bot) rectangle (\cw,\top);
+  \node[icon] at (0.45,\top-0.5) {\faBook};
+  \node[heading] at (0.85,\top-0.3) {Docs};
+  \begin{scope}[shift={(0.3,\bot+0.35)}]
+    \fill[cardwhite] (0,0) rectangle (2.9,4.75);
+    \fill[brandblue!15] (0,4.35) rectangle (2.9,4.75);
+    \foreach \x/\t in {0.15/Model, 1.05/Config, 2.05/Rules}{ \node[tiny, anchor=west, text=brandblue] at (\x,4.55) {\t}; }
+    \draw[brandblue, line width=1pt] (0.1,4.35) -- (0.75,4.35);
+    \node[body, text width=2.6cm] at (0.15,3.85)
+      {\textbf{Model description}\\ per sector and carrier};
+    \node[body, text width=2.6cm] at (0.15,2.6)
+      {\textbf{Rule pages}\\ from the workflow};
+    \node[body, text width=2.6cm] at (0.15,1.35)
+      {\textbf{Config tables}\\ from the schema};
+  \end{scope}
+\end{scope}
+
+% ---------------------------------------------------------------- card 4: regions, views, data
+\bulletcard{3*\cw+3*\gap}{\faIcon{map-marked-alt}}{Regions, data}{brandblue}{
+  1.3/\faIcon{map}/{Administrative}/{cluster by NUTS level or bidding zone},
+  2.95/\faMousePointer/{Interactive maps}/{deck.gl maps, Plotly balances},
+  4.6/\faIcon{sync-alt}/{Data updates}/{IDEES 2023, Eurostat, OSM grid}}
+\end{canvas}
+\end{document}

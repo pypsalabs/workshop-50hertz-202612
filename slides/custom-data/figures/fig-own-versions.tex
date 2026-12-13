@@ -1,0 +1,47 @@
+% Own version file: stacked on top of the upstream registry, for an own mirror or own data.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  cell/.style = {anchor=west, font=\fontsize{6.8}{8.3}\selectfont\ttfamily, text=ink},
+  yamlline/.style = {anchor=west, font=\fontsize{6.8}{9}\selectfont\ttfamily, text=brandblue},
+}
+
+% ---------------------------------------------------------------- stack of files
+\node[heading] at (0,6.45) {Stack your own file on top};
+\fill[brandblue!25, rounded corners=0.1cm] (0.5,4.5) rectangle (3.9,5.3);
+\node[small, text=brandblue] at (2.2,4.9) {\faIcon{table}\ \ data/versions.csv};
+\fill[pypsared, rounded corners=0.1cm] (0.2,5.0) rectangle (3.6,5.8);
+\node[small, text=white] at (1.9,5.4) {\faIcon{table}\ \ \textbf{data/my\_versions.csv}};
+\node[tiny, anchor=west] at (0.2,4.2) {the later file wins};
+\fill[paper, rounded corners=0.1cm] (0,1.55) rectangle (4.1,3.75);
+\foreach \i/\l/\c in {0/{data:}/brandblue, 1/{\ \ version\_files:}/brandblue, 2/{\ \ - data/versions.csv}/brandblue, 3/{\ \ - data/my\_versions.csv}/pypsared}{
+  \node[yamlline, text=\c] at (0.2,3.4-\i*0.45) {\l};
+}
+\node[body, text width=4.1cm, text=muted] at (0,1.3)
+  {Upstream updates of the registry do not conflict with your rows.};
+
+\draw[ctx] (4.6,0.2) -- (4.6,6.45);
+
+% ---------------------------------------------------------------- two uses
+\begin{scope}[shift={(5.0,0)}]
+  \node[heading] at (0,6.45) {Own mirror};
+  \fill[card] (0,4.15) rectangle (10,5.9);
+  \foreach \x/\h in {0.2/dataset, 1.4/version, 3.4/source, 4.8/url}{ \node[cell, text=muted] at (\x,5.55) {\h}; }
+  \foreach \x/\h in {0.2/osm, 1.4/0.8, 3.4/archive}{ \node[cell] at (\x,5.1) {\h}; }
+  \node[cell, text=pypsared] at (4.8,5.1) {https://data.example.org/osm/0.8};
+  \node[tiny, anchor=west] at (0.2,4.55) {same row key as upstream, new address: downloads come from your server};
+
+  \node[heading] at (0,3.75) {Own data};
+  \fill[card] (0,0.25) rectangle (10,3.2);
+  \foreach \x/\h in {0.2/osm, 3.4/archive}{ \node[cell] at (\x,2.85) {\h}; }
+  \node[cell, text=pypsared] at (1.4,2.85) {2026-12-own};
+  \node[cell, text=pypsared] at (4.8,2.85) {https://data.example.org/osm/2026-12-own};
+  \node[tiny, anchor=west] at (0.2,2.3) {new row key: your files in the format of the upstream dataset};
+  \node[codeline, fill=white] at (0.2,1.2) {data:\\ \ \ osm:\\ \ \ \ \ source: archive\\ \ \ \ \ version: 2026-12-own};
+  \draw[flowblue] (4.2,1.2) -- (5.0,1.2);
+  \node[chip, anchor=west, fill=white] at (5.15,1.2) {\faFolderOpen\ \ data/osm/archive/2026-12-own/};
+\end{scope}
+\end{canvas}
+\end{document}

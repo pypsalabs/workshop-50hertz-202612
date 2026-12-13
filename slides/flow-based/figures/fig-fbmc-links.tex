@@ -1,0 +1,47 @@
+% Flow-based market coupling in PyPSA: HVDC links in the domain (evolved flow-based and advanced hybrid coupling).
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\usepackage{graphicx}
+\begin{document}
+\graphicspath{{figures/}{./}}
+\begin{canvas}
+\definecolor{nordicblue}{HTML}{9DB3C8}
+\definecolor{pypsagreen}{HTML}{0A8754}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  zonechip/.style = {rounded corners=0.1cm, fill=brandblue, text=white, font=\fontsize{8}{9}\selectfont\bfseries, minimum width=1.0cm, minimum height=0.55cm},
+  outsidechip/.style = {zonechip, fill=nordicblue, text=ink},
+  col/.style = {font=\fontsize{7.2}{9}\selectfont\ttfamily, rounded corners=0.06cm, inner xsep=4pt, inner ysep=3pt, fill=brandblue!15, text=brandblue},
+  linkcol/.style = {col, fill=pypsared!15, text=pypsared},
+}
+
+\node[anchor=south west] at (0,0) {\includegraphics{fbmc-regions.pdf}};
+
+% two cases: y, heading, description, from, to, style of the far end, colour of the link
+\def\lx{6.9}
+\foreach \y/\h/\s/\a/\b/\c/\k in {
+  4.85/{Link inside the region}/{evolved flow-based\\ ALEGrO}/BE/DE/zonechip/pypsagreen,
+  3.05/{Link to the outside}/{advanced hybrid coupling\\ NorNed, NordLink, Baltic Cable}/NL/NO2/outsidechip/pypsared}{
+  \fill[card] (\lx,\y) rectangle (15,\y+1.6);
+  \node[heading, text=\k] at (\lx+0.3,\y+1.38) {\h};
+  \node[note, anchor=north west, text=muted, text width=4.8cm] at (\lx+0.3,\y+0.95) {\s};
+  \node[zonechip] (from) at (12.4,\y+0.8) {\a};
+  \node[\c] (to) at (14.2,\y+0.8) {\b};
+  \draw[\k, line width=1.6pt] (from) -- (to);
+}
+
+% ---------------------------------------------------------------- in PyPSA
+\node[heading] at (\lx,2.75) {In PyPSA: one more column per link};
+\node[codeline] at (\lx,1.95) {n.add("Link", "NorNed", bus0="NL", bus1="NO2", ...)};
+\begin{scope}[start chain=cols going right, node distance=0.12cm, every node/.append style={on chain}]
+  \node[col, anchor=west] at (\lx,1.3) {BE};
+  \node[col] {DE};
+  \node[col] {NL};
+  \node[col, fill=none, text=muted] {...};
+  \node[linkcol, fill=pypsagreen!15, text=pypsagreen] {ALEGrO};
+  \node[linkcol] {NorNed};
+  \node[col, fill=none, text=muted, font=\fontsize{8}{10}\selectfont] {columns of \texttt{ptdf}};
+\end{scope}
+\node[note, anchor=north west, text width=8cm] at (\lx,0.9) {A link column gives the load on a critical line per MW over the link, beyond what the zone columns already explain.};
+\end{canvas}
+\end{document}

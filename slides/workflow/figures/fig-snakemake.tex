@@ -1,0 +1,57 @@
+% Snakemake in one picture: a rule, the five stages of PyPSA-Eur and useful commands.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\def\bot{0.25}\def\top{6.45}
+\tikzset{
+  file/.style = {chip, fill=white, draw=frame, line width=0.4pt, inner xsep=4pt, inner ysep=3pt},
+  kept/.style = {stage, fill=brandblue!30, text=brandblue, minimum width=1.75cm},
+  rerun/.style = {stage, fill=pypsared, minimum width=1.75cm},
+}
+
+% ---------------------------------------------------------------- a rule
+\fill[card] (0,\bot) rectangle (4.1,\top);
+\node[heading] at (0.3,\top-0.28) {A rule};
+\node[file] (in1) at (1.25,5.05) {\faIcon{file}\ simplified.nc};
+\node[file, fill=pypsared!12, draw=none] (in2) at (3.05,5.05) {\faIcon{sliders-h}\ config};
+\node[stage, minimum width=2.6cm] (script) at (2.05,3.85) {\faIcon{cogs}\ \ cluster\_network};
+\node[file] (out) at (2.05,2.65) {\faIcon{file}\ clustered.nc};
+\draw[flowblue] (in1.south) -- ($(script.north)+(-0.6,0)$);
+\draw[hint, draw=pypsared] (in2.south) -- ($(script.north)+(0.75,0)$);
+\draw[flowblue] (script) -- (out);
+\node[tiny, anchor=west] at (0.3,4.45) {inputs};
+\node[tiny, anchor=east] at (1.85,3.22) {output};
+\node[body, text width=3.5cm] at (0.3,1.85)
+  {Snakemake reads all rules and works out the order from the file names.};
+
+% ---------------------------------------------------------------- five stages
+\node[heading] at (4.55,\top-0.28) {Five stages};
+\foreach \i/\n/\k in {0/base/{lines, links, transformers}, 1/simplified/{clustering: simplify\_network}, 2/clustered/{clustering: cluster\_network}, 3/composed/{electricity, costs, sector}}{
+  \node[kept] (s\i) at (5.5, 5.15-\i*0.95) {\n};
+  \node[iconsmall, anchor=west, text=brandblue!60] at (6.55, 5.15-\i*0.95) {\faCheck};
+  \node[small, anchor=west, text=muted] at (6.95, 5.15-\i*0.95) {\k};
+}
+\node[rerun] (s4) at (5.5, 1.35) {solved};
+\node[iconsmall, anchor=west, text=pypsared] at (6.55, 1.35) {\faIcon{redo-alt}};
+\node[small, anchor=west, text=pypsared] at (6.95, 1.35) {\textbf{solving}};
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,3}{ \draw[flowblue] (s\i) -- (s\j); }
+\node[body, text width=5.3cm, text=muted] at (4.55,0.75)
+  {Change a setting under \textcolor{pypsared}{\textbf{solving}} and only the last stage runs again.};
+
+% ---------------------------------------------------------------- commands
+\begin{scope}[shift={(10.5,0)}]
+  \fill[card] (0,\bot) rectangle (4.5,\top);
+  \node[heading] at (0.3,\top-0.28) {Useful commands};
+  \foreach \y/\c/\d in {
+    5.35/{snakemake -n}/{dry run: what would run, and why},
+    4.3/{--configfile config/my.yaml}/{settings on top of the defaults},
+    3.25/{snakemake solve\_networks}/{ask for a target rule or a file},
+    2.2/{--rerun-triggers mtime}/{rerun only for newer input files},
+    1.15/{--touch}/{mark existing outputs as up to date}}{
+    \node[codeline, fill=white] at (0.3,\y) {\c};
+    \node[tiny, anchor=west] at (0.38,\y-0.42) {\d};
+  }
+\end{scope}
+\end{canvas}
+\end{document}

@@ -1,0 +1,50 @@
+% Flow-based market coupling in PyPSA: using a published Core domain (JAO), and what comes next.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\usepackage{graphicx}
+\begin{document}
+\graphicspath{{figures/}{./}}
+\begin{canvas}
+\tikzset{
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+  mono/.style = {font=\fontsize{6.8}{9}\selectfont\ttfamily},
+  code/.style = {codeline, font=\fontsize{7.2}{10.5}\selectfont\ttfamily},
+}
+
+% ---------------------------------------------------------------- code
+\node[heading] at (0,6.45) {Add and solve};
+\node[code, anchor=north west] at (0,5.85) {n.c.global\_constraints.add\_flow\_based(ptdf, ram)\\ n.optimize()};
+
+% ---------------------------------------------------------------- next
+\node[tagred, anchor=west] at (0,3.85) {NEXT};
+\node[bubble, draw=brandblue, minimum size=0.8cm] at (0.4,2.95) {};
+\node[icon, text=pypsared, font=\fontsize{10}{10}\selectfont] at (0.4,2.95) {\faFileImport};
+\node[note, anchor=west] at (0.95,2.95) {\textbf{Domain importers}: ERAA, JAO, TSO};
+\node[code, anchor=north west] at (0,2.35) {n.c.global\_constraints.flow\_based\_from\_jao(path)};
+\node[bubble, draw=brandblue, minimum size=0.8cm] at (0.4,0.75) {};
+\node[icon, text=pypsared, font=\fontsize{10}{10}\selectfont] at (0.4,0.75) {\faCalculator};
+\node[note, anchor=west] at (0.95,0.75) {\textbf{Own zonal PTDFs} via generation shift keys};
+
+% ---------------------------------------------------------------- the published file
+\def\fx{7.3}
+\node[heading] at (\fx,6.45) {A published file};
+\fill[card] (\fx,4.05) rectangle (15,5.9);
+\foreach \x/\t/\l in {0.2/CneName/{critical line}, 3.1/ContName/{outage}, 4.7/Ram/{margin}, 5.6/Ptdf\_DE/{PTDF per zone}, 6.65/Ptdf\_FR/{}}{
+  \node[mono, text=muted, anchor=base west] at (\fx+\x,5.25) {\t};
+  \node[tiny, text=brandblue, anchor=base west] at (\fx+\x,5.58) {\textbf{\l}};
+}
+\draw[ctx] (\fx+0.2,5.13) -- (14.8,5.13);
+\foreach \y/\n/\c/\r/\a/\b in {4.82/{Maasbracht - Van Eyck}/{PST Van Eyck}/956/-0.018/0.083, 4.5/{Doel - Zandvliet 25}/{Zandvliet 26}/1151/-0.018/0.085, 4.18/{Gramme - Achene}/{ALEGrO}/1172/0.019/-0.075}{
+  \node[mono, anchor=base west] at (\fx+0.2,\y) {\n};
+  \node[mono, anchor=base west] at (\fx+3.1,\y) {\c};
+  \node[mono, anchor=base west, text=brandblue] at (\fx+4.7,\y) {\r};
+  \node[mono, anchor=base west, text=pypsared] at (\fx+5.6,\y) {\a};
+  \node[mono, anchor=base west, text=pypsared] at (\fx+6.65,\y) {\b};
+}
+
+% ---------------------------------------------------------------- the real domain
+\node[anchor=south west] at (\fx,1.0) {\includegraphics{fbmc-core-map.pdf}};
+\node[note, anchor=north west, text width=3.8cm] at (\fx,0.95) {\textbf{Core}, 18 August 2026\\ 181 constraints, one hour};
+\node[anchor=south east] at (15,0) {\includegraphics{fbmc-domain.pdf}};
+\end{canvas}
+\end{document}

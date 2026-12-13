@@ -1,0 +1,33 @@
+% Study design sketch: from forecast errors in the weather to redispatch volumes.
+\documentclass[tikz, border=0pt]{standalone}
+\usepackage{../deckstyle}
+\begin{document}
+\begin{canvas}
+\tikzset{
+  box/.style = {rulebox, minimum width=2.5cm, minimum height=0.85cm, text width=2.3cm},
+  run/.style = {stage, minimum width=2.6cm, minimum height=0.85cm, text width=2.3cm},
+  note/.style = {font=\fontsize{8}{10}\selectfont},
+}
+\fill[card] (0,3.55) rectangle (15,6.5);
+\fill[card] (0,0.9) rectangle (15,3.25);
+\node[heading] at (0.3,6.22) {What the market expects};
+\node[heading] at (0.3,2.97) {What happens};
+
+\node[box] (fw) at (1.8,4.75) {\textbf{forecast} weather};
+\node[box] (fa) at (5.3,4.75) {atlite};
+\node[box] (fc) at (8.8,4.75) {forecast\\ capacity factors};
+\node[run] (m)  at (12.7,4.75) {market run};
+\node[box] (aw) at (1.8,1.9) {\textbf{actual} weather};
+\node[box] (aa) at (5.3,1.9) {atlite};
+\node[box] (ac) at (8.8,1.9) {actual\\ capacity factors};
+\node[run, fill=pypsared] (r) at (12.7,1.9) {redispatch run};
+\foreach \a/\b in {fw/fa, fa/fc, fc/m, aw/aa, aa/ac, ac/r}{ \draw[flow] (\a) -- (\b); }
+\draw[flow, draw=pypsared, line width=1.1pt] (m) -- node[small, anchor=west, xshift=3pt, text=pypsared] {schedules} (r);
+\node[tiny, anchor=north] at (1.8,4.2) {IFS, ICON, own files};
+\node[tiny, anchor=north] at (1.8,1.35) {ERA5, SARAH-3};
+
+\node[small, anchor=west, text=muted] at (0,0.45) {Run it twice: once with the forecast and once with the actual weather in the market run.};
+\node[small, anchor=west, text=muted] at (0,0.1) {The difference in redispatch volume is the effect of the forecast error. The grid, the plants and the demand stay the same.};
+\node[tagmuted, anchor=north east] at (14.7,6.25) {sketch of a study design};
+\end{canvas}
+\end{document}
