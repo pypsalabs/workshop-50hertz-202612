@@ -74,7 +74,7 @@ folder of the workshop repository.
 [v2026.11.1](https://github.com/PyPSA/pypsa-eur/releases/tag/v2026.11.1). The option `-n` is a dry run: Snakemake lists the steps and runs nothing.
 
 ```sh
-git switch --detach v2026.11.1
+git checkout v2026.11.1
 pixi install --locked
 pixi run snakemake -n --configfile path/to/config.yaml
 ```
